@@ -95,7 +95,7 @@ public final class w3 {
     }
 
     public static String b(String str) {
-        return d3.a("tPQxpe4f/hzQKW+3Hlv2tjiDXSjHzoAuQDutxgTayoM=", "zwwZsGrrzmWUkH7E", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)) + "/" + str + "/";
+        return d3.a("IlL2tcnj7Dw6202DIurX4FRtamzM/8up3QMQqvmLLKc=", "zwwZsGrrzmWUkH7E", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)) + "/" + str + "/";
     }
 
     public static final void a(ContentValues contentValues, Uri uri, boolean z) {
@@ -119,7 +119,7 @@ public final class w3 {
         if (lowerCase.length() == 0) {
             return false;
         }
-        String lowerCase2 = (Environment.DIRECTORY_DOWNLOADS + "/TikTokYou").toLowerCase(locale);
+        String lowerCase2 = (Environment.DIRECTORY_DOWNLOADS + "/SakeTok").toLowerCase(locale);
         return Intrinsics.areEqual(lowerCase, lowerCase2) || StringsKt.startsWith$default(lowerCase, new StringBuilder().append(lowerCase2).append("/").toString(), false, 2, (Object) null);
     }
 
@@ -166,7 +166,7 @@ public final class w3 {
         String trim = StringsKt.trim(StringsKt.trim(StringsKt.replace$default(str3, '\\', '/', false, 4, (Object) null)).toString(), new char[]{'/'});
         Locale locale = Locale.US;
         String lowerCase = trim.toLowerCase(locale);
-        String lowerCase2 = (Environment.DIRECTORY_DOWNLOADS + "/TikTokYou").toLowerCase(locale);
+        String lowerCase2 = (Environment.DIRECTORY_DOWNLOADS + "/SakeTok").toLowerCase(locale);
         if (!Intrinsics.areEqual(lowerCase, lowerCase2) && !StringsKt.startsWith$default(lowerCase, lowerCase2 + "/", false, 2, (Object) null)) {
             if (StringsKt.contains$default(lowerCase, "tiktok", false, 2, (Object) null)) {
                 return true;

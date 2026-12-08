@@ -771,6 +771,7 @@ public final class pj {
                 Object parent2 = view2.getParent();
                 View view3 = parent2 instanceof View ? (View) parent2 : null;
                 View view4 = view2;
+                bjVar = null;
                 while (view3 != null) {
                     ViewGroup viewGroup2 = view3 instanceof ViewGroup ? (ViewGroup) view3 : null;
                     if (viewGroup2 == null || (indexOfChild = viewGroup2.indexOfChild(view4)) < 0) {
@@ -788,7 +789,6 @@ public final class pj {
                     view4 = view3;
                     view3 = view5;
                 }
-                bjVar = null;
                 if (bjVar != null) {
                     arrayList3.add(new cj(new WeakReference(view2), bjVar.a, bjVar.b));
                 }

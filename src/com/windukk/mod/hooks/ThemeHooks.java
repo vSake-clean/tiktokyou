@@ -20,19 +20,19 @@ public class ThemeHooks extends HookMethod {
     }
 
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        final View view;
         try {
             Object[] objArr = hookMethodParam.args;
             Map map = kg.a;
+            View found = null;
             if (objArr != null) {
                 for (Object obj : objArr) {
                     if (obj instanceof View) {
-                        view = (View) obj;
+                        found = (View) obj;
                         break;
                     }
                 }
             }
-            view = null;
+            final View view = found;
             if (view == null) {
                 return;
             }

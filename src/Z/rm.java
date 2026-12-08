@@ -216,6 +216,7 @@ public final class rm {
         rm rmVar = a;
         Context context = view.getContext();
         rmVar.getClass();
+        activity = null;
         while (context instanceof ContextWrapper) {
             if (!(context instanceof Activity)) {
                 Context baseContext = ((ContextWrapper) context).getBaseContext();
@@ -228,56 +229,47 @@ public final class rm {
                 break;
             }
         }
-        activity = null;
         if (activity == null) {
             return false;
         }
         rm rmVar2 = a;
         try {
-            Result.Companion companion = Result.Companion;
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        try {
-            if (method.invoke(obj, Integer.valueOf(i)) == obj2) {
-                rmVar2.getClass();
-                ArrayList c2;
-                try {
-                    c2 = c(obj);
-                } catch (ReflectiveOperationException e) {
-                    throw SneakyThrow.sneakyThrow(e);
-                }
-                if (!c2.isEmpty()) {
-                    int size = c2.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj5 = c2.get(i2);
-                        i2++;
-                        pm pmVar = (pm) obj5;
-                        if (pmVar.a == i && Intrinsics.areEqual(pmVar.b, str)) {
-                            try {
-                                a(activity, obj4, ymVar);
-                            } catch (ReflectiveOperationException e) {
-                                throw SneakyThrow.sneakyThrow(e);
-                            }
-                            obj3 = ResultCompat.constructor(Boolean.TRUE);
-                            Throwable th2 = ResultCompat.exceptionOrNull(obj3);
-                            if (th2 != null) {
-                                g7.a(6, g7.a("Could not open profile cleanup", new Object[0]), th2);
-                                a.getClass();
-                                Toast.makeText(activity, a("profile_cleanup_load_error", new Object[0]), 1).show();
-                                obj3 = Boolean.TRUE;
-                            }
-                            return ((Boolean) obj3).booleanValue();
-                        }
-                    }
+            if (method.invoke(obj, Integer.valueOf(i)) != obj2) {
+                return false;
+            }
+            rmVar2.getClass();
+            ArrayList c2 = c(obj);
+            if (c2.isEmpty()) {
+                return false;
+            }
+            int size = c2.size();
+            int i2 = 0;
+            boolean opened = false;
+            while (i2 < size) {
+                Object obj5 = c2.get(i2);
+                i2++;
+                pm pmVar = (pm) obj5;
+                if (pmVar.a == i && Intrinsics.areEqual(pmVar.b, str)) {
+                    a(activity, obj4, ymVar);
+                    opened = true;
+                    break;
                 }
             }
-        } catch (ReflectiveOperationException e) {
-            throw SneakyThrow.sneakyThrow(e);
+            if (!opened) {
+                return false;
+            }
+            obj3 = ResultCompat.constructor(Boolean.TRUE);
+        } catch (Throwable th) {
+            obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        return false;
+        Throwable th2 = ResultCompat.exceptionOrNull(obj3);
+        if (th2 != null) {
+            g7.a(6, g7.a("Could not open profile cleanup", new Object[0]), th2);
+            a.getClass();
+            Toast.makeText(activity, a("profile_cleanup_load_error", new Object[0]), 1).show();
+            obj3 = Boolean.TRUE;
+        }
+        return ((Boolean) obj3).booleanValue();
     }
 
     public static void b(final om omVar, final vm vmVar, final List list, final Set set, final Function1 function1) {

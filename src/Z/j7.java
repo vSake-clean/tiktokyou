@@ -13,12 +13,31 @@ import java.util.Collections;
 /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class j7 {
+    /**
+     * Launcher aliases whose icons are not SakeTok's (TikTok You leftovers that could not be
+     * redrawn without new resources): hidden from the pickers, and a saved choice of one of
+     * them falls back to "default". See tools/make_icons.py for the slots in use.
+     */
+    public static final java.util.Set<String> HIDDEN = new java.util.HashSet<>(java.util.Arrays.asList("hlx", "md", "metal"));
+
     public static String a() {
         String str = y5.a().y;
         if (str == null) {
             str = "default";
         }
-        return (str == null || str.isEmpty()) ? "default" : str;
+        return (str == null || str.isEmpty() || HIDDEN.contains(str)) ? "default" : str;
+    }
+
+    /** The icons offered in the pickers: every launcher alias except {@link #HIDDEN}. */
+    public static ArrayList visible(Context context) {
+        ArrayList all = a(context);
+        ArrayList out = new ArrayList();
+        for (Object o : all) {
+            if (!HIDDEN.contains(((i7) o).a)) {
+                out.add(o);
+            }
+        }
+        return out;
     }
 
     public static ArrayList a(Context context) {

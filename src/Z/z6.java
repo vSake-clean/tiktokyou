@@ -1,49 +1,56 @@
 package Z;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.os.SystemClock;
+import android.graphics.Rect;
 import android.view.View;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
+/**
+ * Background of the mod settings hub. SakeTok draws a static purple gradient with soft waves (the same
+ * palette as the launcher icon, see tools/make_icons.py purple_waves) instead of TikTok You's animated pink
+ * gradient. The picture is rendered once per size into a half-resolution bitmap and scaled up; a custom
+ * accent colour shifts its hue the same way the original did.
+ */
 public final class z6 extends View {
-    public static final int[] k = {-32616, -53161, -3601089};
-    public static final float[] l = {0.0f, 0.42f, 1.0f};
-    public static final int[] m = {-2130720042, 1224700041, 16724055};
-    public static final float[] n = {0.0f, 0.42f, 1.0f};
+    /** Accent the palette below is designed for; any other accent hue-shifts it. */
+    public static final int BASE = 0xFF8A12FB;
+    /** Vertical background stops, top to bottom of the header area. */
+    public static final int[] k = {0xFF1E084A, 0xFF3A0E8C, 0xFF5B12C0};
+    public static final float[] l = {0.0f, 0.5f, 1.0f};
+    /** Waves: base line, tilt, amplitude, wavelength (in widths), phase, fade depth (fractions of the header). */
+    public static final float[][] m = {
+            {0.45f, 0.25f, 0.06f, 1.4f, 0.4f, 0.35f},
+            {0.62f, -0.25f, 0.05f, 1.1f, 2.2f, 0.25f},
+            {0.80f, 0.18f, 0.04f, 0.9f, 3.4f, 0.20f},
+    };
+    public static final int[] n = {0xFF8A12FB, 0xFFB04DFF, 0xFFD96BFF};
+    public static final float[] o = {0.45f, 0.40f, 0.30f};
+    /** Header height the waves are laid out in, as a fraction of the view width. */
+    public static final float HEADER = 0.8f;
+    /** Rendering scale of the cached bitmap. */
+    public static final int SCALE = 2;
     public final int[] a;
     public final int[] b;
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
-    public float f;
-    public float g;
-    public final y6 h;
-    public boolean i;
-    public long j;
+    public final Paint c = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+    public final Rect d = new Rect();
+    public final Rect e = new Rect();
+    public Bitmap f;
 
     public z6(sf sfVar, int i) {
         super(sfVar);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Matrix();
-        this.h = new y6(this);
         setWillNotDraw(false);
         this.a = a(k, i);
-        this.b = a(m, i);
+        this.b = a(n, i);
     }
 
+    /** Shifts the hue of every colour by the difference between {@code i} and {@link #BASE}. */
     public static int[] a(int[] iArr, int i) {
         float f;
-        if ((i | (-16777216)) == -119980) {
+        if ((i | (-16777216)) == BASE) {
             return iArr;
         }
-        float[] a = a(-119980);
+        float[] a = a(BASE);
         float[] a2 = a(i);
         int[] iArr2 = new int[iArr.length];
         for (int i2 = 0; i2 < iArr.length; i2++) {
@@ -93,89 +100,7 @@ public final class z6 extends View {
         return iArr2;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.j = SystemClock.uptimeMillis();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.i = false;
-        removeCallbacks(this.h);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        Shader shader = this.c.getShader();
-        Shader shader2 = this.d.getShader();
-        if (width <= 0 || height <= 0 || shader == null || shader2 == null) {
-            return;
-        }
-        float f = width;
-        float uptimeMillis = ((float) (SystemClock.uptimeMillis() - this.j)) * 3.926991E-4f;
-        float sin = ((float) Math.sin(uptimeMillis)) * f * 0.07f;
-        float f2 = height;
-        float cos = ((float) Math.cos(0.65f * uptimeMillis)) * f2 * 0.025f;
-        float sin2 = (((float) Math.sin(uptimeMillis * 1.4f)) * 0.06f) + 0.94f;
-        this.e.setTranslate(0.0f, -cos);
-        shader.setLocalMatrix(this.e);
-        float f3 = 1.0f / sin2;
-        this.e.setScale(f3, f3);
-        Matrix matrix = this.e;
-        float f4 = this.f;
-        float f5 = f4 - ((sin + f4) * f3);
-        float f6 = this.g;
-        matrix.postTranslate(f5, f6 - ((cos + f6) * f3));
-        shader2.setLocalMatrix(this.e);
-        canvas.drawRect(0.0f, 0.0f, f, f2, this.c);
-        canvas.drawRect(0.0f, 0.0f, f, f2, this.d);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i <= 0 || i2 <= 0) {
-            return;
-        }
-        Paint paint = this.c;
-        float f = i2;
-        int[] iArr = this.a;
-        float[] fArr = l;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, f, iArr, fArr, tileMode));
-        float f2 = i;
-        this.f = 0.5f * f2;
-        this.g = 0.14f * f;
-        this.d.setShader(new RadialGradient(this.f, this.g, Math.max(1.0f, Math.max(f2, f * 0.48f) * 0.72f), this.b, n, tileMode));
-    }
-
-    @Override
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        if (i == 0) {
-            a();
-        } else {
-            this.i = false;
-            removeCallbacks(this.h);
-        }
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            a();
-        } else {
-            this.i = false;
-            removeCallbacks(this.h);
-        }
-    }
-
+    /** RGB to {hue, saturation, lightness}. */
     public static float[] a(int i) {
         float f = ((i >> 16) & 255) / 255.0f;
         float f2 = ((i >> 8) & 255) / 255.0f;
@@ -195,10 +120,103 @@ public final class z6 extends View {
         return new float[]{f6, abs, f5};
     }
 
-    public final void a() {
-        if (!this.i && isAttachedToWindow() && getVisibility() == 0 && getWindowVisibility() == 0) {
-            this.i = true;
-            postOnAnimation(this.h);
+    /** Renders the header picture: {@code w} wide, {@code h} tall, waves laid out in a header {@code hh} tall. */
+    public final Bitmap a(int w, int h, float hh) {
+        int[] px = new int[w * h];
+        float[][] rgb = new float[this.b.length][];
+        for (int j = 0; j < this.b.length; j++) {
+            int c = this.b[j];
+            rgb[j] = new float[]{(c >> 16) & 255, (c >> 8) & 255, c & 255};
         }
+        float[][] edges = new float[m.length][w];
+        for (int j = 0; j < m.length; j++) {
+            float[] wave = m[j];
+            for (int x = 0; x < w; x++) {
+                float xx = x / (float) w;
+                edges[j][x] = wave[0] + (wave[1] * (xx - 0.5f)) + (wave[2] * (float) Math.sin((6.283185307179586d * xx / wave[3]) + wave[4]));
+            }
+        }
+        float[] base = new float[3];
+        for (int y = 0; y < h; y++) {
+            float yy = y / hh;
+            b(Math.min(1.0f, yy), base);
+            for (int x = 0; x < w; x++) {
+                float r = base[0];
+                float g = base[1];
+                float bl = base[2];
+                for (int j = 0; j < m.length; j++) {
+                    float e = edges[j][x];
+                    // signed distance to the wave edge in pixels, for an anti-aliased one pixel edge
+                    float dist = (yy - e) * hh;
+                    if (dist > -0.5f) {
+                        float cover = Math.min(1.0f, dist + 0.5f);
+                        float al = cover * o[j] * (1.0f - (Math.min(1.0f, Math.max(0.0f, yy - e) / m[j][5]) * 0.85f));
+                        float[] col = rgb[j];
+                        r = (r * (1.0f - al)) + (col[0] * al);
+                        g = (g * (1.0f - al)) + (col[1] * al);
+                        bl = (bl * (1.0f - al)) + (col[2] * al);
+                    }
+                }
+                px[(y * w) + x] = (-16777216) | (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(bl);
+            }
+        }
+        return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888);
+    }
+
+    /** Background gradient colour at {@code t} (0 = top, 1 = bottom of the header) into {@code out}. */
+    public final void b(float t, float[] out) {
+        int i = 0;
+        while (i < l.length - 2 && t > l[i + 1]) {
+            i++;
+        }
+        float u = Math.max(0.0f, Math.min(1.0f, (t - l[i]) / (l[i + 1] - l[i])));
+        int c0 = this.a[i];
+        int c1 = this.a[i + 1];
+        for (int s = 0; s < 3; s++) {
+            int sh = 16 - (s * 8);
+            float v0 = (c0 >> sh) & 255;
+            float v1 = (c1 >> sh) & 255;
+            out[s] = v0 + ((v1 - v0) * u);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Bitmap bitmap = this.f;
+        int width = getWidth();
+        int height = getHeight();
+        if (bitmap == null || width <= 0 || height <= 0) {
+            return;
+        }
+        int bw = bitmap.getWidth();
+        int bh = bitmap.getHeight();
+        int top = Math.min(height, bh * SCALE);
+        this.d.set(0, 0, bw, bh);
+        this.e.set(0, 0, width, top);
+        canvas.drawBitmap(bitmap, this.d, this.e, this.c);
+        if (top < height) {
+            // below the picture every column keeps its last colour
+            this.d.set(0, bh - 1, bw, bh);
+            this.e.set(0, top, width, height);
+            canvas.drawBitmap(bitmap, this.d, this.e, this.c);
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i <= 0 || i2 <= 0) {
+            return;
+        }
+        float header = i * HEADER;
+        // tall enough for the deepest wave to fade out completely
+        int h = (int) Math.min(i2, header * 1.25f);
+        try {
+            this.f = a(Math.max(1, i / SCALE), Math.max(1, h / SCALE), header / SCALE);
+        } catch (Throwable th) {
+            g7.a(6, "Header background failed", th);
+            this.f = null;
+        }
+        invalidate();
     }
 }

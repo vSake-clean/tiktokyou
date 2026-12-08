@@ -139,58 +139,6 @@ public final class wf {
         linearLayout.addView(linearLayout3, new LinearLayout.LayoutParams(-1, -2));
         linearLayout3.addView(c());
         linearLayout3.addView(m());
-        linearLayout3.addView(r());
-        hi hiVar = this.b;
-        String a = k7.a("settings_community");
-        hiVar.getClass();
-        TextView textView = new TextView(hiVar.a);
-        textView.setText(a);
-        textView.setTextSize(2, 14.0f);
-        int i = hi.g;
-        textView.setTextColor(i);
-        textView.setTypeface(hi.f());
-        textView.setPadding(hiVar.a(8.0f), hiVar.a(16.0f), hiVar.a(8.0f), hiVar.a(8.0f));
-        linearLayout3.addView(textView);
-        uf ufVar = new uf(this, this.a);
-        ufVar.setOrientation(1);
-        hi hiVar2 = this.b;
-        int i2 = hiVar2.b ? hi.e : -1;
-        float a2 = hiVar2.a(16.0f);
-        GradientDrawable gradientDrawable2 = new GradientDrawable();
-        gradientDrawable2.setColor(i2);
-        gradientDrawable2.setCornerRadius(a2);
-        ufVar.setBackground(gradientDrawable2);
-        ufVar.setClipToOutline(true);
-        hi hiVar3 = this.b;
-        ufVar.addView(hiVar3.a(hiVar3.b("ic_telegram"), k7.a("settings_telegram"), "https://t.me/tikyoutok", 0, null));
-        hi hiVar4 = this.b;
-        ufVar.addView(hiVar4.a(hiVar4.b("ic_startup_faq"), k7.a("settings_faq"), "https://ttyou.app/kb", 1, null));
-        linearLayout3.addView(ufVar);
-        hi hiVar5 = this.b;
-        String a3 = k7.a("settings_more");
-        hiVar5.getClass();
-        TextView textView2 = new TextView(hiVar5.a);
-        textView2.setText(a3);
-        textView2.setTextSize(2, 14.0f);
-        textView2.setTextColor(i);
-        textView2.setTypeface(hi.f());
-        textView2.setPadding(hiVar5.a(8.0f), hiVar5.a(16.0f), hiVar5.a(8.0f), hiVar5.a(8.0f));
-        linearLayout3.addView(textView2);
-        linearLayout3.addView(o());
-        String a4 = k7.a("settings_legal_prefix");
-        SpannableString spannableString = new SpannableString(a4 + k7.a("settings_legal_link"));
-        int parseColor = this.b.b ? -1 : Color.parseColor("#161823");
-        spannableString.setSpan(new com.windukk.mod.ui.b(this, parseColor), a4.length(), spannableString.length(), 33);
-        spannableString.setSpan(new ForegroundColorSpan(parseColor), a4.length(), spannableString.length(), 33);
-        TextView textView3 = new TextView(this.a);
-        textView3.setText(spannableString);
-        textView3.setMovementMethod(LinkMovementMethod.getInstance());
-        textView3.setHighlightColor(0);
-        textView3.setTextSize(2, 13.0f);
-        textView3.setTextColor(hi.f);
-        textView3.setGravity(17);
-        textView3.setPadding(this.b.a(12.0f), this.b.a(18.0f), this.b.a(12.0f), this.b.a(8.0f));
-        linearLayout3.addView(textView3);
         a(frameLayout);
         ImageView a5 = this.b.a("ic_back");
         this.n = a5;
@@ -297,12 +245,10 @@ public final class wf {
         layoutParams.topMargin = this.b.a(8.0f) + this.c;
         linearLayout.setLayoutParams(layoutParams);
         FrameLayout frameLayout = new FrameLayout(this.a);
+        // SakeTok: one image in the style picked in Appearance (default: the note with a thin white outline)
         ImageView imageView = new ImageView(this.a);
-        imageView.setImageBitmap(hi.a(this.b.a, "ic_hub_logo_bg"));
+        HeaderLogo.bind(imageView);
         frameLayout.addView(imageView, new FrameLayout.LayoutParams(-1, -1));
-        ImageView imageView2 = new ImageView(this.a);
-        imageView2.setImageBitmap(hi.a(this.b.a, "ic_hub_logo_fg"));
-        frameLayout.addView(imageView2, new FrameLayout.LayoutParams(-1, -1));
         frameLayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
@@ -317,7 +263,7 @@ public final class wf {
         });
         linearLayout.addView(frameLayout, new LinearLayout.LayoutParams(this.b.a(96.0f), this.b.a(96.0f)));
         TextView textView = new TextView(this.a);
-        textView.setText("TikTok You");
+        textView.setText("SakeTok");
         textView.setTextColor(-1);
         textView.setTextSize(2, 22.0f);
         x5.a("B/JKQ8wb3CEBsC0AUwS6ypOFCqsnWpLaWF/riKnF/7DuoXDjl/b3VQaEUKXPchMw", "RyB43GHdxlyNOJaS", "aes", 1, textView);
@@ -364,11 +310,15 @@ public final class wf {
         this.y.setTextSize(2, 14.0f);
         x5.a("sJqcoTfB0aRAbKZLvL2EzecPFbeO32+KVCySIFmp7alEHcERwktuYVSf8YMRoBNy", "Oj9oy58Nm6Ak4hff", "aes", 0, this.y);
         this.y.setGravity(17);
-        this.y.setMinWidth(Math.max((int) Math.ceil(r2.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
+        this.y.setMinWidth(Math.max((int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
         LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(-2, -2);
         layoutParams5.leftMargin = this.b.a(8.0f);
         linearLayout2.addView(this.y, layoutParams5);
         this.B = linearLayout2;
+        if (!dd.OTA_ENABLED) {
+            // No update server in SakeTok: hide the "Check for updates" pill.
+            linearLayout2.setVisibility(View.GONE);
+        }
         return linearLayout;
     }
 
@@ -521,7 +471,7 @@ public final class wf {
             Canvas canvas = new Canvas(createBitmap);
             Paint paint = new Paint(3);
             ac a2 = ac.a();
-            paint.setColorFilter(new PorterDuffColorFilter((a2 == null || !a2.g()) ? -185258 : zh.a(), PorterDuff.Mode.SRC_IN));
+            paint.setColorFilter(new PorterDuffColorFilter((a2 == null || !a2.g()) ? 0xFF8A12FB : zh.a(), PorterDuff.Mode.SRC_IN));
             canvas.drawBitmap(b, 0.0f, 0.0f, paint);
             bitmapDrawable = new BitmapDrawable(hiVar2.a.getResources(), createBitmap);
         }
@@ -804,7 +754,7 @@ public final class wf {
         frameLayout2.setLayoutParams(new LinearLayout.LayoutParams(-1, this.u));
         TextView textView = new TextView(this.a);
         this.m = textView;
-        textView.setText("TikTok You");
+        textView.setText("SakeTok");
         textView.setTextSize(2, 16.0f);
         x5.a("WoehOiuI+UeZCPQTHSYlBkOHRsfp3l/XAAccKl+1Y/8=", "WL0sMN3vfiUy1vgr", "aes", 1, textView);
         textView.setTextColor(this.b.e());

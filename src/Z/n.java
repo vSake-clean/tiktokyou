@@ -176,6 +176,7 @@ public abstract class n {
                             mVar.c.remove(view2);
                             it.remove();
                             z = true;
+                            break;
                         } else {
                             parent = ((View) parent).getParent();
                         }

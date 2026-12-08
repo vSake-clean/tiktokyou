@@ -71,7 +71,7 @@ public final class q6 {
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", str);
         contentValues.put("mime_type", "application/octet-stream");
-        contentValues.put("relative_path", d3.a("NjdSbfPWq71mceEOpJg0tZBKOnlzmJ8Ue9IJZv/gRF8=", "fJBiHPKsH8tvVr6c", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)));
+        contentValues.put("relative_path", d3.a("tefaKMid9u0/HSYm4hzTHMHNqzwFTFW9p6oby8i6gO4=", "fJBiHPKsH8tvVr6c", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)));
         contentValues.put("is_pending", (Integer) 1);
         Uri insert = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues);
         if (insert == null) {
@@ -92,7 +92,7 @@ public final class q6 {
             Unit unit = Unit.INSTANCE;
             contentResolver.update(insert, contentValues2, null, null);
             z = true;
-            return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + str;
+            return Environment.DIRECTORY_DOWNLOADS + "/SakeTok/" + str;
         } catch (Throwable th) {
             if (!z) {
                 contentResolver.delete(insert, null, null);
@@ -106,7 +106,7 @@ public final class q6 {
         if (externalFilesDir == null) {
             externalFilesDir = context.getFilesDir();
         }
-        File resolve = FilesKt.resolve(externalFilesDir, "TikTokYou");
+        File resolve = FilesKt.resolve(externalFilesDir, "SakeTok");
         if (!resolve.exists() && !resolve.mkdirs()) {
             throw new IOException(dm.a("80X8c48pfwm1J8MVlEYgp+OXpYlV+ehlJ7i9Kb24u5M=", "oSNs9EGerZSY6dnx", "aes", new StringBuilder(), resolve.getAbsolutePath()));
         }

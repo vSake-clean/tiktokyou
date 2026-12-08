@@ -58,14 +58,22 @@ def run(cmd):
 def filtered_support_jar(support_jar: pathlib.Path, dest: pathlib.Path) -> pathlib.Path:
     with zipfile.ZipFile(support_jar) as zin, \
             zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zout:
-        removed = 0
+        removed = lsposed = 0
         for item in zin.infolist():
             n = item.filename
             if n == "a/a.class" or n.startswith("a/a$"):
                 removed += 1
                 continue
+            # HiddenApiBypass ships with the runtime shim (reference stable dex,
+            # carried over by patch_apk.py). The partial copy compiled from
+            # src/org lacks HiddenApiBypass/LSPass and would shadow the shim's
+            # Helper classes, so keep the whole library in one place.
+            if n.startswith("org/lsposed/"):
+                lsposed += 1
+                continue
             zout.writestr(item, zin.read(n))
-    print(f"support jar: {support_jar.name} -> {dest.name} (removed {removed} a/a entries)")
+    print(f"support jar: {support_jar.name} -> {dest.name} "
+          f"(removed {removed} a/a entries, {lsposed} org/lsposed entries)")
     return dest
 
 
@@ -97,7 +105,8 @@ def build_stable(args, lib_jar: pathlib.Path, ni_jar: pathlib.Path, hap_jar: pat
     """
     print(f"stable jar: {lib_jar}")
     return run_d8(args, "stable", [str(lib_jar)],
-                  [str(args.android_jar), str(args.host_jar)], args.out)
+                  [str(args.android_jar), str(args.host_jar), str(ni_jar), str(hap_jar)],
+                  args.out)
 
 
 def build_payload(args, lib_jar: pathlib.Path, ni_jar: pathlib.Path, hap_jar: pathlib.Path) -> pathlib.Path:

@@ -58,7 +58,7 @@ public abstract class k3 {
     });
 
     public static final Thread a(Runnable runnable) {
-        Thread thread = new Thread(runnable, "TikTokYou-DashMux");
+        Thread thread = new Thread(runnable, "SakeTok-DashMux");
         thread.setDaemon(true);
         return thread;
     }
@@ -128,7 +128,7 @@ public abstract class k3 {
     }
 
     public static final void a(Context context, p4 p4Var, l3 l3Var, fg fgVar, final u3 u3Var, boolean z) {
-        File file = new File(context.getCacheDir(), "tiktokyou_dash/session_" + p4Var.a);
+        File file = new File(context.getCacheDir(), "saketok_dash/session_" + p4Var.a);
         try {
             if (!file.mkdirs() && !file.isDirectory()) {
                 throw new IllegalStateException("Cannot create DASH cache directory".toString());

@@ -336,6 +336,7 @@ public abstract class el {
             }
         }
         Context context2 = fragment.getContext();
+        activity = null;
         while (context2 != null) {
             if (context2 instanceof Activity) {
                 activity = (Activity) context2;
@@ -346,7 +347,6 @@ public abstract class el {
                 context2 = baseContext;
             }
         }
-        activity = null;
         if (activity != null && activity.getWindow() != null) {
             arrayList.add(activity.getWindow().getDecorView());
         }

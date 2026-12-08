@@ -110,7 +110,7 @@ public final class hi {
         if (ac.a().g()) {
             return zh.a();
         }
-        return Color.parseColor("#FE2B54");
+        return Color.parseColor("#8A12FB");
     }
 
     public static Bitmap b(Context context, String str) {

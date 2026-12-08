@@ -872,14 +872,14 @@ public final class v4 {
         int quality = 0;
         if (shortSide > 0) {
             int[] ladder = {144, 240, 360, 480, 540, 576, 720, 1080, 1440, 2160, 4320};
-            ArrayList fitting = new ArrayList();
+            ArrayList<Integer> fitting = new ArrayList<>();
             for (int i = 0; i < 11; i++) {
                 int step = ladder[i];
                 if (step <= shortSide) {
                     fitting.add(Integer.valueOf(step));
                 }
             }
-            Integer best = (Integer) CollectionsKt.maxOrNull(fitting);
+            Integer best = CollectionsKt.maxOrNull(fitting);
             if (best != null) {
                 quality = best.intValue();
             }

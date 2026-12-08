@@ -12,7 +12,7 @@ public abstract class j {
         if (context == null) {
             return null;
         }
-        File file = new File(context.getFilesDir(), "tiktokyoulogs");
+        File file = new File(context.getFilesDir(), "saketoklogs");
         if (file.isDirectory() || file.mkdirs()) {
             return new File(file, "ttmod-native.log").getAbsolutePath();
         }

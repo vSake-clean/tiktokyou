@@ -146,11 +146,7 @@ public final class bn extends BaseAdapter {
             UrlModel cover = item.g;
             if (thumbnail.b != cover) {
                 thumbnail.b = cover;
-                try {
-                    thumbnail.e();
-                } catch (ReflectiveOperationException e) {
-                    throw SneakyThrow.sneakyThrow(e);
-                }
+                thumbnail.e();
             }
         }
         fn owner = row.i;

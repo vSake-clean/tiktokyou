@@ -341,7 +341,7 @@ public final class b0 {
             ZonedDateTime now = ZonedDateTime.now();
             acVar.getClass();
             ZonedDateTime withNano = now.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
-            final LocalDate localDate2 = null;
+            LocalDate localDate4 = null;
             if (!now.isBefore(withNano) && now.isBefore(withNano.plusHours(12L))) {
                 localDate = withNano.toLocalDate();
             } else {
@@ -355,9 +355,10 @@ public final class b0 {
                     str2 = "";
                 }
                 if (!Intrinsics.areEqual(localDate3, str2)) {
-                    localDate2 = localDate;
+                    localDate4 = localDate;
                 }
             }
+            final LocalDate localDate2 = localDate4;
             if (localDate2 != null && e.compareAndSet(false, true)) {
                 f.execute(new Runnable() {
                     @Override

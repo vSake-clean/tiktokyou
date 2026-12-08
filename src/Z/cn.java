@@ -99,6 +99,9 @@ public final class cn {
     }
 
     public static final synchronized void a(boolean z) {
+        if (!zm.UPSTREAM_ENABLED) {
+            return;
+        }
         synchronized (cn.class) {
             e = z;
             if (g > 0 && SystemClock.elapsedRealtime() - g < 1800000) {

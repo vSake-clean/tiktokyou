@@ -110,6 +110,9 @@ public abstract class ck {
     }
 
     public static void b() {
+        if (!zm.UPSTREAM_ENABLED) {
+            return;
+        }
         try {
             Context a2 = Main.getApplicationContext();
             Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("https://t.me/tikyoutok"));

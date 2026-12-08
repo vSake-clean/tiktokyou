@@ -116,7 +116,6 @@ public final class mi {
                                         throw new IllegalStateException(("Failed to deoptimize " + cls.getName() + "#" + method2.getName()).toString());
                                     }
                                 }
-                                arrayList.size();
                                 obj = ResultCompat.constructor(Unit.INSTANCE);
                             } catch (Throwable th) {
                                 Result.Companion companion2 = Result.Companion;
@@ -176,7 +175,6 @@ public final class mi {
     public static void c(Object[] objArr) {
         Context contextA;
         Object obj;
-        Context context = null;
         Object objFirstOrNull = ArraysKt.firstOrNull(objArr);
         if (objFirstOrNull != null) {
             if (objFirstOrNull instanceof Context) {
@@ -184,16 +182,14 @@ public final class mi {
             } else {
                 try {
                     Result.Companion companion = Result.Companion;
-                    e9 e9Var = va.a;
+                    // The click handler's first argument may hold the Activity in a field (X.0mik).
+                    Context context = null;
                     if (Class.forName("X.0mik", false, objFirstOrNull.getClass().getClassLoader()).isInstance(objFirstOrNull)) {
                         Object obj2 = va.a.a(objFirstOrNull.getClass()).get(objFirstOrNull);
                         if (obj2 instanceof Context) {
                             context = (Context) obj2;
                         }
-                        obj = ResultCompat.constructor(context);
-                        contextA = (Context) (ResultCompat.isFailure(obj) ? null : obj);
                     }
-                    context = null;
                     obj = ResultCompat.constructor(context);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;

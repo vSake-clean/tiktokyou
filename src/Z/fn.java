@@ -115,7 +115,7 @@ public final class fn {
         this.g = fcVar;
         this.h = DateFormat.getDateInstance(2);
         this.i = a(ymVar.c, new Object[0]);
-        this.j = -185258;
+        this.j = 0xFF8A12FB;
         boolean z = fcVar.d;
         this.q = z ? -13224394 : -1381654;
         this.r = z ? -1973791 : -13487566;
@@ -535,7 +535,7 @@ public final class fn {
         View.OnClickListener onClickListener = str != null ? new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                fn.b(fnVar, view);
+                fn.b(fn.this, view);
             }
         } : null;
         this.p.setOnClickListener(onClickListener);
@@ -645,7 +645,7 @@ public final class fn {
         ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                fn.a(fnVar, valueAnimator);
+                fn.a(fn.this, valueAnimator);
             }
         });
         ofInt.addListener(new tg(this));
@@ -677,7 +677,7 @@ public final class fn {
             d();
             List list = SequencesKt.toList(SequencesKt.map(SequencesKt.filter(CollectionsKt.asSequence(this.y), new Function1() {
                 public final Object invoke(Object obj) {
-                    return Boolean.valueOf(fn.a(fnVar, (tm) obj));
+                    return Boolean.valueOf(fn.a(fn.this, (tm) obj));
                 }
             }), en.a));
             if (this.C && this.D) {
@@ -713,13 +713,13 @@ public final class fn {
             a.x = new Runnable() {
                 @Override
                 public final void run() {
-                    fn.a(booleanRef, this);
+                    fn.a(booleanRef, fn.this);
                 }
             };
             a.a(this.i, new Runnable() {
                 @Override
                 public final void run() {
-                    fn.a(booleanRef, a, this, list);
+                    fn.a(booleanRef, a, fn.this, list);
                 }
             });
             a.d(a("filter_cancel", new Object[0]), null);

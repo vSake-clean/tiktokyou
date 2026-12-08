@@ -291,6 +291,9 @@ public abstract class t {
         Object obj;
         int i;
         OkHttpClient okHttpClient;
+        if (!zm.UPSTREAM_ENABLED && zm.isUpstream(str)) {
+            throw new IOException("SakeTok: TikTok You API is disabled (" + str + ")");
+        }
         if (!Intrinsics.areEqual(b.get(), Boolean.TRUE)) {
             zm zmVar = zm.a;
             List list = zm.b;

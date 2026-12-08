@@ -69,8 +69,7 @@ public final class a7 {
                 a7.a(zArr, linearLayout, popupWindow, (Runnable) obj);
             }
         };
-        linearLayout.addView(a(consumer, "ic_copy", k7.a("hub_menu_my_uid"), this.c));
-        linearLayout.addView(a(consumer, "ic_mod_update", k7.a("dynamic_import_signed"), this.d));
+        // SakeTok hides "My UID" (this.c) and "Install .ttydyn" (this.d); both actions still exist.
         linearLayout.addView(a(consumer, "ic_restart", k7.a("reset_settings"), new Runnable() {
             @Override
             public final void run() {

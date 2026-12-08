@@ -48,6 +48,24 @@ public final class w5 {
         });
     }
 
+    /** SakeTok: sheet for "Max likes", same as the minimum one. */
+    public final void maxLikes() {
+        a(k7.a("filter_max_likes_sheet_title"), k7.a("filter_max_likes_sheet_desc"), "filter_input_to", y5.a().maxLikes, j -> {
+            ac.a().getClass();
+            ac.e().setMaxLikes(j);
+            this.b.run();
+        });
+    }
+
+    /** SakeTok: sheet for "Max views", same as the minimum one. */
+    public final void maxViews() {
+        a(k7.a("filter_max_views_sheet_title"), k7.a("filter_max_views_sheet_desc"), "filter_input_to", y5.a().maxViews, j -> {
+            ac.a().getClass();
+            ac.e().setMaxViews(j);
+            this.b.run();
+        });
+    }
+
     public final void a() {
         String str;
         fc a = new fc(this.a).b((CharSequence) k7.a("filter_date_sheet_title")).a((CharSequence) k7.a("filter_date_sheet_desc"));
@@ -155,11 +173,15 @@ public final class w5 {
         textView.setText(new SimpleDateFormat("dd.MM.yyyy", Locale.US).format(new Date(timeInMillis * 1000)));
     }
 
-    public final void a(String str, String str2, long j, final LongConsumer longConsumer) {
+    public final void a(String str, String str2, long j, LongConsumer longConsumer) {
+        a(str, str2, "filter_input_from", j, longConsumer);
+    }
+
+    public final void a(String str, String str2, String inputLabelKey, long j, final LongConsumer longConsumer) {
         final fc a = new fc(this.a).b((CharSequence) str).a((CharSequence) str2);
         a.w = true;
         final ec ecVar = new ec(a);
-        String a2 = k7.a("filter_input_from");
+        String a2 = k7.a(inputLabelKey);
         if (ecVar.c == null) {
             TextView a3 = a.a(14.0f, false, a.i);
             ecVar.c = a3;

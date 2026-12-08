@@ -106,7 +106,7 @@ public final class ik {
         this.i = z ? fcVar.i : -8158333;
         this.j = z ? fcVar.i : -7171947;
         this.k = z ? -12434878 : -855310;
-        this.l = -185258;
+        this.l = 0xFF8A12FB;
         this.r = ViewConfiguration.get(this.a).getScaledMinimumFlingVelocity() * 4.0f;
         eo eoVar = new eo(this.a);
         eoVar.setVerticalScrollBarEnabled(false);

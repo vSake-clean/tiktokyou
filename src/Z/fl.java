@@ -47,7 +47,7 @@ public abstract class fl {
     }
 
     public static  Thread a(Runnable runnable) {
-        Thread thread = new Thread(runnable, "TikTokYou-CommentImage");
+        Thread thread = new Thread(runnable, "SakeTok-CommentImage");
         thread.setDaemon(true);
         return thread;
     }
@@ -268,7 +268,7 @@ public abstract class fl {
         w3 w3Var = w3.a;
         String decrypt = "Photos";
         w3Var.getClass();
-        File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("IkqrhxU9Cl/Mv29cPTbMVdbhbvbYfXvjjFVlllIkSxI=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt));
+        File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("wMjVr/vs4Ib+E5WzmDzrkeSqbC0G/gwCUixEWUoQrqk=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt));
         file.mkdirs();
         if (!file.isDirectory() && !file.mkdirs()) {
             throw new IllegalStateException("Cannot create " + file);

@@ -105,18 +105,19 @@ public final class pg {
         if (obj3 == null) {
             pg pgVar = a;
             pgVar.getClass();
+            field = null;
             loop0: for (Class<?> cls2 = obj.getClass(); cls2 != null && !Intrinsics.areEqual(cls2, Object.class); cls2 = cls2.getSuperclass()) {
                 Field[] declaredFields = cls2.getDeclaredFields();
                 int length = declaredFields.length;
                 for (int i = 0; i < length; i++) {
-                    field = declaredFields[i];
-                    if (!Modifier.isStatic(field.getModifiers()) && Aweme.class.isAssignableFrom(field.getType())) {
-                        field.setAccessible(true);
+                    Field candidate = declaredFields[i];
+                    if (!Modifier.isStatic(candidate.getModifiers()) && Aweme.class.isAssignableFrom(candidate.getType())) {
+                        candidate.setAccessible(true);
+                        field = candidate;
                         break loop0;
                     }
                 }
             }
-            field = null;
             if (field != null) {
                 obj3 = field;
             } else {

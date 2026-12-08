@@ -74,6 +74,14 @@ public final class dg {
     public final void a(final Activity activity) {
         Object obj;
         ac.a.getClass();
+        if (!zm.UPSTREAM_ENABLED) {
+            if (!ac.e().H) {
+                ac.e().e(false);
+                ac.e().m(false);
+                ac.e().b();
+            }
+            return;
+        }
         if (!ac.e().H && c.compareAndSet(false, true)) {
             try {
                 Result.Companion companion = Result.Companion;
@@ -82,7 +90,7 @@ public final class dg {
                 final Ref.BooleanRef booleanRef2 = new Ref.BooleanRef();
                 final Ref.IntRef intRef = new Ref.IntRef();
                 intRef.element = 4;
-                final fc a2 = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
+                final fc a2 = new fc(activity).b("ic_startup_logo").b((CharSequence) k7.a("startup_title", "SakeTok")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
                 a2.v = false;
                 a2.b.setCancelable(false);
                 LinearLayout a3 = a2.a(12);

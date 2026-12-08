@@ -39,6 +39,13 @@ public final class dd {
     public static volatile Throwable f;
     public static final String g;
 
+    /**
+     * OTA is switched off in this build: the mod never checks the update server and never
+     * downloads or stages a dynamic module, so an official payload cannot replace the one
+     * built from this tree. A module can still be imported by hand from a file (Z.ei / p0).
+     */
+    public static final boolean OTA_ENABLED = false;
+
     static {
         a = new dd();
         e = zm.b("api/v1/updates");
@@ -84,6 +91,9 @@ public final class dd {
     }
 
     public static final synchronized void a() {
+        if (!OTA_ENABLED) {
+            return;
+        }
         synchronized (dd.class) {
             ScheduledFuture scheduledFuture = d;
             if (scheduledFuture == null || scheduledFuture.isDone()) {
@@ -154,6 +164,18 @@ public final class dd {
     public static void a(final boolean z, final bd bdVar) {
         cd cdVar2;
         f = null;
+        if (!OTA_ENABLED) {
+            g7.a(4, g7.a("OTA disabled in this build: update check skipped (manual=%s)", new Object[]{Boolean.valueOf(z)}), null);
+            if (bdVar != null) {
+                c.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        dd.a(bdVar, cd.a);
+                    }
+                });
+            }
+            return;
+        }
         try {
             cdVar2 = (cd) t.a(new Callable() {
                 @Override
@@ -320,6 +342,9 @@ public final class dd {
     }
 
     public static void a(Context context, ad adVar, boolean z) throws IOException {
+        if (!OTA_ENABLED) {
+            throw new IOException("OTA is disabled in this build");
+        }
         File file = new File(context.getCacheDir(), "tty_ota");
         if (!file.isDirectory() && !file.mkdirs()) {
             throw new IOException("Cannot create OTA cache directory");

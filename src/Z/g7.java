@@ -250,7 +250,7 @@ public abstract class g7 {
             ContentValues values = new ContentValues();
             values.put("_display_name", name);
             values.put("mime_type", mimeType);
-            values.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/TikTokYou");
+            values.put("relative_path", Environment.DIRECTORY_DOWNLOADS + "/SakeTok");
             values.put("is_pending", Integer.valueOf(1));
             Uri uri = context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
             if (uri == null) {
@@ -273,7 +273,7 @@ public abstract class g7 {
                 done.put("is_pending", Integer.valueOf(0));
                 context.getContentResolver().update(uri, done, null, null);
                 published = true;
-                return Environment.DIRECTORY_DOWNLOADS + "/TikTokYou/" + name;
+                return Environment.DIRECTORY_DOWNLOADS + "/SakeTok/" + name;
             } catch (Throwable th) {
                 if (!published) {
                     context.getContentResolver().delete(uri, null, null);
@@ -285,7 +285,7 @@ public abstract class g7 {
         if (base == null) {
             base = context.getFilesDir();
         }
-        File dir = new File(base, "TikTokYou");
+        File dir = new File(base, "SakeTok");
         if (!dir.exists() && !dir.mkdirs()) {
             throw new IOException("Cannot create " + dir.getAbsolutePath());
         }

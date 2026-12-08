@@ -75,7 +75,7 @@ public final class ng {
         imageView2.setClipToOutline(true);
         imageView2.setOutlineProvider(new lg());
         linearLayout3.addView(imageView2, a(30, 30, 10));
-        TextView b = this.c.b("TikTok You");
+        TextView b = this.c.b("SakeTok");
         b.setSingleLine(true);
         linearLayout3.addView(b, a(-2, -2, 10));
         ImageView imageView3 = new ImageView(this.a);

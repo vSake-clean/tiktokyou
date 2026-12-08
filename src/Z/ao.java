@@ -108,6 +108,9 @@ public final class ao {
     }
 
     public final synchronized void d() {
+        if (!zm.UPSTREAM_ENABLED) {
+            return;
+        }
         ScheduledFuture scheduledFuture = g;
         if ((scheduledFuture == null || scheduledFuture.isDone()) && b() && wn.a("ping")) {
             g = c.schedule(new Runnable() {

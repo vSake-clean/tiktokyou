@@ -71,8 +71,15 @@ public class af extends BaseActivity {
         finish();
     }
 
-    /* renamed from: c, reason: merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public final void a(ScrollView scrollView, TextView textView) {
+        c(scrollView, textView);
+    }
+
     public final void b(ScrollView scrollView, TextView textView) {
+        c(scrollView, textView);
+    }
+
+    public final void c(ScrollView scrollView, TextView textView) {
         if (this.h == null || this.j == null || this.i == null) {
             return;
         }
@@ -439,7 +446,7 @@ public class af extends BaseActivity {
             if (ac.a().g()) {
                 parseColor = zh.a();
             } else {
-                parseColor = Color.parseColor("#FE2B54");
+                parseColor = Color.parseColor("#8A12FB");
             }
         } else {
             parseColor = Color.parseColor((this.b ? "#555555" : "#BBBBBB"));

@@ -267,6 +267,12 @@ public abstract class m5 {
             if (minPlays != 0 && minPlays > statistics.getPlayCount()) {
                 return true;
             }
+            if (settings.maxLikes != 0 && statistics.getDiggCount() > settings.maxLikes) {
+                return true;
+            }
+            if (settings.maxViews != 0 && statistics.getPlayCount() > settings.maxViews) {
+                return true;
+            }
         }
         if (minCreateTime != 0 && minCreateTime > aweme.getCreateTime()) {
             return true;

@@ -74,7 +74,7 @@ public class c6 extends BaseActivity {
         if (ac.a().g()) {
             parseColor = zh.a();
         } else {
-            parseColor = Color.parseColor("#FE2B54");
+            parseColor = Color.parseColor("#8A12FB");
         }
         LinearLayout linearLayout2 = new LinearLayout(this);
         linearLayout2.setOrientation(0);
@@ -241,7 +241,7 @@ public class c6 extends BaseActivity {
         if (ac.a().g()) {
             parseColor = zh.a();
         } else {
-            parseColor = Color.parseColor("#FE2B54");
+            parseColor = Color.parseColor("#8A12FB");
         }
         float a = a(24.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();

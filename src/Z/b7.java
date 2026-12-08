@@ -72,7 +72,7 @@ public class b7 extends BaseActivity {
             if (ac.a().g()) {
                 parseColor = zh.a();
             } else {
-                parseColor = Color.parseColor("#FE2B54");
+                parseColor = Color.parseColor("#8A12FB");
             }
         } else {
             parseColor = Color.parseColor((this.a ? "#555555" : "#BBBBBB"));
@@ -168,7 +168,7 @@ public class b7 extends BaseActivity {
             return;
         }
         linearLayout.removeAllViews();
-        ArrayList a = j7.a((Context) this);
+        ArrayList a = j7.visible((Context) this);
         int i = 0;
         if (a.isEmpty()) {
             LinearLayout linearLayout2 = this.d;

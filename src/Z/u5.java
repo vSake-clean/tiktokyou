@@ -21,6 +21,8 @@ public final class u5 {
     public TextView f;
     public TextView g;
     public TextView h;
+    public TextView maxLikesValue;
+    public TextView maxViewsValue;
 
     public u5(t5 t5Var, final hi hiVar) {
         this.a = t5Var;
@@ -70,6 +72,8 @@ public final class u5 {
                 w5Var.b();
             }
         }));
+        this.maxLikesValue = this.c.a();
+        c.addView(this.c.a("ic_like", k7.a("filter_max_likes"), this.maxLikesValue, this.d::maxLikes));
         this.g = this.c.a();
         zf zfVar2 = this.c;
         String decrypt2 = "ic_views";
@@ -83,6 +87,8 @@ public final class u5 {
                 w5Var2.c();
             }
         }));
+        this.maxViewsValue = this.c.a();
+        c.addView(this.c.a("ic_views", k7.a("filter_max_views"), this.maxViewsValue, this.d::maxViews));
         this.h = this.c.a();
         zf zfVar3 = this.c;
         String decrypt3 = "ic_clock";
@@ -164,6 +170,12 @@ public final class u5 {
         if (textView3 != null) {
             a.getClass();
             textView3.setText(String.valueOf(ac.e().C));
+        }
+        if (this.maxLikesValue != null) {
+            this.maxLikesValue.setText(String.valueOf(ac.e().maxLikes));
+        }
+        if (this.maxViewsValue != null) {
+            this.maxViewsValue.setText(String.valueOf(ac.e().maxViews));
         }
         if (this.h != null) {
             a.getClass();

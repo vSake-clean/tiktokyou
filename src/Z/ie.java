@@ -50,7 +50,7 @@ public abstract class ie {
     });
 
     public static final Thread a(Runnable runnable) {
-        Thread thread = new Thread(runnable, "TikTokYou-Progressive");
+        Thread thread = new Thread(runnable, "SakeTok-Progressive");
         thread.setDaemon(true);
         return thread;
     }
@@ -81,7 +81,7 @@ public abstract class ie {
     }
 
     public static final void a(Context context, p4 p4Var, o3 o3Var, fg fgVar, final t3 t3Var, boolean z) {
-        File file = new File(context.getCacheDir(), "tiktokyou_progressive/session_" + p4Var.a);
+        File file = new File(context.getCacheDir(), "saketok_progressive/session_" + p4Var.a);
         try {
             if (!file.mkdirs() && !file.isDirectory()) {
                 throw new IllegalStateException("Cannot create progressive cache directory".toString());

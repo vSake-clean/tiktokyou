@@ -397,13 +397,13 @@ public abstract class z2 {
             w3 w3Var = w3.a;
             String decrypt2 = "Videos";
             w3Var.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("IkqrhxU9Cl/Mv29cPTbMVdbhbvbYfXvjjFVlllIkSxI=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt2));
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("803KlC0Zs675e3nceKa1xVsKN8hNcPD/438HIIROe+Q=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt2));
             file.mkdirs();
         } else {
             w3 w3Var2 = w3.a;
             String decrypt3 = "Photos";
             w3Var2.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("IkqrhxU9Cl/Mv29cPTbMVdbhbvbYfXvjjFVlllIkSxI=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt3));
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("iCsvJRTSFVxuFLQX5f792NLUehdGiTTwfdU0MZifUh0=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt3));
             file.mkdirs();
         }
         file.mkdirs();

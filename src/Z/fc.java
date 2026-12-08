@@ -65,7 +65,7 @@ public final class fc {
         this.a = activity;
         this.d = (activity.getResources().getConfiguration().uiMode & 48) == 32;
         try {
-            iA = ac.a().g() ? zh.a() : -119980;
+            iA = ac.a().g() ? zh.a() : 0xFF8A12FB; // SakeTok default accent (was TikTok red)
         } catch (Throwable th) {
         }
         this.e = iA;
@@ -398,8 +398,7 @@ public final class fc {
         this.x.run();
     }
 
-    /* renamed from: a, reason: merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
-    public final void c(Runnable runnable) {
+    public final void a(Runnable runnable) {
         try {
             jc jcVar = this.b;
             if (jcVar instanceof jc) {
@@ -421,6 +420,14 @@ public final class fc {
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th2);
         }
+    }
+
+    public final void b(Runnable runnable) {
+        a(runnable);
+    }
+
+    public final void c(Runnable runnable) {
+        a(runnable);
     }
 
     public final LinearLayout a(int i) {
@@ -527,7 +534,8 @@ public final class fc {
         a(linearLayout, 4);
         linearLayout.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         final TextView[] textViewArr = new TextView[charSequenceArr.length];
-        for (final int i3 = 0; i3 < charSequenceArr.length; i3++) {
+        for (int i4 = 0; i4 < charSequenceArr.length; i4++) {
+            final int i3 = i4;
             TextView a2 = a(14.0f, false, this.j);
             a2.setText(charSequenceArr[i3]);
             a2.setGravity(17);

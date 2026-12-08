@@ -189,7 +189,7 @@ public abstract class yn {
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         String format = simpleDateFormat.format(new Date());
         StringBuilder sb = new StringBuilder();
-        io.a("gBgivogmUARpA93R7nZa9SSGJVI8o04SCTeVpjEoM0M=", "dCOOaJpDmPTXOtM3", "aes", sb, str).append('\n');
+        io.a("+MpK7xOwo04v3zNfpmgyWPnI+VMjwBjqN19IyoCIsz0=", "dCOOaJpDmPTXOtM3", "aes", sb, str).append('\n');
         io.a("dckviRx8Mb/5yJwh1p9RJZ4imDR5levQJVl02DxsMKU=", "yZoB8yP2xkBxQd1i", "aes", sb, format).append('\n');
         sb.append("mod: ").append(Main.MOD_VERSION).append(" (").append(Main.versionCode).append(")\n");
         StringBuilder append = sb.append("tiktok: ");
@@ -275,7 +275,7 @@ public abstract class yn {
         try {
             Result.Companion companion = Result.Companion;
             Object systemService = sfVar.getSystemService("clipboard");
-            ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText("TikTok You report", str));
+            ((ClipboardManager) systemService).setPrimaryClip(ClipData.newPlainText("SakeTok report", str));
             obj = ResultCompat.constructor(Boolean.TRUE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;

@@ -21,6 +21,26 @@ public final class zm {
     public static final HashMap c;
     public static volatile String d;
 
+    /**
+     * SakeTok does not talk to the TikTok You servers. Every request to the hosts in {@link #b}
+     * (update catalog, sync, supporter badges, statistics ping) is refused in Z.t before it is
+     * sent, and the schedulers that would poll them (Z.cn sync, Z.ao ping, Z.dd OTA) stay off.
+     */
+    public static final boolean UPSTREAM_ENABLED = false;
+
+    /** True when {@code url} points at one of the original TikTok You API hosts. */
+    public static boolean isUpstream(String url) {
+        if (url == null) {
+            return false;
+        }
+        for (Object host : b) {
+            if (url.startsWith((String) host)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static {
         a = new zm();
         b = CollectionsKt.listOf(new String[]{"https://api.ttyou.app/", "https://tiktokyou.yzewe.ru/", "https://tiktokyou-fb.yzewe.ru/"});

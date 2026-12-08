@@ -89,7 +89,7 @@ public final class d4 {
             if (th4 != null) {
                 g7.a(6, g7.a("Photo gallery temp-dir redirect unavailable", new Object[0]), th4);
             }
-            g7.a(4, g7.a("Hooked download MediaStore routing to Download/TikTokYou", new Object[0]), null);
+            g7.a(4, g7.a("Hooked download MediaStore routing to Download/SakeTok", new Object[0]), null);
         }
     }
 
@@ -136,6 +136,6 @@ public final class d4 {
             throw SneakyThrow.sneakyThrow(e);
         }
         a2.setAccessible(true);
-        HookBridge.hookAllConstructors(cls, new d4$hookPhotoGalleryTempDir$1(new File(Main.getApplicationContext().getCacheDir(), "tiktokyou_photo_save"), a2));
+        HookBridge.hookAllConstructors(cls, new d4$hookPhotoGalleryTempDir$1(new File(Main.getApplicationContext().getCacheDir(), "saketok_photo_save"), a2));
     }
 }

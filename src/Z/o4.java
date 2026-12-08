@@ -54,7 +54,7 @@ public final class o4 {
     }
 
     public static final Thread a(Runnable runnable) {
-        Thread thread = new Thread(runnable, "TikTokYou-DownloadWeb");
+        Thread thread = new Thread(runnable, "SakeTok-DownloadWeb");
         thread.setDaemon(true);
         return thread;
     }

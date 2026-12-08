@@ -390,7 +390,6 @@ public final class al extends View {
 
     public final void a(Canvas canvas, float f, Bitmap bitmap, String str, String str2, boolean z, boolean z2, String str3, String str4) {
         float f2;
-        Object r10;
         String str5;
         float f3;
         float f4;
@@ -412,14 +411,13 @@ public final class al extends View {
         this.c.setTypeface(z ? this.g : this.h);
         this.c.setTextSize(10.885f);
         float f7 = f6 - this.c.getFontMetrics().top;
-        this.c.getTextBounds(str, 0, str.length(), new Rect());
-        float f8 = ((r1.top + r1.bottom) / 2.0f) + f7;
+        Rect rect = new Rect();
+        this.c.getTextBounds(str, 0, str.length(), rect);
+        float f8 = ((rect.top + rect.bottom) / 2.0f) + f7;
         if (str4 == null) {
             f2 = 6.005f;
-            r10 = 0;
         } else {
             f2 = 6.005f;
-            r10 = 0;
             a(canvas, this.B, a + 0.50649977f, (f8 + 0.8f) - 7.0f, 14.0f, 14.0f, this.N);
         }
         if (!"streak".equals(str4)) {
@@ -439,7 +437,7 @@ public final class al extends View {
             this.c.setColor(-5658199);
             Paint.FontMetrics fontMetrics = this.c.getFontMetrics();
             canvas.drawText(decrypt, f10, (f8 + 0.25f) - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f), this.c);
-            a(canvas, this.A, a("634", 10.134f, r10) + 3.753f + f10 + 0.98500013f, (f8 + 0.5f) - 3.875f, 7.75f, 7.75f, this.M);
+            a(canvas, this.A, a("634", 10.134f, false) + 3.753f + f10 + 0.98500013f, (f8 + 0.5f) - 3.875f, 7.75f, 7.75f, this.M);
         }
         int i = z ? this.J : -8026747;
         this.c.setTypeface(z2 ? this.g : this.h);
@@ -448,10 +446,10 @@ public final class al extends View {
             str6 = str2;
         } else {
             int length = str2.length();
-            while (length > 0 && this.c.measureText(str2.substring(r10, length) + "…") > 187.669f) {
+            while (length > 0 && this.c.measureText(str2.substring(0, length) + "…") > 187.669f) {
                 length--;
             }
-            str6 = str2.substring(r10, length) + "…";
+            str6 = str2.substring(0, length) + "…";
         }
         a(canvas, str6, 62.306f, f6 + 18.016f, 10.134f, i, z2);
         float f11 = f + f3;

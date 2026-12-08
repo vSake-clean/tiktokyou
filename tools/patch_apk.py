@@ -14,6 +14,10 @@
      target lacks them, so the payload resolves its runtime dependencies.
   3. Replace assets/tty/bundled/classes.dex with the rebuilt payload dex and
      rewrite assets/tty/bundled/manifest.json hashes/sizes.
+     Native hook runtime: when build/native/arm64-v8a/libttmod.so exists
+     (tools/build_native.py), it ships as libttmod.so and the proprietary
+     src/proprietary/libttmod.so ships as libttmod_orig.so (SONAME renamed),
+     which the replacement loads for its remaining natives.
   4. zipalign + apksigner (debug keystore) + verify.
 
 Usage:
@@ -21,7 +25,7 @@ Usage:
       [--stable build/mod/stable.dex] [--payload build/mod/payload.dex]
       [--out build/patch/<stem>-patched.apk] [--build-tools <dir>]
       [--keystore ~/.android/debug.keystore] [--alias androiddebugkey]
-      [--storepass android] [--no-sign]
+      [--storepass android] [--no-sign] [--native-lib build/native/arm64-v8a/libttmod.so]
 """
 import argparse
 import hashlib
@@ -38,6 +42,7 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 import env  # noqa: E402
+import native_lib  # noqa: E402
 
 DEX_RE = re.compile(r"classes(\d*)\.dex")
 STABLE_MARKERS = (b"Lcom/windukk/stable/StableBootstrap;",)
@@ -45,6 +50,11 @@ SHIM_MARKERS = (b"RuntimeRegistered", b"ni/shikatu")
 PAYLOAD_ENTRY = "assets/tty/bundled/classes.dex"
 MANIFEST_ENTRY = "assets/tty/bundled/manifest.json"
 SKIP_PREFIXES = ("META-INF/",)
+# Packages rebuilt from src/ into stable.dex (tools/build_support_jar.py ROOTS).
+# When the reference ships the ni.shikatu shim inside its stable dex, these are
+# cut out and the rest (ni.shikatu, org.lsposed, androidx, annotations) is kept.
+REBUILT_PREFIXES = ("a/", "b/", "c/", "util/", "com/windukk/", "com/vapro/", "com/ss/")
+DEX_API = {b"035": 24, b"037": 25, b"038": 26, b"039": 28, b"040": 30}
 
 
 def sha256(data: bytes) -> str:
@@ -115,16 +125,23 @@ def inject_entrypoint(classes_dex_bytes: bytes, manifest_bytes: bytes,
         aweme_smali = candidates[0]
 
         text = aweme_smali.read_text(encoding="utf-8")
-        hook_call = "invoke-static {p0, p1}, Lcom/windukk/stable/StableBootstrap;->start(Landroid/app/Application;Landroid/content/Context;)V"
-        if hook_call in text:
+        start_sig = "Lcom/windukk/stable/StableBootstrap;->start(Landroid/app/Application;Landroid/content/Context;)V"
+        if start_sig in text:
             print("entrypoint hook already present in AwemeHostApplication")
             return classes_dex_bytes
 
-        target_call = "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V"
-        if target_call not in text:
+        # The super call's registers depend on the host build: p0/p1 in small
+        # methods, moved copies (e.g. {v7, v6} in 47.9.3, .registers 21) otherwise.
+        # Reuse the same registers: they hold this/context and fit a 35c invoke.
+        target_re = re.compile(
+            r"invoke-super \{(\w+), (\w+)\}, "
+            r"Landroid/app/Application;->attachBaseContext\(Landroid/content/Context;\)V")
+        m = target_re.search(text)
+        if not m:
             raise RuntimeError("invoke-super attachBaseContext not found in AwemeHostApplication.smali")
+        hook_call = f"invoke-static {{{m.group(1)}, {m.group(2)}}}, {start_sig}"
 
-        patched_text = text.replace(target_call, f"{target_call}\n\n    {hook_call}", 1)
+        patched_text = text[:m.end()] + f"\n\n    {hook_call}" + text[m.end():]
         aweme_smali.write_text(patched_text, encoding="utf-8")
         print("injected StableBootstrap.start() into AwemeHostApplication.smali")
 
@@ -142,6 +159,50 @@ def inject_entrypoint(classes_dex_bytes: bytes, manifest_bytes: bytes,
 
         print(f"successfully patched classes.dex ({len(patched_dex)} bytes)")
         return patched_dex
+    finally:
+        remove_dir(temp_dir)
+
+
+def extract_shim_dex(dex_bytes: bytes, work_dir: pathlib.Path, j_env: dict) -> bytes:
+    """Return the reference stable dex minus the classes rebuilt from src/.
+
+    The reference mod keeps the stable layer and the runtime shim (ni.shikatu,
+    org.lsposed, androidx annotations) in one dex. The rebuilt stable dex only
+    holds the stable layer, so the shim part is carved out with baksmali/smali.
+    """
+    baksmali = TOOLS / "bin" / "baksmali.jar"
+    smali = TOOLS / "bin" / "smali.jar"
+    for jar in (baksmali, smali):
+        if not jar.is_file():
+            raise RuntimeError(f"{jar.name} not found at {jar}")
+    api = DEX_API.get(dex_bytes[4:7], 26)
+    temp_dir = work_dir / f".shim_{os.getpid()}"
+    remove_dir(temp_dir)
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        src = temp_dir / "ref.dex"
+        src.write_bytes(dex_bytes)
+        out_dir = temp_dir / "smali"
+        r = subprocess.run(["java", "-jar", str(baksmali), "d", str(src), "-o", str(out_dir)],
+                           env=j_env, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"baksmali failed: {r.stderr}")
+        kept = dropped = 0
+        for f in sorted(out_dir.rglob("*.smali")):
+            if f.relative_to(out_dir).as_posix().startswith(REBUILT_PREFIXES):
+                f.unlink()
+                dropped += 1
+            else:
+                kept += 1
+        if kept == 0:
+            raise RuntimeError("reference stable dex holds no shim classes")
+        shim = temp_dir / "shim.dex"
+        r = subprocess.run(["java", "-jar", str(smali), "a", "-a", str(api), str(out_dir),
+                            "-o", str(shim)], env=j_env, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"smali failed: {r.stderr}")
+        print(f"shim dex: kept {kept} classes, dropped {dropped} rebuilt classes (api {api})")
+        return shim.read_bytes()
     finally:
         remove_dir(temp_dir)
 
@@ -191,6 +252,11 @@ def main() -> int:
     ap.add_argument("--alias", default="androiddebugkey")
     ap.add_argument("--storepass", default="android")
     ap.add_argument("--no-sign", action="store_true")
+    ap.add_argument("--native-lib", type=pathlib.Path,
+                    default=PROJECT / "build" / "native" / "arm64-v8a" / "libttmod.so",
+                    help="replacement libttmod.so from tools/build_native.py")
+    ap.add_argument("--no-native", action="store_true",
+                    help="ship only the original libttmod.so")
     args = ap.parse_args()
 
     target = pathlib.Path(args.apk).resolve()
@@ -271,9 +337,26 @@ def main() -> int:
                     rel = f"res/{p.relative_to(local_res).as_posix()}"
                     plan[rel] = ("file", p)
 
+        # Overlay compiled resources verbatim, by their path inside the APK (binary XML drawables
+        # written by tools/make_icons.py: the SakeTok launcher icons). They replace files whose
+        # resource entries already exist, so resources.arsc stays untouched.
+        local_compiled = PROJECT / "src" / "res_compiled"
+        if local_compiled.is_dir():
+            for p in sorted(local_compiled.rglob("*")):
+                if p.is_file():
+                    plan[p.relative_to(local_compiled).as_posix()] = ("file", p)
+
         local_ttmod = PROJECT / "src" / "proprietary" / "libttmod.so"
-        if local_ttmod.is_file():
+        native_ttmod = args.native_lib.resolve()
+        if not args.no_native and native_ttmod.is_file() and local_ttmod.is_file():
+            plan["lib/arm64-v8a/libttmod.so"] = ("file", native_ttmod)
+            plan["lib/arm64-v8a/libttmod_orig.so"] = (
+                "bytes", native_lib.rename_soname(local_ttmod.read_bytes()), zipfile.ZIP_DEFLATED)
+            print(f"native: {native_ttmod.name} (LSPlant runtime) + original as libttmod_orig.so")
+        elif local_ttmod.is_file():
             plan["lib/arm64-v8a/libttmod.so"] = ("file", local_ttmod)
+            print(f"WARNING: {native_ttmod} not found (run tools/build_native.py): shipping the "
+                  "original libttmod.so, whose hooks stay inactive on newer ART builds")
 
         mode = args.mode
         if mode == "auto":
@@ -314,11 +397,14 @@ def main() -> int:
                 if not DEX_RE.fullmatch(name):
                     continue
                 data = zr.read(name)
-                if any(m in data for m in SHIM_MARKERS) and not any(
-                        m in data for m in STABLE_MARKERS):
-                    maxn += 1
-                    plan[f"classes{maxn}.dex"] = ("bytes", data, zipfile.ZIP_DEFLATED)
-                    carried += 1
+                if not any(m in data for m in SHIM_MARKERS):
+                    continue
+                if any(m in data for m in STABLE_MARKERS):
+                    # Shim shares the dex with the reference's own stable layer.
+                    data = extract_shim_dex(data, out.parent, j_env)
+                maxn += 1
+                plan[f"classes{maxn}.dex"] = ("bytes", data, zipfile.ZIP_DEFLATED)
+                carried += 1
             if carried:
                 print(f"carried over {carried} shim dex(es) from the reference")
 

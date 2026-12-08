@@ -207,19 +207,13 @@ public abstract class u2 {
 
     public static void a(Class cls, String[] strArr) {
         for (Method method : cls.getDeclaredMethods()) {
-            int length = strArr.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    break;
-                }
-                if (strArr[i].equals(method.getName())) {
+            for (String name : strArr) {
+                if (name.equals(method.getName())) {
                     Class<?> returnType = method.getReturnType();
                     if (returnType == Boolean.TYPE || returnType == Boolean.class) {
                         HookBridge.hookMethod(method, ReplaceMethod.returnConstant(Boolean.TRUE));
                     }
-                } else {
-                    i++;
+                    break;
                 }
             }
         }

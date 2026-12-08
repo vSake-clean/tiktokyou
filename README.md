@@ -1,4 +1,5 @@
-## tiktokyou (reversed) :3
+## SakeTok :3
+a fork of the reversed TikTok You 5.2 (TikTok 47.9.3): own name, own runtime, no ties to the old servers.
 i decompiled and made the code (almost) readable and compilable :)
 
 made in 2 days with deepseek v4.1 flash & gemini 3.8 flash
@@ -16,8 +17,11 @@ the tools that did the heavy lifting:
 - `baksmali` / `smali`, disassembly when a method needed to be read instruction by instruction
 - `dex2jar`: host classpath generation for `libGen`
 - python 3: the actual build, extract and patch scripts in `tools/`
+- [LSPlant](https://github.com/JingMatrix/LSPlant) (JingMatrix fork, LGPL-3.0): ART hook engine of the replacement `libttmod.so` in `native/ttmod`, built with the Android NDK + CMake
 
 ### modifications i made after finishing src recovery
+- renamed the mod to SakeTok (settings, dialogs, crash reports, `Download/SakeTok` folder)
+- cut every connection to the TikTok You servers: OTA updates, sync, supporter badges and the statistics ping are off (`Z.zm.UPSTREAM_ENABLED`, `Z.dd.OTA_ENABLED`); the startup consent dialog and the Telegram/FAQ/terms/donate links are gone
 - bypassed anti-tamper & signature verification
 - fixed app icon rendering bugs
 - fixed runtime crashes and hook constructor issues
@@ -87,6 +91,7 @@ Things found along the way:
 3. run `./gradlew supportJar` to compile the support layer (stable hooks, HookBridge, etc.); dependencies are fetched from Maven automatically
 4. run `./gradlew buildDex`, it'll build the mod, output will be in `build/mod`
 5. and finally run `./gradlew patch com.zhiliaoapp.musically*.apk` to patch vanilla tiktok
+   - `patch` also builds the native hook runtime (`./gradlew nativeLib`): install `ndk` and `cmake` from the Android SDK; LSPlant gets cloned into `native/third_party/` on the first build. `-PnoNative` skips it and ships the stock `libttmod.so` (whose hooks silently do nothing on newer ART builds)
 
 ### run status
 it boots! tested on ASUS Zenfone 3 (2017), Android 9 :3

@@ -39,6 +39,7 @@ def main() -> int:
         print(f"ERROR: apk not found: {args.apk}")
         return 1
     args.raw.parent.mkdir(parents=True, exist_ok=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
 
     print(f"$ {args.dex2jar} -f {args.apk} -o {args.raw}")
     r = subprocess.run([args.dex2jar, "-f", str(args.apk), "-o", str(args.raw)])
