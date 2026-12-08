@@ -194,7 +194,7 @@ public final class x {
         gridLayout.setClipChildren(false);
         this.d = gridLayout;
         this.e = j7.a();
-        ArrayList a = j7.a((Context) this.a);
+        ArrayList a = j7.visible((Context) this.a);
         int size = a.size();
         i7 i7Var = null;
         int i = 0;
@@ -319,7 +319,7 @@ public final class x {
                 i = a == null ? -16524603 : zh.a(a);
             }
         } else {
-            i = -119980;
+            i = 0xFF8A12FB;
         }
         cl.a(this.a, this.b, i, new IntConsumer() { // from class: Z.x$$ExternalSyntheticLambda0
             @Override // java.util.function.IntConsumer
@@ -559,6 +559,12 @@ public final class x {
         linearLayout.addView(a());
         linearLayout.addView(a(k7.a("section_font")));
         linearLayout.addView(d());
+        linearLayout.addView(a(k7.a("section_header_logo")));
+        linearLayout.addView(HeaderLogo.card(this.a, this.b));
+        linearLayout.addView(a(k7.a("section_emoji")));
+        linearLayout.addView(EmojiStyle.card(this.a, this.b));
+        linearLayout.addView(a(k7.a("section_sticker_packs")));
+        linearLayout.addView(StickerPackUi.card(this.a, this.b));
     }
 
     public final TextView a(String str) {
@@ -764,9 +770,9 @@ public final class x {
         view.setVisibility(z ? 0 : 4);
         frameLayout.addView(view, new FrameLayout.LayoutParams(a2, a2));
         ImageView imageView = new ImageView(this.a);
-        Drawable a5 = j7.a(this.a, i7Var);
-        if (a5 instanceof AdaptiveIconDrawable) {
-            AdaptiveIconDrawable adaptiveIconDrawable = (AdaptiveIconDrawable) a5;
+        Drawable iconDrawable = j7.a(this.a, i7Var);
+        if (iconDrawable instanceof AdaptiveIconDrawable) {
+            AdaptiveIconDrawable adaptiveIconDrawable = (AdaptiveIconDrawable) iconDrawable;
             Drawable background = adaptiveIconDrawable.getBackground();
             Drawable foreground = adaptiveIconDrawable.getForeground();
             if (background == null) {
@@ -775,10 +781,10 @@ public final class x {
             if (foreground == null) {
                 foreground = new ColorDrawable(0);
             }
-            a5 = new LayerDrawable(new Drawable[]{background, foreground});
+            iconDrawable = new LayerDrawable(new Drawable[]{background, foreground});
         }
-        if (a5 != null) {
-            imageView.setImageDrawable(a5);
+        if (iconDrawable != null) {
+            imageView.setImageDrawable(iconDrawable);
         }
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setClipToOutline(true);
@@ -832,7 +838,8 @@ public final class x {
         boolean g = ac.a().g();
         int i = y5.a().r;
         zh.d = false;
-        this.c.addView(a(-119980, "ic_tiktok", 1, !g, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda1
+        // SakeTok: the default accent is purple with the SakeTok note (was TikTok red with the TikTok note)
+        this.c.addView(a(0xFF8A12FB, "ic_saketok", 1, !g, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
                 x.f();

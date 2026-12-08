@@ -15,6 +15,13 @@ public final class bc {
     public long B;
     public long C;
     public long D;
+    /** SakeTok: hide videos with more likes / views than this (0 = off). */
+    public long maxLikes;
+    public long maxViews;
+    /** SakeTok: Z.HeaderLogo style of the mod settings header logo. */
+    public int headerLogoStyle;
+    /** SakeTok: Z.EmojiStyle style (applies after restart). */
+    public int emojiStyle;
     public volatile boolean E;
     public boolean F;
     public long G;
@@ -211,6 +218,10 @@ public final class bc {
         this.B = a(all, "hide_by_likes");
         this.C = a(all, "hide_by_views");
         this.D = a(all, "hide_by_publish_date");
+        this.maxLikes = a(all, "hide_by_max_likes");
+        this.maxViews = a(all, "hide_by_max_views");
+        this.headerLogoStyle = this.a.getInt("header_logo_style", 0);
+        this.emojiStyle = this.a.getInt("emoji_style", 0);
         Object obj = all.get("mod_performance_enabled");
         if (obj instanceof Boolean) {
             z = ((Boolean) obj).booleanValue();
@@ -387,5 +398,25 @@ public final class bc {
     public final void c(long j) {
         this.C = j;
         this.a.edit().putLong("hide_by_views", this.C).apply();
+    }
+
+    public final void setMaxLikes(long j) {
+        this.maxLikes = j;
+        this.a.edit().putLong("hide_by_max_likes", j).apply();
+    }
+
+    public final void setEmojiStyle(int i) {
+        this.emojiStyle = i;
+        this.a.edit().putInt("emoji_style", i).apply();
+    }
+
+    public final void setHeaderLogoStyle(int i) {
+        this.headerLogoStyle = i;
+        this.a.edit().putInt("header_logo_style", i).apply();
+    }
+
+    public final void setMaxViews(long j) {
+        this.maxViews = j;
+        this.a.edit().putLong("hide_by_max_views", j).apply();
     }
 }

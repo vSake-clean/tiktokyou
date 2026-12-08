@@ -1,5 +1,6 @@
 package com.windukk.mod;
 
+import Z.EmojiFont;
 import Z.ac;
 import Z.ao;
 import Z.b3;
@@ -82,7 +83,7 @@ public final class Main {
 
     static {
         INSTANCE = new Main();
-        MOD_VERSION = "v5.2";
+        MOD_VERSION = "v1.1"; // SakeTok version (versionCode stays: it is the dynamic/stable API version)
         versionCode = 1795797831;
     }
 
@@ -97,7 +98,7 @@ public final class Main {
         mainApplication = application;
         appContext = context;
         File filesDir = context.getFilesDir();
-        g7.b(FilesKt.resolve(filesDir, "tiktokyoulogs"));
+        g7.b(FilesKt.resolve(filesDir, "saketoklogs"));
         f3.a((ContextWrapper) application);
         f3.a((Context) application);
         CommonUtils.init(context);
@@ -195,6 +196,10 @@ public final class Main {
                 Z.y.a();
                 d7.a();
                 MandatoryLoginHooks.a();
+                // SakeTok: downloaded Noto emoji font, wraps the typefaces chosen above
+                EmojiFont.init(appContext);
+                // SakeTok: own sticker packs in the sticker panel, "Add to pack" on long-press
+                Z.StickerPackHooks.install();
                 Z.b0.a();
                 sn.c();
                 xl.g();

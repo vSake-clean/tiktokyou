@@ -148,9 +148,7 @@ public abstract class b3 {
         hashMap.put("offline_mode_enable", 1);
         hashMap.put("pro_inbox_enable_read_all_in_multiselect_mode", 1);
         hashMap.put("feed_alpha_overlapping_rendering_opt", 0);
-        hashMap.put("tt_im_new_emoji", 2);
-        hashMap.put("tt_cmt_new_emoji", 2);
-        hashMap.put("tt_repost_new_emoji", 3);
+        // tt_im_new_emoji / tt_cmt_new_emoji / tt_repost_new_emoji: set in a() from the emoji style (Z.EmojiStyle)
         hashMap.put("studio_publish_limit_hashtag_switch", bool);
         hashMap.put("studio_publish_hashtag_max_limit", 999);
         hashMap.put("camera_teleprompter_mode", 1);
@@ -184,6 +182,11 @@ public abstract class b3 {
     }
 
     public static void a() {
+        try {
+            EmojiStyle.applyOverrides(h);
+        } catch (Throwable th) {
+            g7.a(6, "Failed to apply the emoji style", th);
+        }
         try {
             for (Map.Entry entry : (Iterable<Map.Entry>) h.entrySet()) {
                 HashMap hashMap = a;
