@@ -199,7 +199,7 @@ public final class NativeCrashGuard {
             }
             a(applicationExitInfo, new File(file4, "tombstone.pb"));
         }
-        File file6 = new File(context.getFilesDir(), "tiktokyoulogs");
+        File file6 = new File(context.getFilesDir(), "saketoklogs");
         if (pid > 0) {
             final String str4 = "_pid" + pid + ".log";
             File[] fileArrListFiles = file6.listFiles((file7, str5) -> a(str4, file7, str5));

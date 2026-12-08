@@ -294,10 +294,24 @@ tasks.register<Exec>("buildDex") {
     commandLine(args)
 }
 
+tasks.register<Exec>("nativeLib") {
+    group = "tiktokyou"
+    description = "Build the replacement libttmod.so (LSPlant hook runtime) into build/native"
+    workingDir = project.projectDir
+    val args = mutableListOf(
+        pythonExe, toolScript("build_native.py"),
+        "--out", layout.buildDirectory.dir("native").get().asFile.absolutePath,
+    )
+    (findProperty("lsplant") as String?)?.let { args += listOf("--lsplant", it) }
+    commandLine(args)
+}
+
 tasks.register<Exec>("patch") {
     group = "tiktokyou"
     description = "Patch an APK with the rebuilt mod (./gradlew patch TikTok.apk)"
     dependsOn("buildDex")
+    // -PnoNative ships only the proprietary libttmod.so (its hooks stay inactive on newer ART).
+    if (!project.hasProperty("noNative")) dependsOn("nativeLib")
     workingDir = project.projectDir
     doFirst {
         val apk = requireApk()
@@ -313,6 +327,9 @@ tasks.register<Exec>("patch") {
         (findProperty("mode") as String?)?.let { args += listOf("--mode", it) }
         buildToolsDir()?.let { args += listOf("--build-tools", it) }
         if (project.hasProperty("noSign")) args += "--no-sign"
+        if (project.hasProperty("noNative")) args += "--no-native"
+        else args += listOf("--native-lib", layout.buildDirectory
+            .file("native/arm64-v8a/libttmod.so").get().asFile.absolutePath)
         commandLine(args)
     }
 }

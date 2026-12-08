@@ -40,17 +40,18 @@ final class CallbackDispatcher {
         do {
             try {
                 ((HookMethod) snapshot[i]).beforeHookedMethod(hookMethodParam);
-                if (hookMethodParam.returnEarly) {
-                    i++;
-                    break;
-                }
-                i++;
             } catch (Throwable th) {
+                // A failing before-callback is skipped: reset what it did and go on with the next one.
                 HookBridge.log(th);
                 hookMethodParam.setResult(null);
                 hookMethodParam.returnEarly = false;
+                continue;
             }
-        } while (i < length2);
+            if (hookMethodParam.returnEarly) {
+                i++;
+                break;
+            }
+        } while (++i < length2);
         if (!hookMethodParam.returnEarly) {
             try {
                 hookMethodParam.setResult(invokeOriginal(hookInfo, hookMethodParam.thisObject, hookMethodParam.args));

@@ -31,3 +31,6 @@ src/proprietary/hook.jar
 src/proprietary/classes*.dex
 src/proprietary/resources.arsc
 src/proprietary/res/
+
+# Third-party native sources fetched by tools/build_native.py (pinned commit)
+native/third_party/
