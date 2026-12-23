@@ -28,13 +28,13 @@ public final class t5 extends sf {
             agVar.j = new BiConsumer() {
                 @Override
                 public final void accept(Object obj, Object obj2) {
-                    rk.this.a((FrameLayout) obj, (ScrollView) obj2);
+                    rkVar.a((FrameLayout) obj, (ScrollView) obj2);
                 }
             };
             setContentView(agVar.a(k7.a("caption_ad_skip"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    rk.this.a((LinearLayout) obj);
+                    rkVar.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -49,7 +49,7 @@ public final class t5 extends sf {
             }).a(k7.a("ghost_mode"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    yl.this.a((LinearLayout) obj);
+                    ylVar.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -64,7 +64,7 @@ public final class t5 extends sf {
             }).a(k7.a("deleted_messages"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    jl.this.a((LinearLayout) obj);
+                    jlVar.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -79,7 +79,7 @@ public final class t5 extends sf {
             }).a(k7.a("anti_burnout"), new Consumer() {
                 @Override
                 public final void accept(Object obj) {
-                    p.this.a((LinearLayout) obj);
+                    pVar.a((LinearLayout) obj);
                 }
             }));
             return true;
@@ -97,7 +97,7 @@ public final class t5 extends sf {
         setContentView(agVar2.a(a, new Consumer() {
             @Override
             public final void accept(Object obj) {
-                u5.this.a((LinearLayout) obj);
+                u5Var.a((LinearLayout) obj);
             }
         }));
         return true;

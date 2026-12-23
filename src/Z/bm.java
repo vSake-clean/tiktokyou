@@ -18,6 +18,7 @@ public abstract class bm {
             return false;
         }
         int length = charSequence.length();
+        next:
         for (int i = 0; i < length; i++) {
             char charAt = charSequence.charAt(i);
             if (charAt == 8291 || charAt == 8292 || charAt == 64976) {
@@ -27,7 +28,7 @@ public abstract class bm {
                 if (charSequence instanceof Spanned) {
                     for (ReplacementSpan replacementSpan : (ReplacementSpan[]) ((Spanned) charSequence).getSpans(i, i + 1, ReplacementSpan.class)) {
                         if (!(replacementSpan instanceof w1)) {
-                            break;
+                            continue next;
                         }
                     }
                 }

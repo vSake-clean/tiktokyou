@@ -30,19 +30,19 @@ public final class yl {
         a(c, "ic_hideonline", "ghost_hide_online", ac.e().L, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.d(z);
+                a.d(z);
             }
         });
         a(c, "ic_dots_anim", "ghost_hide_typing", ac.e().M, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.m(z);
+                a.m(z);
             }
         });
         a(c, "ic_eye_closed", "ghost_hide_read", ac.e().N, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.k(z);
+                a.k(z);
             }
         });
         TextView textView = new TextView(c.getContext());
@@ -54,13 +54,13 @@ public final class yl {
         a(c, "ic_viewers_off", "ghost_hide_profile_views", ac.e().O, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.j(z);
+                a.j(z);
             }
         });
         a(c, "ic_user_story_off", "ghost_hide_story_views", ac.e().P, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.l(z);
+                a.l(z);
             }
         });
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);

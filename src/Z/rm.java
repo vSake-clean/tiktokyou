@@ -118,7 +118,7 @@ public final class rm {
             Result.Companion companion = Result.Companion;
             Function0 function0 = new Function0() {
                 public final Object invoke() {
-                    return rm.a(om.this, atomicBoolean);
+                    return rm.a(omVar, atomicBoolean);
                 }
             };
             vmVar.getClass();
@@ -136,7 +136,7 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(om.this, atomicBoolean, fnVar, obj);
+                rm.a(omVar, atomicBoolean, fnVar, obj);
             }
         });
     }
@@ -258,7 +258,7 @@ public final class rm {
             d.execute(new Runnable() {
                 @Override
                 public final void run() {
-                    rm.a(nm.this, list, omVar, atomicBoolean);
+                    rm.a(nmVar, list, omVar, atomicBoolean);
                 }
             });
         }
@@ -305,7 +305,6 @@ public final class rm {
         Object obj;
         Object obj2;
         Activity activity;
-        Object obj3;
         Object obj4 = weakReference.get();
         if (obj4 == null || (obj = weakReference2.get()) == null || (obj2 = weakReference3.get()) == null) {
             return false;
@@ -313,6 +312,7 @@ public final class rm {
         rm rmVar = a;
         Context context = view.getContext();
         rmVar.getClass();
+        activity = null;
         while (context instanceof ContextWrapper) {
             if (!(context instanceof Activity)) {
                 Context baseContext = ((ContextWrapper) context).getBaseContext();
@@ -325,56 +325,26 @@ public final class rm {
                 break;
             }
         }
-        activity = null;
         if (activity == null) {
             return false;
         }
-        rm rmVar2 = a;
         try {
-            Result.Companion companion = Result.Companion;
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj3 = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        try {
-            if (method.invoke(obj, Integer.valueOf(i)) == obj2) {
-                rmVar2.getClass();
-                ArrayList c2;
-                try {
-                    c2 = c(obj);
-                } catch (ReflectiveOperationException e) {
-                    throw SneakyThrow.sneakyThrow(e);
-                }
-                if (!c2.isEmpty()) {
-                    int size = c2.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj5 = c2.get(i2);
-                        i2++;
-                        pm pmVar = (pm) obj5;
-                        if (pmVar.a == i && Intrinsics.areEqual(pmVar.b, str)) {
-                            try {
-                                a(activity, obj4, ymVar);
-                            } catch (ReflectiveOperationException e) {
-                                throw SneakyThrow.sneakyThrow(e);
-                            }
-                            obj3 = ResultCompat.constructor(Boolean.TRUE);
-                            Throwable th2 = ResultCompat.exceptionOrNull(obj3);
-                            if (th2 != null) {
-                                g7.a(6, g7.a("Could not open profile cleanup", new Object[0]), th2);
-                                a.getClass();
-                                Toast.makeText(activity, a("profile_cleanup_load_error", new Object[0]), 1).show();
-                                obj3 = Boolean.TRUE;
-                            }
-                            return ((Boolean) obj3).booleanValue();
-                        }
-                    }
+            if (method.invoke(obj, Integer.valueOf(i)) != obj2) {
+                return false;
+            }
+            for (Object item : c(obj)) {
+                pm pmVar = (pm) item;
+                if (pmVar.a == i && Intrinsics.areEqual(pmVar.b, str)) {
+                    a(activity, obj4, ymVar);
+                    return true;
                 }
             }
-        } catch (ReflectiveOperationException e) {
-            throw SneakyThrow.sneakyThrow(e);
+            return false;
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Could not open profile cleanup", new Object[0]), th);
+            Toast.makeText(activity, a("profile_cleanup_load_error", new Object[0]), 1).show();
+            return true;
         }
-        return false;
     }
 
     public static final Unit c(AtomicBoolean atomicBoolean) {
@@ -421,19 +391,19 @@ public final class rm {
                         }
                     }, new Function1() {
                         public final Object invoke(Object obj2) {
-                            return rm.a(om.this, (tm) obj2);
+                            return rm.a(omVar, (tm) obj2);
                         }
                     }, new Function0() {
                         public final Object invoke() {
-                            return rm.a(om.this, vmVar, atomicBoolean, objectRef);
+                            return rm.a(omVar, vmVar, atomicBoolean, objectRef);
                         }
                     }, new Function3() {
                         public final Object invoke(Object obj2, Object obj3, Object obj4) {
-                            return rm.a(om.this, vmVar, (List) obj2, (Set) obj3, (Function1) obj4);
+                            return rm.a(omVar, vmVar, (List) obj2, (Set) obj3, (Function1) obj4);
                         }
                     }, new Function1() {
                         public final Object invoke(Object obj2) {
-                            return rm.a(om.this, (List) obj2);
+                            return rm.a(omVar, (List) obj2);
                         }
                     });
                     objectRef.element = fnVar;
@@ -523,7 +493,7 @@ public final class rm {
         d.execute(new Runnable() {
             @Override
             public final void run() {
-                rm.b(vm.this, omVar, atomicBoolean, fnVar);
+                rm.b(vmVar, omVar, atomicBoolean, fnVar);
             }
         });
     }
@@ -572,7 +542,7 @@ public final class rm {
             Result.Companion companion = Result.Companion;
             obj = ResultCompat.constructor(vmVar.a(list, set, new Function0() {
                 public final Object invoke() {
-                    return rm.b(om.this, atomicBoolean);
+                    return rm.b(omVar, atomicBoolean);
                 }
             }, a2, new Function1() {
                 public final Object invoke(Object obj2) {
@@ -587,7 +557,7 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(nm.this, omVar, obj2, function1, atomicBoolean);
+                rm.a(nmVar, omVar, obj2, function1, atomicBoolean);
             }
         });
     }
@@ -605,7 +575,7 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(nm.this, rmVar, i);
+                rm.a(nmVar, rmVar, i);
             }
         });
         return Unit.INSTANCE;
@@ -626,7 +596,7 @@ public final class rm {
         e = false;
         nmVar.a(new Function0() {
             public final Object invoke() {
-                return rm.a(om.this, obj, function1, atomicBoolean);
+                return rm.a(omVar, obj, function1, atomicBoolean);
             }
         });
     }
@@ -672,7 +642,7 @@ public final class rm {
                 ym ymVar = omVar.c;
                 Function0 function02 = new Function0() {
                     public final Object invoke() {
-                        return rm.c(om.this, atomicBoolean);
+                        return rm.c(omVar, atomicBoolean);
                     }
                 };
                 xmVar.getClass();
@@ -682,7 +652,7 @@ public final class rm {
                 c.post(new Runnable() {
                     @Override
                     public final void run() {
-                        rm.a(nm.this, rmVar, i, list);
+                        rm.a(nmVar, rmVar, i, list);
                     }
                 });
             }
@@ -695,7 +665,7 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(nm.this, omVar, obj2, intRef, atomicBoolean, list);
+                rm.a(nmVar, omVar, obj2, intRef, atomicBoolean, list);
             }
         });
     }
@@ -723,7 +693,11 @@ public final class rm {
         e = false;
         nmVar.a(new Function0() {
             public final Object invoke() {
-                return rm.a(om.this, obj, intRef, atomicBoolean, list);
+                try {
+                    return rm.a(omVar, obj, intRef, atomicBoolean, list);
+                } catch (ReflectiveOperationException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }
@@ -843,7 +817,7 @@ public final class rm {
         c.post(new Runnable() {
             @Override
             public final void run() {
-                rm.a(nm.this, str);
+                rm.a(nmVar, str);
             }
         });
         return Unit.INSTANCE;

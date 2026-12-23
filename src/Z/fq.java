@@ -10,7 +10,7 @@ public final  class fq extends FunctionReferenceImpl implements Function0 {
     }
 
     public final Object invoke() {
-        DmFeedHooks rqVar = (DmFeedHooks) ((FunctionReferenceImpl) this).receiver;
+        DmFeedHooks rqVar = (DmFeedHooks) this.receiver;
         DmFeedHooks rqVar2 = DmFeedHooks.a;
         rqVar.getClass();
         DmFeedHooks.q();

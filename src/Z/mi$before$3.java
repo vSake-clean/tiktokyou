@@ -32,7 +32,9 @@ public final class mi$before$3 extends HookMethod {
                     }
                     Unit unit = Unit.INSTANCE;
                     CloseableKt.closeFinally(open, (Throwable) null);
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(open, error);
+                    throw error;
                 }
             } catch (Throwable th) {
                 g7.a(6, g7.a("Error setting small icon", new Object[0]), th);

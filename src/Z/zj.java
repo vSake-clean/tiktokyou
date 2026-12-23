@@ -146,7 +146,7 @@ public abstract class zj {
         a2.a(k7.a("filter_save"), new Runnable() {
             @Override
             public final void run() {
-                zj.a(yj.this, editText, booleanRef, b, wjVar2, activity, booleanRef2, a2, a);
+                zj.a(yjVar, editText, booleanRef, b, wjVar2, activity, booleanRef2, a2, a);
             }
         });
         a2.d(k7.a("filter_cancel"), null);

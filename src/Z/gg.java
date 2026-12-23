@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class gg extends HookMethod {
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        View view;
+        View view = null;
         try {
             Object[] objArr = hookMethodParam.args;
             Map map = kg.a;
@@ -18,7 +18,6 @@ public class gg extends HookMethod {
                     }
                 }
             }
-            view = null;
             if (view != null) {
                 kg.a(hookMethodParam.thisObject, view);
             }

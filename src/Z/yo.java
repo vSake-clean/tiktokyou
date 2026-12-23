@@ -66,7 +66,7 @@ public final class yo {
                                             jArr4 = Arrays.copyOf(jArr4, i7 * 2);
                                         }
                                         long[] jArr5 = jArr4;
-                                        jArr5[i7] = (iArr[b] << 32) | (i5 << 16) | i9;
+                                        jArr5[i7] = ((long) iArr[b] << 32) | ((long) i5 << 16) | i9;
                                         iArr[b] = i7;
                                         jArr4 = jArr5;
                                     }
@@ -96,7 +96,7 @@ public final class yo {
                                             jArr3 = Arrays.copyOf(jArr3, i6 * 2);
                                         }
                                         long[] jArr6 = jArr3;
-                                        jArr6[i6] = (a << 32) | (i5 << 16) | i9;
+                                        jArr6[i6] = ((long) a << 32) | ((long) i5 << 16) | i9;
                                         i6++;
                                         jArr3 = jArr6;
                                     }
@@ -198,9 +198,133 @@ public final class yo {
         return j != j2 ? Long.compare(j, j2) : Integer.compare(xoVar.a, xoVar2.a);
     }
 
-    public final void a(Z.to r40, int r41, com.windukk.mod.hooks.audioskip.a r42, int[] r43, int r44, boolean r45, java.util.ArrayList r46) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.yo.a(Z.to, int, com.windukk.mod.hooks.audioskip.a, int[], int, boolean, java.util.ArrayList):void");
+    /**
+     * Looks for template {@code index} in the fingerprint {@code source}, assuming the audio plays at rate / 1000.
+     * Every hit is a (source frame << 16 | template frame) pair that votes for a start offset; the best offsets are
+     * then scored, refined to the exact rate and added to {@code matches} unless a better overlapping match exists.
+     */
+    public final void a(to source, int index, com.windukk.mod.hooks.audioskip.a hits, int[] votes, int rate, boolean strict, ArrayList matches) {
+        to template = this.a[index];
+        if (rate != 1000 && template.b < 2000) {
+            return;
+        }
+        int templateFrames = template.a.length / 6;
+        int needed = strict ? 5 : Math.min(24, templateFrames / 2);
+        if (hits.b < needed) {
+            return;
+        }
+        int[] unused = uo.a;
+        int half = rate / 2;
+        int length = ((templateFrames + 3) * 1000 + half) / rate;
+        int span = length - 3;
+        int sourceFrames = source.a.length / 6;
+        if (sourceFrames < length - 5) {
+            return;
+        }
+        if (Thread.currentThread().isInterrupted()) {
+            throw new CancellationException();
+        }
+        int offsets = sourceFrames - span + 5;
+        Arrays.fill(votes, 0, offsets, 0);
+        boolean found = false;
+        for (int i = 0; i < hits.b; i++) {
+            int hit = hits.a[i];
+            int frame = hit & 65535;
+            int start = (hit >>> 16) - (((frame + 2) * 1000 + half) / rate - 2);
+            int quarter = 1 << (frame * 4 / templateFrames + 16);
+            for (int offset = Math.max(0, start + 1); offset <= start + 3 && offset < offsets; offset++) {
+                int vote = (votes[offset] | quarter) + 1;
+                votes[offset] = vote;
+                if ((vote & 65535) >= needed && (!strict || Integer.bitCount(vote >>> 16) >= 3)) {
+                    found = true;
+                }
+            }
+        }
+        if (!found) {
+            return;
+        }
+        int accepted = 0;
+        for (int attempt = 0; attempt < 24 && accepted < 8; attempt++) {
+            int bestVotes = needed - 1;
+            int best = -1;
+            for (int offset = 0; offset < offsets; offset++) {
+                int vote = votes[offset];
+                int count = vote & 65535;
+                if (count > bestVotes && (!strict || Integer.bitCount(vote >>> 16) >= 3)) {
+                    bestVotes = count;
+                    best = offset;
+                }
+            }
+            if (best < 0) {
+                return;
+            }
+            int position = best - 2;
+            int score = uo.a(source, template, position, rate, strict);
+            int matchedRate = rate;
+            if (rate != 1000 && score > 0) {
+                long count = 0;
+                long sumTemplate = 0;
+                long sumSource = 0;
+                long sumTemplateSquared = 0;
+                long sumProduct = 0;
+                for (int i = 0; i < hits.b; i++) {
+                    int hit = hits.a[i];
+                    int templateFrame = hit & 65535;
+                    int sourceFrame = hit >>> 16;
+                    if (Math.abs(sourceFrame - position - (((templateFrame + 2) * 1000 + half) / rate - 2)) <= 3) {
+                        long x = templateFrame;
+                        long y = sourceFrame;
+                        sumTemplate += x;
+                        sumSource += y;
+                        sumTemplateSquared += x * x;
+                        sumProduct += x * y;
+                        count++;
+                    }
+                }
+                int exactRate = rate;
+                long slope = sumProduct * count - sumSource * sumTemplate;
+                if (count >= 6 && slope > 0) {
+                    exactRate = (int) Math.round((count * sumTemplateSquared - sumTemplate * sumTemplate) * 1000.0d / slope);
+                    exactRate = Math.max(800, Math.min(1250, Math.max(rate - 13, Math.min(rate + 13, exactRate))));
+                }
+                int middle = (templateFrames / 2 + 2) * 1000;
+                int exactHalf = exactRate / 2;
+                int exactPosition = (half + middle) / rate - 2 + position - ((middle + exactHalf) / exactRate - 2);
+                int exactScore = uo.a(source, template, exactPosition, exactRate, strict);
+                if (exactScore >= score && exactPosition >= -2 && ((templateFrames + 3) * 1000 + exactHalf) / exactRate - 3 + exactPosition <= sourceFrames + 2) {
+                    score = exactScore;
+                    position = exactPosition;
+                    matchedRate = exactRate;
+                }
+            }
+            int skip;
+            if (score > 0) {
+                long startMs = Math.max(0L, (long) (position * 256) * 1000 / 11025);
+                long endMs = (template.b * 1000 + matchedRate / 2) / matchedRate + startMs;
+                xo match = new xo(index, startMs, endMs, score, rate == 1000);
+                boolean covered = false;
+                for (Object item : matches) {
+                    xo other = (xo) item;
+                    if (b(other, match) && other.d >= match.d) {
+                        covered = true;
+                        break;
+                    }
+                }
+                if (!covered) {
+                    for (int i = matches.size() - 1; i >= 0; i--) {
+                        if (b((xo) matches.get(i), match)) {
+                            matches.remove(i);
+                        }
+                    }
+                    matches.add(match);
+                }
+                accepted++;
+                skip = Math.max(8, span / 2);
+            } else {
+                skip = 3;
+            }
+            Arrays.fill(votes, Math.max(0, best - skip), Math.min(offsets, best + skip + 1), 0);
+        }
     }
 
     public final void a(to toVar, com.windukk.mod.hooks.audioskip.a[] aVarArr, int i) {
@@ -265,7 +389,7 @@ public final class yo {
                             i4 = i14;
                             int length = this.b.length;
                             j = j2;
-                            long j4 = a << c4;
+                            long j4 = (long) a << c4;
                             int i17 = 0;
                             while (i17 < length) {
                                 int i18 = (i17 + length) >>> 1;
@@ -294,6 +418,8 @@ public final class yo {
                                     aVarArr[i19].a(i6, (int) (j5 & j));
                                     i17++;
                                     c4 = c2;
+                                } else {
+                                    break;
                                 }
                             }
                         } else {

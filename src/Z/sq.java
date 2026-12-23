@@ -1,13 +1,21 @@
 package Z;
 
+import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.ss.android.ugc.aweme.feed.model.PhotoModeImageInfo;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import ni.shikatu.kotlin.Lazy;
 import ni.shikatu.kotlin.LazyKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.sequences.Sequence;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 
@@ -195,8 +203,58 @@ public final class sq {
         return b(obj, "getConversationId");
     }
 
-    public static java.util.Map a(java.util.List r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.sq.a(java.util.List):java.util.Map");
+    public static Map a(List list) throws ReflectiveOperationException {
+        String ids = CollectionsKt.joinToString$default(list, ",", "[", "]", 0, (CharSequence) null, new Function1() {
+            public final Object invoke(Object obj) {
+                return sq.a((vr) obj);
+            }
+        }, 24, (Object) null);
+        Object response;
+        try {
+            response = ((Method) h.getValue()).invoke(i.getValue(), ids, "chat");
+            if (response == null) {
+                throw new IllegalStateException("Required value was null.".toString());
+            }
+        } catch (InvocationTargetException e2) {
+            v9 codeMethod = com.windukk.mod.w0.x;
+            Method getCode = codeMethod.a(Class.forName(codeMethod.a.b), new Class[0]);
+            Throwable cause = e2.getTargetException();
+            if (!getCode.getDeclaringClass().isInstance(cause)) {
+                throw e2;
+            }
+            Integer code = (Integer) getCode.invoke(cause, (Object[]) null);
+            if (code.intValue() != 2053 && code.intValue() != 5) {
+                throw e2;
+            }
+            g7.a(4, g7.a("DM details unavailable: code=%d requested=%d", new Object[]{code, Integer.valueOf(list.size())}), null);
+            return null;
+        }
+        Object itemsValue = se.a((Class) response.getClass(), "items").get(response);
+        List items = itemsValue instanceof List ? (List) itemsValue : null;
+        if (items == null) {
+            return MapsKt.emptyMap();
+        }
+        ArrayList playable = new ArrayList();
+        for (Object item : items) {
+            if (!(item instanceof Aweme)) {
+                continue;
+            }
+            Aweme aweme = (Aweme) item;
+            boolean media = aweme.getVideo() != null;
+            PhotoModeImageInfo photos = aweme.photoModeImageInfo;
+            if (photos != null) {
+                List images = photos.imageList;
+                media = (images != null ? images : CollectionsKt.emptyList()).size() > 0;
+            }
+            boolean story = aweme.getIsTikTokStory() || aweme.getUserStory() != null || aweme.getStory() != null;
+            if (!story && !aweme.isAd() && media) {
+                playable.add(aweme);
+            }
+        }
+        LinkedHashMap byId = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(playable, 10)), 16));
+        for (Object item : playable) {
+            byId.put(((Aweme) item).aid, item);
+        }
+        return byId;
     }
 }

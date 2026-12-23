@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -129,7 +130,7 @@ public abstract class fm {
             new Thread(new Runnable() {
                 @Override
                 public final void run() {
-                    fm.a(em.this, activity);
+                    fm.a(emVar, activity);
                 }
             }, "TTModCrashArchive").start();
         }
@@ -293,19 +294,17 @@ public abstract class fm {
         try {
             emVar.run();
         } catch (Throwable th) {
-            try {
-                String decrypt = "Crash archive failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                activity.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        Toast.makeText(activity, String.format(k7.a("native_crash_failed"), th.getMessage()), 1).show();
-                    }
-                });
-            } finally {
-                a.set(false);
-            }
+            String decrypt = "Crash archive failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            activity.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    Toast.makeText(activity, String.format(k7.a("native_crash_failed"), th.getMessage()), 1).show();
+                }
+            });
+        } finally {
+            a.set(false);
         }
     }
 
@@ -344,7 +343,9 @@ public abstract class fm {
                                 } else {
                                     zipOutputStream.write(bArr, 0, read);
                                 }
-                            } finally {
+                            } catch (Throwable error) {
+                                CloseableKt.closeFinally(fileInputStream, error);
+                                throw error;
                             }
                         }
                         fileInputStream.close();

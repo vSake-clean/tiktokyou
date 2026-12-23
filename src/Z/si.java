@@ -321,19 +321,19 @@ public abstract class si {
         imageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                si.a(oi.this, view2);
+                si.a(oiVar, view2);
             }
         });
         imageView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                si.b(oi.this, view2);
+                si.b(oiVar, view2);
             }
         });
         frameLayout3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                si.c(oi.this, view2);
+                si.c(oiVar, view2);
             }
         });
         return oiVar;
@@ -385,7 +385,7 @@ public abstract class si {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                si.a(oi.this, x, f2, y, f3, f8, f4, x2, f5, y2, f6, f9, f7, valueAnimator2);
+                si.a(oiVar, x, f2, y, f3, f8, f4, x2, f5, y2, f6, f9, f7, valueAnimator2);
             }
         });
         oiVar.u = ofFloat;

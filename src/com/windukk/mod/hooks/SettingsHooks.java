@@ -1,5 +1,23 @@
 package com.windukk.mod.hooks;
 
+import Z.ao;
+import Z.cn;
+import Z.dc;
+import Z.ec;
+import Z.f7;
+import Z.fc;
+import Z.g7;
+import Z.jn;
+import Z.k7;
+import Z.ns;
+import Z.os;
+import Z.p6;
+import Z.q6;
+import Z.sf;
+import Z.u1;
+import Z.v1;
+import Z.x0;
+import Z.yn;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -151,19 +169,17 @@ public final class SettingsHooks {
                 }
             });
         } catch (Throwable th) {
-            try {
-                String decrypt = "Log archive for sharing failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                this.a.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        SettingsHooks.this.c(th);
-                    }
-                });
-            } finally {
-                c.set(false);
-            }
+            String decrypt = "Log archive for sharing failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            this.a.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.this.c(th);
+                }
+            });
+        } finally {
+            c.set(false);
         }
     }
 
@@ -234,19 +250,17 @@ public final class SettingsHooks {
                 }
             });
         } catch (Throwable th) {
-            try {
-                String decrypt = "Log export failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                this.a.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        SettingsHooks.this.b(th);
-                    }
-                });
-            } finally {
-                c.set(false);
-            }
+            String decrypt = "Log export failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            this.a.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.this.b(th);
+                }
+            });
+        } finally {
+            c.set(false);
         }
     }
 
@@ -260,19 +274,17 @@ public final class SettingsHooks {
                 }
             });
         } catch (Throwable th) {
-            try {
-                String decrypt = "Heap dump export failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                this.a.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        SettingsHooks.this.a(th);
-                    }
-                });
-            } finally {
-                b.set(false);
-            }
+            String decrypt = "Heap dump export failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            this.a.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.this.a(th);
+                }
+            });
+        } finally {
+            b.set(false);
         }
     }
 
@@ -315,21 +327,22 @@ public final class SettingsHooks {
     }
 
     public static void a(String str, final Activity activity) {
-        final String a;
+        String message;
         try {
             if (os.c(str)) {
                 ns.a(str);
                 cn.b();
-                a = k7.a("audio_banner_key_saved");
+                message = k7.a("audio_banner_key_saved");
             } else {
-                a = k7.a("audio_banner_key_invalid");
+                message = k7.a("audio_banner_key_invalid");
             }
         } catch (Exception e) {
             String decrypt = "Audio banner key check failed";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), e);
-            a = k7.a("audio_banner_key_failed");
+            message = k7.a("audio_banner_key_failed");
         }
+        final String a = message;
         activity.runOnUiThread(new Runnable() {
             @Override
             public final void run() {
@@ -362,7 +375,7 @@ public final class SettingsHooks {
         b2.a(k7.a("filter_save"), new Runnable() {
             @Override
             public final void run() {
-                SettingsHooks.a(ec.this, b2, sfVar);
+                SettingsHooks.a(ecVar, b2, sfVar);
             }
         });
         b2.d(k7.a("filter_cancel"), null);

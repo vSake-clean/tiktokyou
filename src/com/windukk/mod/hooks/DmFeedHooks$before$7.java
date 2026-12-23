@@ -1,5 +1,7 @@
 package com.windukk.mod.hooks;
 
+import Z.g7;
+import Z.th;
 import android.R;
 import android.content.Context;
 import com.windukk.hook.HookMethod;
@@ -36,13 +38,6 @@ public final class DmFeedHooks$before$7 extends HookMethod {
     }
 
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        WeakReference weakReference;
-        char c;
-        char c2;
-        Object newInstance;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        Object obj;
         try {
             DmFeedHooks.a.getClass();
             int o = DmFeedHooks.o();
@@ -64,61 +59,30 @@ public final class DmFeedHooks$before$7 extends HookMethod {
                             if (o != 2 || indexOf >= 0) {
                                 int indexOf2 = (indexOf < 0 || o == 1) ? arrayList3.indexOf("For You") : indexOf;
                                 if (indexOf2 >= 0) {
-                                    Object obj4 = this.a.get(list.get(indexOf2));
-                                    Context context = (Context) obj4;
-                                    try {
-                                        synchronized (this.b) {
-                                            try {
-                                                weakReference = (WeakReference) this.b.get(hookMethodParam.args[0]);
-                                            } catch (Throwable th) {
-                                                th = th;
-                                            }
-                                            try {
-                                                if (weakReference != null && (obj = weakReference.get()) != null) {
-                                                    newInstance = this.a.get(obj) == context ? obj : null;
-                                                    if (newInstance != null) {
-                                                        c = 2;
-                                                        c2 = 3;
-                                                        arrayList = new ArrayList(list);
-                                                        arrayList2 = new ArrayList(list2);
-                                                        if (indexOf < 0 && o != 1) {
-                                                            arrayList.set(indexOf, newInstance);
-                                                            arrayList2.set(indexOf, this.g.get(newInstance));
-                                                        } else {
-                                                            int i = indexOf2 + 1;
-                                                            arrayList.add(i, newInstance);
-                                                            arrayList2.add(i, this.g.get(newInstance));
-                                                        }
-                                                        Object[] objArr2 = hookMethodParam.args;
-                                                        objArr2[c] = arrayList;
-                                                        objArr2[c2] = arrayList2;
-                                                        return;
-                                                    }
-                                                }
-                                                newInstance = this.f.newInstance(context, this.d.newInstance(Integer.valueOf(R.string.untitled), this.e, "TopicDM", "homepage_ttmod_dm", 1002));
-                                                this.b.put(hookMethodParam.args[0], new WeakReference(newInstance));
-                                                arrayList = new ArrayList(list);
-                                                arrayList2 = new ArrayList(list2);
-                                                if (indexOf < 0) {
-                                                }
-                                                int i2 = indexOf2 + 1;
-                                                arrayList.add(i2, newInstance);
-                                                arrayList2.add(i2, this.g.get(newInstance));
-                                                Object[] objArr22 = hookMethodParam.args;
-                                                objArr22[c] = arrayList;
-                                                objArr22[c2] = arrayList2;
-                                                return;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                throw th;
-                                            }
-                                            c = 2;
-                                            c2 = 3;
+                                    Context context = (Context) this.a.get(list.get(indexOf2));
+                                    Object fragment = null;
+                                    synchronized (this.b) {
+                                        WeakReference weakReference = (WeakReference) this.b.get(hookMethodParam.args[0]);
+                                        Object cached = weakReference != null ? weakReference.get() : null;
+                                        if (cached != null && this.a.get(cached) == context) {
+                                            fragment = cached;
                                         }
-                                    } catch (Throwable th3) {
-                                        th = th3;
-                                        g7.a(6, g7.a(new StringBuilder().append("Unhandled hook exception on ").append(hookMethodParam.method.getName()).toString(), new Object[0]), th);
+                                        if (fragment == null) {
+                                            fragment = this.f.newInstance(context, this.d.newInstance(Integer.valueOf(R.string.untitled), this.e, "TopicDM", "homepage_ttmod_dm", 1002));
+                                            this.b.put(hookMethodParam.args[0], new WeakReference(fragment));
+                                        }
                                     }
+                                    ArrayList arrayList = new ArrayList(list);
+                                    ArrayList arrayList2 = new ArrayList(list2);
+                                    if (indexOf >= 0 && o != 1) {
+                                        arrayList.set(indexOf, fragment);
+                                        arrayList2.set(indexOf, this.g.get(fragment));
+                                    } else {
+                                        arrayList.add(indexOf2 + 1, fragment);
+                                        arrayList2.add(indexOf2 + 1, this.g.get(fragment));
+                                    }
+                                    hookMethodParam.args[2] = arrayList;
+                                    hookMethodParam.args[3] = arrayList2;
                                 }
                             }
                         }
@@ -126,7 +90,7 @@ public final class DmFeedHooks$before$7 extends HookMethod {
                 }
             }
         } catch (Throwable th4) {
-            th = th4;
+            g7.a(6, g7.a("Unhandled hook exception on " + hookMethodParam.method.getName(), new Object[0]), th4);
         }
     }
 }

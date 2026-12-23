@@ -27,6 +27,7 @@ public abstract class r4 {
         b.remove(p4Var.b);
         String str = p4Var.h;
         if (str != null) {
+            d.remove(str);
         }
         a(Long.valueOf(p4Var.a));
     }

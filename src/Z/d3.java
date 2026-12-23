@@ -9,7 +9,7 @@ public final  class d3 extends FunctionReferenceImpl implements Function0 {
     }
 
     public final Object invoke() {
-        ((vp) ((FunctionReferenceImpl) this).receiver).b();
+        ((vp) this.receiver).b();
         return Unit.INSTANCE;
     }
 }

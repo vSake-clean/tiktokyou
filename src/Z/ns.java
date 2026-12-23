@@ -120,7 +120,7 @@ public abstract class ns {
                 if (readInt2 >= 0 && readInt2 <= 30000) {
                     LinkedHashMap linkedHashMap = new LinkedHashMap();
                     if (!z) {
-                        for (ms msVar : a()) {
+                        for (ms msVar : (List<ms>) a()) {
                             linkedHashMap.put(Long.valueOf(msVar.a), msVar);
                         }
                     }

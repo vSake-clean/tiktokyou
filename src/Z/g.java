@@ -24,6 +24,7 @@ public class g extends HookMethod {
             if (imageView.getId() == n.j && y5.a().g) {
                 Context context = imageView.getContext();
                 int i = 0;
+                activity = null;
                 while (i < 12 && context != null) {
                     if (context instanceof Activity) {
                         activity = (Activity) context;
@@ -36,7 +37,6 @@ public class g extends HookMethod {
                         context = baseContext;
                     }
                 }
-                activity = null;
                 if (n.a(imageView, activity, true) == null || (a = n.a(imageView.getContext(), n.d())) == null) {
                     return;
                 }

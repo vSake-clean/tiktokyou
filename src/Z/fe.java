@@ -282,7 +282,7 @@ public abstract class fe {
         return eeVar;
     }
 
-    public static byte[] b(String str) {
+    public static byte[] b(String str) throws IOException {
         String a2 = Main.userAgent("ProfileBanner");
         AtomicBoolean atomicBoolean = t.a;
         return t.a(str, a2, (String) null, 25165824, MapsKt.emptyMap()).b;
@@ -397,7 +397,11 @@ public abstract class fe {
         return (byte[]) t.a(new Callable() {
             @Override
             public final Object call() {
-                return fe.b(str);
+                try {
+                    return fe.b(str);
+                } catch (IOException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }

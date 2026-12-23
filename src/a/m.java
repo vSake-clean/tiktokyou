@@ -1,4 +1,5 @@
 package a;
+
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
 public final class m {

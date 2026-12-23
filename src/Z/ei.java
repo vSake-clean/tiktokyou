@@ -92,7 +92,7 @@ public final class ei extends Activity {
             this.c = fcVar2.a(a2, new Runnable() {
                 @Override
                 public final void run() {
-                    com.windukk.mod.p0.this.a();
+                    p0Var.a();
                 }
             });
             this.d = this.b.c(k7.a("ota_ready_button"), new Runnable() {

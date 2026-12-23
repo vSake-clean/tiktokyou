@@ -33,7 +33,7 @@ public final class vm {
         this.g = 0L;
     }
 
-    public final List a(List list, Set set, Function0 function0, Function1 function1, Function1 function12) {
+    public final List a(List list, Set set, Function0 function0, Function1 function1, Function1 function12) throws InterruptedException {
         vm vmVar = new vm(this.a, this.b);
         vmVar.c.addAll(this.c);
         vmVar.d.addAll(this.d);
@@ -47,7 +47,7 @@ public final class vm {
             linkedHashMap.put(wmVar.a, wmVar);
         }
         while (vmVar.g != null) {
-            for (tm tmVar : vmVar.a(function0, false, function1)) {
+            for (tm tmVar : (List<tm>) vmVar.a(function0, false, function1)) {
                 if (!set.contains(tmVar.a)) {
                     String str = tmVar.a;
                     linkedHashMap.putIfAbsent(str, new wm(str, tmVar.f));
@@ -62,7 +62,6 @@ public final class vm {
 
     public final List a(Function0 function0, final boolean z, Function1 function1) throws InterruptedException {
         ArrayList arrayList;
-        int i;
         do {
             Long l = this.g;
             if (l != null) {
@@ -72,12 +71,8 @@ public final class vm {
                     Function0 function02 = new Function0() {
                         public final Object invoke() {
                             try {
-                                try {
-                                    return vm.a(vm.this, longValue, z);
-                                } catch (IOException sneaky) {
-                                    throw SneakyThrow.sneakyThrow(sneaky);
-                                }
-                            } catch (ReflectiveOperationException sneaky) {
+                                return vm.a(vm.this, longValue, z);
+                            } catch (IOException | ReflectiveOperationException sneaky) {
                                 throw SneakyThrow.sneakyThrow(sneaky);
                             }
                         }
@@ -117,26 +112,23 @@ public final class vm {
                     }
                     Long l3 = umVar.b;
                     this.g = l3;
-                    if (l3 != null) {
-                        i = 0;
-                    } else if (this.a != ym.d || this.f) {
-                        i = 0;
-                    } else {
+                    if (l3 == null && this.a == ym.d && !this.f) {
                         this.f = true;
                         this.g = 0L;
                         this.c.clear();
                         this.d.clear();
                         this.e = 0;
+                    } else {
+                        this.c.add(l);
+                        int size3 = arrayList.size();
+                        int i5 = 0;
+                        while (i5 < size3) {
+                            Object obj3 = arrayList.get(i5);
+                            i5++;
+                            this.d.add(((tm) obj3).a);
+                        }
+                        this.e = i4;
                     }
-                    this.c.add(l);
-                    int size3 = arrayList.size();
-                    int i5 = i;
-                    while (i5 < size3) {
-                        Object obj3 = arrayList.get(i5);
-                        i5++;
-                        this.d.add(((tm) obj3).a);
-                    }
-                    this.e = i4;
                 } else {
                     throw new IllegalStateException("Profile pagination repeated a cursor".toString());
                 }
@@ -184,10 +176,7 @@ public final class vm {
                             throw new IllegalStateException("Required value was null.".toString());
                         }
                         Object invoke = a3.invoke(obj, 0, null, null, 1, valueOf, str, 20, null);
-                        if (invoke != null) {
-                            a = xm.a(invoke);
-                        }
-                        a = null;
+                        a = invoke != null ? xm.a(invoke) : null;
                     } else {
                         e9 e9Var2 = com.windukk.mod.h0.a;
                         Object obj2 = e9Var2.a(Class.forName(e9Var2.a.b)).get(null);
@@ -203,12 +192,10 @@ public final class vm {
                             throw new IllegalStateException("Required value was null.".toString());
                         }
                         Object invoke2 = a4.invoke(obj2, 0, 0, valueOf2, str2, 20);
-                        if (invoke2 != null) {
-                            a = xm.a(invoke2);
-                        }
-                        a = null;
+                        a = invoke2 != null ? xm.a(invoke2) : null;
                     }
                 }
+                Long maxCursor = null;
                 Object c = xm.c(a);
                 Object a5 = xm.a(c, "getItems");
                 List list = a5 instanceof List ? (List) a5 : null;
@@ -228,9 +215,9 @@ public final class vm {
                 }
                 if (Intrinsics.areEqual(xm.a(c, "isHasMore"), Boolean.TRUE)) {
                     Object a6 = xm.a(c, "getMaxCursor");
-                    r7 = (Long) a6;
+                    maxCursor = (Long) a6;
                 }
-                return new um(arrayList, r7);
+                return new um(arrayList, maxCursor);
             case 2:
                 xm xmVar3 = xm.a;
                 sm smVar2 = vmVar.b;
@@ -306,6 +293,7 @@ public final class vm {
                 if (invoke6 == null) {
                     throw new IllegalStateException("Required value was null.".toString());
                 }
+                Long nextCursor = null;
                 Object c3 = xm.c(xm.a(invoke6));
                 Object obj15 = c3.getClass().getField("items").get(c3);
                 List list5 = obj15 instanceof List ? (List) obj15 : null;
@@ -320,12 +308,12 @@ public final class vm {
                 }
                 if (Intrinsics.areEqual(c3.getClass().getField("hasMore").get(c3), 1)) {
                     Object obj17 = c3.getClass().getField("maxCursor").get(c3);
-                    r7 = obj17 instanceof Long ? (Long) obj17 : null;
-                    if (r7 == null) {
+                    nextCursor = obj17 instanceof Long ? (Long) obj17 : null;
+                    if (nextCursor == null) {
                         throw new IllegalStateException("Favorites response is missing the next cursor".toString());
                     }
                 }
-                return new um(arrayList3, r7);
+                return new um(arrayList3, nextCursor);
             default:
                 throw new NoWhenBranchMatchedException();
         }

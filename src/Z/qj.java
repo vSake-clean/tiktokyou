@@ -26,7 +26,7 @@ public final class qj extends sf {
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
-                rj.this.a();
+                rjVar.a();
             }
         };
         agVar.f = decrypt;
@@ -38,7 +38,7 @@ public final class qj extends sf {
         setContentView(agVar.a(a2, new Consumer() {
             @Override
             public final void accept(Object obj) {
-                rj.this.a((LinearLayout) obj);
+                rjVar2.a((LinearLayout) obj);
             }
         }));
         rj rjVar3 = this.i;

@@ -219,7 +219,7 @@ public final class v4 {
                                 if (a8 == null) {
                                     video2 = video;
                                     arrayList = arrayList2;
-                                    z = z2 ? 1 : 0;
+                                    z = z2;
                                     newSetFromMap = set;
                                     str3 = str7;
                                     str = str8;
@@ -230,7 +230,7 @@ public final class v4 {
                                     }
                                     video2 = video;
                                     arrayList = arrayList2;
-                                    z = z2 ? 1 : 0;
+                                    z = z2;
                                     newSetFromMap = set;
                                     str3 = str7;
                                     str = str8;
@@ -790,6 +790,7 @@ public final class v4 {
         if (obj instanceof String) {
             str2 = (String) (!StringsKt.isBlank((String) obj) ? obj : null);
         } else {
+            str2 = null;
             JsonElement a2 = e7.a(obj);
             if (a2 != null) {
                 if (!(a2 instanceof JsonObject) && !(a2 instanceof JsonArray)) {
@@ -799,7 +800,6 @@ public final class v4 {
                     str2 = a2.toString();
                 }
             }
-            str2 = null;
         }
         AtomicLong atomicLong = r4.a;
         r4.a(str, Boolean.valueOf(obj != null), obj != null ? obj.getClass().getName() : null, Integer.valueOf(str2 != null ? str2.length() : 0));

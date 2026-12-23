@@ -1,5 +1,6 @@
 package Z;
 
+import java.io.IOException;
 import android.net.Uri;
 import java.util.concurrent.ConcurrentHashMap;
 import ni.shikatu.kotlin.TuplesKt;
@@ -22,7 +23,7 @@ public final class hm {
         c = new ConcurrentHashMap();
     }
 
-    public static im a(String str) {
+    public static im a(String str) throws IOException {
         String string;
         Integer numValueOf = null;
         Integer numValueOf2;

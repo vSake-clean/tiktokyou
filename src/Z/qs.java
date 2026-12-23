@@ -5,18 +5,31 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.windukk.mod.Main;
 import com.windukk.stable.RemoteConfig;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URL;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.text.StringsKt;
+import ni.shikatu.kotlinx.serialization.json.JsonElement;
+import ni.shikatu.kotlinx.serialization.json.JsonObject;
 
 public abstract class qs {
     public static final pp a = new pp(new ps(RemoteConfig.INSTANCE));
@@ -24,8 +37,102 @@ public abstract class qs {
     public static boolean c;
 
     public static void a() {
+        if (c || RemoteConfig.isRecovering()) {
+            return;
+        }
+        ac.a.getClass();
+        if (!ac.e().H) {
+            return;
+        }
+        final Activity activity = (Activity) f3.f.get();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        final sp config = a.a();
+        final rp notice = a(config, Locale.getDefault(), System.currentTimeMillis());
+        final SharedPreferences prefs = Main.getApplicationContext().getSharedPreferences("tty_notice", 0);
+        if (notice != null && !b.contains(notice.a) && !Intrinsics.areEqual(prefs.getString("dismissed", null), notice.a)) {
+            final String image = notice.f;
+            if (image == null) {
+                a(activity, config, notice, prefs, (Bitmap) null);
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new Runnable() {
+                @Override
+                public final void run() {
+                    qs.a(image, activity, config, notice, prefs);
+                }
+            }, "TTModNoticeImage");
+            thread.setDaemon(true);
+            thread.start();
+            return;
+        }
+        if (config.d > RemoteConfig.dynamicVersion()) {
+            ck.b(false);
+        }
+    }
 
-        throw new UnsupportedOperationException("Method not decompiled: Z.qs.a():void");
+    // The notice of a remote config that is due now; inlined into a() in the bytecode.
+    private static rp a(sp config, Locale locale, long now) {
+        JsonElement element = config.b != null ? (JsonElement) config.b.get("notice") : null;
+        if (!(element instanceof JsonObject)) {
+            return null;
+        }
+        JsonObject notice = (JsonObject) element;
+        String id = sp.a(notice, "id", 80);
+        if (id == null) {
+            return null;
+        }
+        long from = 0;
+        if (notice.containsKey("from_ms")) {
+            Long value = sp.a(notice, "from_ms");
+            if (value == null) {
+                return null;
+            }
+            from = value.longValue();
+        }
+        long until = Long.MAX_VALUE;
+        if (notice.containsKey("until_ms")) {
+            Long value = sp.a(notice, "until_ms");
+            if (value == null) {
+                return null;
+            }
+            until = value.longValue();
+        }
+        if (from > now || now >= until) {
+            return null;
+        }
+        Object buttonElement = notice.get("button");
+        JsonObject button = buttonElement instanceof JsonObject ? (JsonObject) buttonElement : null;
+        String title = sp.a(config, locale, notice, "title", 120);
+        if (title == null) {
+            return null;
+        }
+        String body = sp.a(config, locale, notice, "body", 1000);
+        if (body == null) {
+            return null;
+        }
+        String buttonText = sp.a(config, locale, button, "text", 60);
+        String url = sp.a(sp.a(button, "url", 512), SetsKt.setOf(new String[]{"t.me", "ttyou.app"}));
+        String image = sp.a(notice, "image", 512);
+        if (image != null) {
+            Object result;
+            try {
+                Result.Companion companion = Result.Companion;
+                result = ResultCompat.constructor(new URI(image));
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                result = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            URI uri = (URI) (ResultCompat.isFailure(result) ? null : result);
+            if (uri == null || !Intrinsics.areEqual(uri.getScheme(), "https") || uri.getHost() == null || StringsKt.isBlank(uri.getHost()) || uri.getRawUserInfo() != null) {
+                image = null;
+            }
+        }
+        Long attention = sp.a(notice, "attention_time");
+        long attentionTime = attention != null && 1 <= attention.longValue() && attention.longValue() < 301 ? attention.longValue() : 0L;
+        return new rp(id, title, body, buttonText, url, image, attentionTime);
     }
 
     public static final void b(Activity activity, sp spVar, rp rpVar, SharedPreferences sharedPreferences, Bitmap bitmap) {
@@ -50,7 +157,7 @@ public abstract class qs {
         if (linkedHashSet.contains(rpVar.a)) {
             return;
         }
-        final gt gtVar = null;
+        gt timer = null;
         if (Intrinsics.areEqual(sharedPreferences.getString("dismissed", null), rpVar.a)) {
             return;
         }
@@ -79,14 +186,14 @@ public abstract class qs {
         Runnable runnable2 = new Runnable() {
             @Override
             public final void run() {
-                qs.a(fc.this, runnable);
+                qs.a(a4, runnable);
             }
         };
         if (rpVar.e != null && (str = rpVar.d) != null) {
             a4.a(str, new Runnable() {
                 @Override
                 public final void run() {
-                    qs.a(fc.this, runnable, a3, rpVar);
+                    qs.a(a4, runnable, a3, rpVar);
                 }
             });
             a2 = a4.c(a5, runnable2);
@@ -97,12 +204,13 @@ public abstract class qs {
             a4.v = false;
             a4.b.setCancelable(false);
             fc.a((View) a2, false);
-            gtVar = new gt(a2, a5, a4, rpVar.g * 1000);
+            timer = new gt(a2, a5, a4, rpVar.g * 1000);
         }
+        final gt gtVar = timer;
         a4.x = new Runnable() {
             @Override
             public final void run() {
-                qs.a(gt.this, spVar);
+                qs.a(gtVar, spVar);
             }
         };
         if (a4.g()) {
@@ -168,8 +276,70 @@ public abstract class qs {
         }
     }
 
-    public static final void a(java.lang.String r10, final android.app.Activity r11, final Z.sp r12, final Z.rp r13, final android.content.SharedPreferences r14) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qs.a(java.lang.String, android.app.Activity, Z.sp, Z.rp, android.content.SharedPreferences):void");
+    public static final void a(String str, final Activity activity, final sp spVar, final rp rpVar, final SharedPreferences sharedPreferences) {
+        Object result;
+        try {
+            Result.Companion companion = Result.Companion;
+            HttpURLConnection connection = (HttpURLConnection) new URL(str).openConnection();
+            Bitmap image = null;
+            try {
+                connection.setConnectTimeout(5000);
+                connection.setReadTimeout(5000);
+                connection.setInstanceFollowRedirects(true);
+                byte[] data = null;
+                try (InputStream input = connection.getInputStream()) {
+                    ByteArrayOutputStream output = new ByteArrayOutputStream(Math.min(2097152, 16384));
+                    byte[] buffer = new byte[8192];
+                    int total = 0;
+                    while (true) {
+                        int read = input.read(buffer);
+                        if (read < 0) {
+                            data = output.toByteArray();
+                            break;
+                        }
+                        total += read;
+                        if (total > 2097152) {
+                            break;
+                        }
+                        output.write(buffer, 0, read);
+                    }
+                }
+                if (data != null) {
+                    BitmapFactory.Options bounds = new BitmapFactory.Options();
+                    bounds.inJustDecodeBounds = true;
+                    BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
+                    if (bounds.outWidth > 0 && bounds.outHeight > 0) {
+                        int sample = 1;
+                        while (bounds.outWidth / sample > 256 && bounds.outHeight / sample > 256) {
+                            sample *= 2;
+                        }
+                        BitmapFactory.Options options = new BitmapFactory.Options();
+                        options.inSampleSize = sample;
+                        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                        Bitmap decoded = BitmapFactory.decodeByteArray(data, 0, data.length, options);
+                        if (decoded != null && decoded.getWidth() > 0 && decoded.getHeight() > 0) {
+                            image = decoded;
+                        }
+                    }
+                }
+            } finally {
+                connection.disconnect();
+            }
+            result = ResultCompat.constructor(image);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            result = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(result);
+        if (failure != null) {
+            g7.a(6, g7.a("Notice image load failed", new Object[0]), failure);
+        }
+        final Bitmap bitmap = (Bitmap) (ResultCompat.isFailure(result) ? null : result);
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public final void run() {
+                qs.b(activity, spVar, rpVar, sharedPreferences, bitmap);
+            }
+        });
     }
 }

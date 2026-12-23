@@ -191,32 +191,29 @@ public abstract class pk {
         }
     }
 
-    public static void a(final Object obj, String str) throws ReflectiveOperationException {
-        if (RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
-            if (str != null) {
-                try {
-                    if (!str.isEmpty()) {
-                        g.put(obj, str);
+    public static void a(final Object obj, String str) {
+        if (!RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
+            return;
+        }
+        try {
+            if (str != null && !str.isEmpty()) {
+                g.put(obj, str);
+            }
+            if (!o.getBoolean(obj)) {
+                return;
+            }
+            Object invoke = n.invoke(obj, (Object[]) null);
+            if (invoke instanceof View && h.put((View) invoke, Boolean.TRUE) == null) {
+                View view = (View) invoke;
+                view.setOnTouchListener(new sk(view, new Supplier() {
+                    @Override
+                    public final Object get() {
+                        return pk.a(obj);
                     }
-                } catch (Throwable th) {
-                    String decrypt = "Caption overlay render hook error";
-                    Object obj2 = g7.a;
-                    g7.a(6, String.valueOf(decrypt), th);
-                    return;
-                }
+                }));
             }
-            if (o.getBoolean(obj)) {
-                Object invoke = n.invoke(obj, null);
-                if ((invoke instanceof View) && h.put((View) invoke, Boolean.TRUE) == null) {
-                    View view = (View) invoke;
-                    view.setOnTouchListener(new sk(view, new Supplier() {
-                        @Override
-                        public final Object get() {
-                            return pk.a(obj);
-                        }
-                    }));
-                }
-            }
+        } catch (Throwable th) {
+            g7.a(6, "Caption overlay render hook error", th);
         }
     }
 
@@ -335,6 +332,7 @@ public abstract class pk {
                             break;
                         } catch (Throwable th) {
                             g7.a(6, g7.a("Caption ad skip intake hook error %s", new Object[]{method.getName()}), th);
+                            break;
                         }
                     } else {
                         i2++;
@@ -348,9 +346,30 @@ public abstract class pk {
         return (String) g.get(obj);
     }
 
-    public static void a(com.ss.android.ugc.aweme.feed.model.Video r4, java.lang.String r5) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.pk.a(com.ss.android.ugc.aweme.feed.model.Video, java.lang.String):void");
+    public static void a(Video video, String str) {
+        if (video == null) {
+            return;
+        }
+        try {
+            String aid = video.getAid();
+            if (aid != null && !aid.isEmpty() && !"null_aweme_id".equals(aid)) {
+                str = aid;
+            }
+            if (str == null || str.isEmpty()) {
+                return;
+            }
+            if (RemoteConfig.isFeatureEnabled("audio_banner_skip")) {
+                qo.c.put(str, video);
+            }
+            if (!RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
+                return;
+            }
+            d.put(str, video);
+            if (ac.a() != null && ac.e().d && !c.containsKey(str)) {
+                d(str);
+            }
+        } catch (Throwable th) {
+        }
     }
 
     public static synchronized void a(long j2, final long j3, String str) {
@@ -398,7 +417,6 @@ public abstract class pk {
                         break;
                     }
                     i2++;
-                    str2 = str;
                 }
             }
         }
@@ -444,11 +462,9 @@ public abstract class pk {
         try {
             c(str);
         } catch (Throwable th) {
-            try {
-                g7.a(6, g7.a("Caption ad skip load error aid=%s", new Object[]{str}), th);
-            } finally {
-                f.remove(str);
-            }
+            g7.a(6, g7.a("Caption ad skip load error aid=%s", new Object[]{str}), th);
+        } finally {
+            f.remove(str);
         }
     }
 

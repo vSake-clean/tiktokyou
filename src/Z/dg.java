@@ -65,8 +65,6 @@ public final class dg {
 
     public final void a(final Activity activity) {
         Object obj;
-        final fc a2;
-        final cg cgVar;
         ac.a.getClass();
         if (!ac.e().H && c.compareAndSet(false, true)) {
             try {
@@ -89,7 +87,7 @@ public final class dg {
                 fcVar.p.setImageDrawable(fcVar.a(decrypt));
                 fcVar.o.setVisibility(0);
                 fcVar.d();
-                a2 = fcVar.b(k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
+                final fc a2 = fcVar.b(k7.a("startup_title", "TikTok You")).a((CharSequence) k7.a("startup_subtitle", "Прежде чем продолжить"));
                 a2.v = false;
                 a2.b.setCancelable(false);
                 LinearLayout a3 = a2.a(12);
@@ -127,7 +125,7 @@ public final class dg {
                 TextView a8 = a2.a("", new Runnable() {
                     @Override
                     public final void run() {
-                        dg.a(intRef, this, booleanRef, booleanRef2, a2);
+                        dg.a(intRef, dg.this, booleanRef, booleanRef2, a2);
                     }
                 });
                 a2.c(k7.a("startup_close", "Закрыть приложение"), new Runnable() {
@@ -137,7 +135,7 @@ public final class dg {
                     }
                 });
                 a(intRef, a8);
-                cgVar = new cg(a2, intRef, a8);
+                final cg cgVar = new cg(a2, intRef, a8);
                 a2.b.setCanceledOnTouchOutside(false);
                 a2.b.setOnKeyListener(new DialogInterface.OnKeyListener() {
                     @Override
@@ -148,30 +146,29 @@ public final class dg {
                 a2.x = new Runnable() {
                     @Override
                     public final void run() {
-                        dg.a(cg.this);
+                        dg.a(cgVar);
                     }
                 };
-            } catch (Throwable th) {
-                Result.Companion companion2 = Result.Companion;
-                obj = ResultCompat.constructor(ResultKt.createFailure(th));
-            }
-            if (a2.g()) {
+                if (!a2.g()) {
+                    throw new IllegalStateException("sheet not shown");
+                }
                 b.postDelayed(cgVar, 1000L);
                 g7.a(4, g7.a("Shown", new Object[0]), null);
                 obj = ResultCompat.constructor(Boolean.TRUE);
-                Throwable th2 = ResultCompat.exceptionOrNull(obj);
-                if (th2 != null) {
-                    c.set(false);
-                    g7.a(6, g7.a("Show failed", new Object[0]), th2);
-                }
-                Boolean bool = Boolean.FALSE;
-                if (ResultCompat.isFailure(obj)) {
-                    obj = bool;
-                }
-                ((Boolean) obj).getClass();
-                return;
+            } catch (Throwable th) {
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
             }
-            throw new IllegalStateException("sheet not shown".toString());
+            Throwable th2 = ResultCompat.exceptionOrNull(obj);
+            if (th2 != null) {
+                c.set(false);
+                g7.a(6, g7.a("Show failed", new Object[0]), th2);
+            }
+            Boolean bool = Boolean.FALSE;
+            if (ResultCompat.isFailure(obj)) {
+                obj = bool;
+            }
+            ((Boolean) obj).getClass();
+            return;
         }
     }
 

@@ -19,6 +19,7 @@ import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.im.chatroom.api.model.EnterChatParams;
 import com.windukk.mod.Main;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import ni.shikatu.kotlin.Result;
@@ -339,7 +340,7 @@ public final class vp {
         vpVar.q.animate().alpha(0.0f).translationY(Main.dp(6.0f)).setDuration(160L).withEndAction(new Runnable() {
             @Override
             public final void run() {
-                vp.b(vp.this);
+                vp.b(vpVar);
             }
         }).start();
     }
@@ -352,8 +353,10 @@ public final class vp {
     }
 
     public static final void a(vp vpVar, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        vpVar.h.getLocationInWindow(new int[2]);
-        vpVar.A.setTranslationY(RangesKt.coerceAtLeast((vpVar.a.getRootWindowInsets() != null ? r2.getSystemWindowInsetTop() : 0) - r1[1], 0));
+        int[] location = new int[2];
+        vpVar.h.getLocationInWindow(location);
+        android.view.WindowInsets insets = vpVar.a.getRootWindowInsets();
+        vpVar.A.setTranslationY(RangesKt.coerceAtLeast((insets != null ? insets.getSystemWindowInsetTop() : 0) - location[1], 0));
     }
 
     public final boolean a(View view) {
@@ -492,9 +495,46 @@ public final class vp {
         f();
     }
 
-    public final boolean a(com.ss.android.ugc.aweme.feed.model.Aweme r7) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.vp.a(com.ss.android.ugc.aweme.feed.model.Aweme):boolean");
+    public final boolean a(Aweme aweme) {
+        WeakHashMap views = this.j;
+        if (views.isEmpty()) {
+            return false;
+        }
+        for (Object entryObject : views.entrySet()) {
+            Map.Entry entry = (Map.Entry) entryObject;
+            View view = (View) entry.getKey();
+            up player = (up) entry.getValue();
+            if (player.a != aweme || !view.isShown() || view.getAlpha() <= 0.0f || !view.getGlobalVisibleRect(this.i) || this.i.width() <= view.getWidth() / 2 || this.i.height() <= view.getHeight() / 2) {
+                continue;
+            }
+            boolean inside = false;
+            Iterator parents = SequencesKt.generateSequence(view, new Function1() {
+                public final Object invoke(Object obj) {
+                    return vp.c((View) obj);
+                }
+            }).iterator();
+            while (parents.hasNext()) {
+                if (((View) parents.next()) == this.a) {
+                    inside = true;
+                    break;
+                }
+            }
+            if (!inside) {
+                continue;
+            }
+            Object result;
+            try {
+                Result.Companion companion = Result.Companion;
+                result = ResultCompat.constructor((Boolean) player.b.invoke());
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                result = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            if (((Boolean) (ResultCompat.isFailure(result) ? Boolean.FALSE : result)).booleanValue()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static final Unit a(vp vpVar, Aweme aweme, wq wqVar) {
@@ -508,7 +548,7 @@ public final class vp {
     public final void a(final String str) {
         a(new Function2() {
             public final Object invoke(Object obj, Object obj2) {
-                return vp.a(str, this, (Aweme) obj, (wq) obj2);
+                return vp.a(str, vp.this, (Aweme) obj, (wq) obj2);
             }
         });
     }
@@ -534,7 +574,7 @@ public final class vp {
         this.w = uptimeMillis;
         a(new Function2() {
             public final Object invoke(Object obj, Object obj2) {
-                return vp.a(str, this, j, (Aweme) obj, (wq) obj2);
+                return vp.a(str, vp.this, j, (Aweme) obj, (wq) obj2);
             }
         });
     }
@@ -574,41 +614,33 @@ public final class vp {
     }
 
     public static final void a(vp vpVar, Function2 function2) {
-        Object obj;
         Aweme aweme;
         wq wqVar;
         if (!vpVar.x && vpVar.b.a && vpVar.h.isShown() && vpVar.h.hasWindowFocus() && vpVar.h.getWindowVisibility() == 0 && vpVar.z.getVisibility() != 0 && vpVar.h.getGlobalVisibleRect(vpVar.i) && vpVar.i.width() >= vpVar.h.getWidth() * 0.9f && vpVar.i.height() >= vpVar.h.getHeight() / 2) {
             try {
-                Result.Companion companion = Result.Companion;
+                if (((Boolean) vpVar.t.invoke()).booleanValue() && (aweme = (Aweme) vpVar.s.invoke()) != null) {
+                    ur urVar = vpVar.b;
+                    urVar.getClass();
+                    synchronized (urVar.k) {
+                        wqVar = (wq) urVar.k.get(aweme);
+                    }
+                    if (wqVar == null) {
+                        return;
+                    }
+                    Aweme aweme2 = vpVar.k;
+                    if (aweme2 != aweme && aweme2 != null) {
+                        vpVar.k = null;
+                        vpVar.h.getViewTreeObserver().removeOnPreDrawListener(vpVar.m);
+                    }
+                    function2.invoke(aweme, wqVar);
+                    if (wqVar.b && vpVar.l != wqVar && vpVar.k == null) {
+                        vpVar.k = aweme;
+                        vpVar.h.getViewTreeObserver().addOnPreDrawListener(vpVar.m);
+                        vpVar.h.invalidate();
+                    }
+                }
             } catch (Throwable th) {
-                Result.Companion companion2 = Result.Companion;
-                obj = ResultCompat.constructor(ResultKt.createFailure(th));
-            }
-            if (((Boolean) vpVar.t.invoke()).booleanValue() && (aweme = (Aweme) vpVar.s.invoke()) != null) {
-                ur urVar = vpVar.b;
-                urVar.getClass();
-                synchronized (urVar.k) {
-                    wqVar = (wq) urVar.k.get(aweme);
-                }
-                if (wqVar == null) {
-                    return;
-                }
-                Aweme aweme2 = vpVar.k;
-                if (aweme2 != aweme && aweme2 != null) {
-                    vpVar.k = null;
-                    vpVar.h.getViewTreeObserver().removeOnPreDrawListener(vpVar.m);
-                }
-                function2.invoke(aweme, wqVar);
-                if (wqVar.b && vpVar.l != wqVar && vpVar.k == null) {
-                    vpVar.k = aweme;
-                    vpVar.h.getViewTreeObserver().addOnPreDrawListener(vpVar.m);
-                    vpVar.h.invalidate();
-                }
-                obj = ResultCompat.constructor(Unit.INSTANCE);
-                Throwable th2 = ResultCompat.exceptionOrNull(obj);
-                if (th2 != null) {
-                    g7.a(6, g7.a("DM visible page check failed", new Object[0]), th2);
-                }
+                g7.a(6, g7.a("DM visible page check failed", new Object[0]), th);
             }
         }
     }

@@ -142,7 +142,7 @@ public final class jo {
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(17);
         linearLayout2.setPadding(Main.dp(16.0f), Main.dp(24.0f), Main.dp(16.0f), Main.dp(24.0f));
-        ProgressBar progressBar = new ProgressBar(activity, null, R.attr.progressBarStyleSmall);
+        ProgressBar progressBar = new ProgressBar(activity, null, android.R.attr.progressBarStyleSmall);
         progressBar.setIndeterminateTintList(ColorStateList.valueOf(i));
         linearLayout2.addView(progressBar, new LinearLayout.LayoutParams(Main.dp(24.0f), Main.dp(24.0f)));
         TextView a5 = fcVar.a(13.0f, false, i3);
@@ -587,7 +587,7 @@ public final class jo {
         if (i <= 1) {
             return Math.max(1.0f, this.B);
         }
-        return Math.max(10.0f, this.B / i);
+        return Math.max(10.0f, (float) this.B / i);
     }
 
     public final void b(String str) {

@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.util.AtomicFile;
 import com.windukk.mod.Main;
 import java.io.DataInputStream;
@@ -69,7 +70,9 @@ public abstract class so {
                         } else {
                             throw new IOException("Banner count");
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(dataInputStream, error);
+                        throw error;
                     }
                 } catch (Exception e) {
                     String decrypt = "Audio banner library read failed";

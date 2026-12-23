@@ -77,7 +77,7 @@ public final class u5 {
         c.addView(zfVar2.a(decrypt2, a2, textView2, new Runnable() {
             @Override
             public final void run() {
-                w5.this.b();
+                w5Var.b();
             }
         }, ssVar));
         this.g = this.c.a();
@@ -90,7 +90,7 @@ public final class u5 {
         c.addView(zfVar3.a(decrypt3, a3, textView3, new Runnable() {
             @Override
             public final void run() {
-                w5.this.c();
+                w5Var2.c();
             }
         }, ssVar));
         this.h = this.c.a();
@@ -103,7 +103,7 @@ public final class u5 {
         c.addView(zfVar4.a(decrypt4, a4, textView4, new Runnable() {
             @Override
             public final void run() {
-                w5.this.a();
+                w5Var3.a();
             }
         }, ssVar));
         g();
@@ -122,7 +122,7 @@ public final class u5 {
         gi giVar = new gi() {
             @Override
             public final void a(boolean z2) {
-                ac.this.e(z2);
+                a.e(z2);
             }
         };
         ss ssVar = ss.f;
@@ -130,19 +130,19 @@ public final class u5 {
         c.addView(this.c.a("ic_photo_disable", k7.a("hide_photos"), ac.e().e, new gi() {
             @Override
             public final void a(boolean z2) {
-                ac.this.f(z2);
+                a.f(z2);
             }
         }, false, ssVar));
         c.addView(this.c.a("ic_hidestory", k7.a("hide_stories"), ac.e().j, new gi() {
             @Override
             public final void a(boolean z2) {
-                ac.this.g(z2);
+                a.g(z2);
             }
         }, false, ssVar, ss.d));
         c.addView(this.c.a("ic_disable_series", k7.a("hide_series"), ac.e().R, new gi() {
             @Override
             public final void a(boolean z2) {
-                ac.this.n(z2);
+                a.n(z2);
             }
         }, false, ssVar));
         c.setClipToOutline(true);
@@ -223,13 +223,13 @@ public final class u5 {
         c.addView(zfVar.a(decrypt, a2, ac.e().z, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.h(z);
+                a.h(z);
             }
         }, false, ss.i));
         c.addView(this.c.a("ic_videoslider", k7.a("force_progress_bar"), ac.e().p, new gi() {
             @Override
             public final void a(boolean z) {
-                ac.this.a(z);
+                a.a(z);
             }
         }, false, ss.d));
         c.setClipToOutline(true);

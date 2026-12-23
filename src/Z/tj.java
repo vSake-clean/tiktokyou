@@ -246,7 +246,7 @@ public abstract class tj {
         a3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                tj.a(wj.this, function0, view);
+                tj.a(wjVar, function0, view);
             }
         });
         e.addView(a3);

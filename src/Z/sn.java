@@ -95,16 +95,10 @@ public final class sn {
                     marginLayoutParams.resolveLayoutDirection(viewGroup.getLayoutDirection());
                     cls.getMethod("validate", null).invoke(marginLayoutParams, null);
                     viewGroup.addView(imageView2, marginLayoutParams);
-                    obj = ResultCompat.constructor(imageView2);
-                    Throwable th = ResultCompat.exceptionOrNull(obj);
-                    if (th != null) {
-                        g7.a(6, g7.a("Unsent message icon attach failed", new Object[0]), th);
-                    }
-                    obj2 = (ImageView) (ResultCompat.isFailure(obj) ? null : obj);
+                    obj2 = imageView2;
                 }
             } catch (Throwable th2) {
-                Result.Companion companion2 = Result.Companion;
-                obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+                g7.a(6, g7.a("Unsent message icon attach failed", new Object[0]), th2);
             }
             if (obj2 == null) {
                 c.add(viewGroup);

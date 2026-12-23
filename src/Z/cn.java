@@ -1,9 +1,13 @@
 package Z;
 
+import java.io.IOException;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import com.windukk.mod.Main;
+import com.windukk.stable.RemoteConfig;
+import java.io.File;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -15,6 +19,7 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.MapsKt;
+import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import org.json.JSONObject;
 
 public final class cn {
@@ -140,15 +145,16 @@ public final class cn {
         }
         SharedPreferences sharedPreferences = context.getSharedPreferences("tty_api_sync", 0);
         String string = sharedPreferences.getString("state", null);
-        final String string2 = sharedPreferences.getString("etag", null);
-        if (string == null) {
-            string2 = null;
-        }
+        final String string2 = string == null ? null : sharedPreferences.getString("etag", null);
         try {
             Callable callable = new Callable() {
                 @Override
                 public final Object call() {
-                    return cn.a(string2, context);
+                    try {
+                        return cn.a(string2, context);
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             };
             s sVar = (s) (z ? t.a(callable) : callable.call());
@@ -184,16 +190,50 @@ public final class cn {
         }
     }
 
-    public static final s a(String str, Context context) {
+    public static final s a(String str, Context context) throws IOException {
         String b2 = zm.b("api/v1/sync");
         String a2 = Main.userAgent("Sync");
         dd.a.getClass();
         return t.a(b2, a2, str, 4096, MapsKt.plus(dd.a(context), MapsKt.mapOf(TuplesKt.to("Cache-Control", "no-cache"))));
     }
 
-    public static void a(android.content.Context r8, org.json.JSONObject r9, boolean r10) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.cn.a(android.content.Context, org.json.JSONObject, boolean):void");
+    public static void a(Context context, JSONObject jSONObject, boolean z) {
+        RemoteConfig.refresh(jSONObject.optString("config"), false);
+        if (e && RemoteConfig.isFeatureEnabled("badges")) {
+            String badges = jSONObject.optString("badges");
+            if (badges.length() > 0) {
+                String etag = null;
+                if (x0.b(context).exists()) {
+                    etag = x0.a(new File(x0.a(context), "supporters_cache.etag"));
+                    etag = TextUtils.isEmpty(etag) ? null : etag.trim();
+                }
+                if (!Intrinsics.areEqual(badges, etag)) {
+                    v1.a(context, true, (u1) null);
+                }
+            }
+        }
+        if (e) {
+            final String banners = jSONObject.optString("banners");
+            if (z) {
+                Unit unit = (Unit) t.a(new Callable() {
+                    @Override
+                    public final Object call() {
+                        return cn.a(banners);
+                    }
+                });
+            } else {
+                os.a(banners);
+            }
+        }
+        String updates = jSONObject.optString("updates");
+        if (updates.length() <= 0 || Intrinsics.areEqual(updates, context.getSharedPreferences("tty_ota_catalog", 0).getString("etag", null))) {
+            long checkedAt = context.getSharedPreferences("tty_ota_catalog", 0).getLong("checked_at", 0L);
+            long now = System.currentTimeMillis();
+            if (checkedAt > 0 && checkedAt <= now && now - checkedAt < 21600000) {
+                return;
+            }
+        }
+        dd.a();
     }
 
     public static final Unit a(String str) {

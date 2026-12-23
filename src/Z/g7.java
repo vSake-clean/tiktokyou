@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.content.ContentValues;
 import android.content.Context;
 import android.net.Uri;
@@ -318,7 +319,9 @@ public abstract class g7 {
                                     break;
                                 }
                                 zipOutputStream.write(bArr, 0, read);
-                            } finally {
+                            } catch (Throwable error) {
+                                CloseableKt.closeFinally(fileInputStream, error);
+                                throw error;
                             }
                         }
                         fileInputStream.close();
@@ -326,7 +329,9 @@ public abstract class g7 {
                     }
                     zipOutputStream.close();
                     length = d2.length;
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(zipOutputStream, error);
+                    throw error;
                 }
             } else {
                 throw new IOException("No log files found");

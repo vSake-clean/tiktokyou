@@ -1,13 +1,18 @@
 package Z;
+
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
+import ni.shikatu.kotlinx.serialization.json.Json;
+import ni.shikatu.kotlinx.serialization.json.JsonArray;
 import ni.shikatu.kotlinx.serialization.json.JsonElement;
 import ni.shikatu.kotlinx.serialization.json.JsonElementKt;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
@@ -20,9 +25,47 @@ public final class sp {
     public final long d;
     public final List e;
 
-    public sp(java.lang.String r9) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.sp.<init>(java.lang.String):void");
+    public sp(String str) {
+        this.a = str;
+        JsonObject root = null;
+        if (str != null) {
+            Object result;
+            try {
+                Result.Companion companion = Result.Companion;
+                JsonElement element = Json.Default.parseToJsonElement(str);
+                result = ResultCompat.constructor(element instanceof JsonObject ? (JsonObject) element : null);
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                result = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            root = (JsonObject) (ResultCompat.isFailure(result) ? null : result);
+        }
+        this.b = root;
+        JsonElement policyElement = root != null ? (JsonElement) root.get("update_policy") : null;
+        JsonObject policy = policyElement instanceof JsonObject ? (JsonObject) policyElement : null;
+        Long snoozeDays = a(policy, "snooze_days");
+        this.c = snoozeDays != null && 1 <= snoozeDays.longValue() && snoozeDays.longValue() < 31 ? snoozeDays.longValue() : 3L;
+        Long minDynamic = a(policy, "min_dynamic");
+        this.d = minDynamic != null && minDynamic.longValue() > 0 ? minDynamic.longValue() : 0L;
+        JsonElement phrasesElement = root != null ? (JsonElement) root.get("caption_ad_phrases") : null;
+        JsonArray phrases = phrasesElement instanceof JsonArray ? (JsonArray) phrasesElement : null;
+        List valid = null;
+        if (phrases != null && phrases.size() <= 64) {
+            ArrayList accepted = new ArrayList();
+            for (Object phraseObject : phrases) {
+                if (!(phraseObject instanceof JsonPrimitive) || !((JsonPrimitive) phraseObject).isString()) {
+                    continue;
+                }
+                String phrase = StringsKt.trim(((JsonPrimitive) phraseObject).getContent()).toString();
+                if (1 <= phrase.length() && phrase.length() < 161) {
+                    accepted.add(phrase);
+                }
+            }
+            if (accepted.size() == phrases.size()) {
+                valid = CollectionsKt.distinct(accepted);
+            }
+        }
+        this.e = valid;
     }
 
     public static Long a(JsonObject jsonObject, String str) {

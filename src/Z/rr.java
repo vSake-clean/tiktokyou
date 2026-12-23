@@ -10,7 +10,7 @@ public final  class rr extends FunctionReferenceImpl implements Function0 {
 
     public final Object invoke() {
         try {
-            ((sq) ((FunctionReferenceImpl) this).receiver).getClass();
+            ((sq) this.receiver).getClass();
             return sq.a();
         } catch (ReflectiveOperationException sneaky) {
             throw SneakyThrow.sneakyThrow(sneaky);

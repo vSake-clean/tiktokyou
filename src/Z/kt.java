@@ -112,7 +112,7 @@ public final class kt extends TextView implements ViewTreeObserver.OnPreDrawList
             return true;
         }
         if (seekBar.isShown() && this.c.getAlpha() != 0.0f && !this.c.isPressed() && this.c.getGlobalVisibleRect(this.d)) {
-            float progress = (this.c.getProgress() - this.c.getMin()) / RangesKt.coerceAtLeast(this.c.getMax() - this.c.getMin(), 1);
+            float progress = (float) (this.c.getProgress() - this.c.getMin()) / RangesKt.coerceAtLeast(this.c.getMax() - this.c.getMin(), 1);
             if (this.c.getLayoutDirection() == 1) {
                 progress = 1.0f - progress;
             }
@@ -120,7 +120,7 @@ public final class kt extends TextView implements ViewTreeObserver.OnPreDrawList
             float width = (progress * ((this.c.getWidth() - this.c.getPaddingLeft()) - this.c.getPaddingRight())) + this.c.getPaddingLeft() + this.e[0];
             int width2 = getWidth();
             int width3 = this.a.getWidth();
-            setX(RangesKt.coerceIn(width - (width2 / 2.0f), this.i, RangesKt.coerceAtLeast((width3 - width2) - r4, r4)));
+            setX(RangesKt.coerceIn(width - (width2 / 2.0f), this.i, RangesKt.coerceAtLeast((width3 - width2) - this.i, this.i)));
             setY((((this.c.getHeight() / 2.0f) + this.e[1]) - getHeight()) - this.i);
             float coerceIn = RangesKt.coerceIn(width - getX(), 2.0f, getWidth() - 2.0f);
             if (this.k != coerceIn) {

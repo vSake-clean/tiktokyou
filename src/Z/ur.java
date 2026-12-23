@@ -1,8 +1,15 @@
 package Z;
 
+import android.os.Looper;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.ss.android.ugc.aweme.feed.model.ContentIMConversation;
+import com.ss.android.ugc.aweme.feed.model.ContentModel;
+import com.ss.android.ugc.aweme.feed.model.IMInfo;
+import com.ss.android.ugc.aweme.feed.model.StandardBusinessModel;
+import com.ss.android.ugc.aweme.im.contacts.api.model.IMUser;
 import com.ss.android.ugc.aweme.profile.model.User;
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -18,10 +25,12 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
+import ni.shikatu.kotlin.coroutines.Continuation;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.functions.Function2;
@@ -87,11 +96,7 @@ public final class ur {
                 r.execute(new Runnable() {
                     @Override
                     public final void run() {
-                        try {
-                            ur.a(ur.this, vpVar, ftVar);
-                        } catch (ReflectiveOperationException sneaky) {
-                            throw SneakyThrow.sneakyThrow(sneaky);
-                        }
+                        ur.a(ur.this, vpVar, ftVar);
                     }
                 });
                 return;
@@ -166,9 +171,37 @@ public final class ur {
         return tqVar2 == tqVar;
     }
 
-    public static final boolean a(final Z.ur r5, java.lang.String r6, final ni.shikatu.kotlin.jvm.internal.Ref.ObjectRef r7) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ur.a(Z.ur, java.lang.String, ni.shikatu.kotlin.jvm.internal.Ref$ObjectRef):boolean");
+    public static final boolean a(final ur urVar, String str, final Ref.ObjectRef objectRef) {
+        Object result;
+        try {
+            Result.Companion companion = Result.Companion;
+            boolean done = false;
+            String uid = sq.a();
+            if (!Intrinsics.areEqual(uid, str)) {
+                done = true;
+            } else if (uid != null) {
+                Iterator pages = SequencesKt.takeWhile(SequencesKt.sequence(new at(CollectionsKt.emptyList(), uid, (Continuation) null)), new Function1() {
+                    public final Object invoke(Object obj) {
+                        return Boolean.valueOf(ur.a(urVar, objectRef, (List) obj));
+                    }
+                }).iterator();
+                while (pages.hasNext()) {
+                    if (!((List) pages.next()).isEmpty()) {
+                        done = true;
+                        break;
+                    }
+                }
+            }
+            result = ResultCompat.constructor(Boolean.valueOf(done));
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            result = ResultCompat.constructor(ResultKt.createFailure(th));
+        }
+        Throwable failure = ResultCompat.exceptionOrNull(result);
+        if (failure != null) {
+            g7.a(6, g7.a("DM inbox retry failed", new Object[0]), failure);
+        }
+        return ((Boolean) (ResultCompat.isFailure(result) ? Boolean.FALSE : result)).booleanValue();
     }
 
     public static final boolean a(ur urVar, Ref.ObjectRef objectRef, List list) {
@@ -224,23 +257,13 @@ public final class ur {
         }
     }
 
-    public static final void a(ur urVar, vp vpVar, ft ftVar) throws ReflectiveOperationException {
-        Object obj;
+    public static final void a(ur urVar, vp vpVar, ft ftVar) {
         try {
-            Result.Companion companion = Result.Companion;
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        if (urVar.a && urVar.g.get() == vpVar && urVar.p == ftVar) {
-            if (urVar.a(ftVar)) {
+            if (urVar.a && urVar.g.get() == vpVar && urVar.p == ftVar && urVar.a(ftVar)) {
                 vpVar.c();
             }
-            obj = ResultCompat.constructor(Unit.INSTANCE);
-            Throwable th2 = ResultCompat.exceptionOrNull(obj);
-            if (th2 != null) {
-                g7.a(6, g7.a("DM inbox check failed", new Object[0]), th2);
-            }
+        } catch (Throwable th) {
+            g7.a(6, g7.a("DM inbox check failed", new Object[0]), th);
         }
     }
 
@@ -333,14 +356,247 @@ public final class ur {
         return Unit.INSTANCE;
     }
 
-    public final Z.pr a(Z.vr r19) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ur.a(Z.vr):Z.pr");
+    public final pr a(vr vrVar) {
+        LinkedHashMap senders = this.o;
+        Object cached = senders.get(vrVar.c);
+        if (cached == null) {
+            String uid = vrVar.c;
+            Object result;
+            try {
+                Result.Companion companion = Result.Companion;
+                v9 databaseMethod = m8.c;
+                Object database = databaseMethod.a(Class.forName(databaseMethod.a.b), new Class[0]).invoke(null, (Object[]) null);
+                Object contacts = null;
+                if (database != null) {
+                    v9 contactsMethod = m8.d;
+                    contacts = contactsMethod.a(Class.forName(contactsMethod.a.b), new Class[0]).invoke(database, (Object[]) null);
+                }
+                Object contact = contacts != null ? ((Method) sq.g.getValue()).invoke(contacts, uid, null, "im_inbox") : null;
+                result = ResultCompat.constructor(contact instanceof IMUser ? (IMUser) contact : null);
+            } catch (Throwable th) {
+                Result.Companion companion2 = Result.Companion;
+                result = ResultCompat.constructor(ResultKt.createFailure(th));
+            }
+            Throwable failure = ResultCompat.exceptionOrNull(result);
+            if (failure != null) {
+                g7.a(6, g7.a("DM contact database lookup failed", new Object[0]), failure);
+            }
+            IMUser imUser = (IMUser) (ResultCompat.isFailure(result) ? null : result);
+            if (imUser == null) {
+                try {
+                    Result.Companion companion3 = Result.Companion;
+                    Object contact = ((Method) sq.f.getValue()).invoke(null, uid);
+                    result = ResultCompat.constructor(contact instanceof IMUser ? (IMUser) contact : null);
+                } catch (Throwable th) {
+                    Result.Companion companion4 = Result.Companion;
+                    result = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                imUser = (IMUser) (ResultCompat.isFailure(result) ? null : result);
+            }
+            User user = null;
+            if (imUser != null) {
+                try {
+                    Result.Companion companion5 = Result.Companion;
+                    result = ResultCompat.constructor(IMUser.toUser(imUser));
+                } catch (Throwable th) {
+                    Result.Companion companion6 = Result.Companion;
+                    result = ResultCompat.constructor(ResultKt.createFailure(th));
+                }
+                User converted = (User) (ResultCompat.isFailure(result) ? null : result);
+                if (converted != null && Intrinsics.areEqual(converted.uid, uid)) {
+                    user = converted;
+                }
+            }
+            String name = br.a(uid, new String[]{imUser != null ? imUser.getRemarkName() : null, imUser != null ? imUser.getNickName() : null, imUser != null ? imUser.getRawNickNameForDisplay() : null, user != null ? user.nickname : null, vrVar.j, imUser != null ? imUser.getUniqueId() : null});
+            if (name == null) {
+                name = k7.a("dm_feed_unknown_sender");
+            }
+            if (user != null) {
+                user.setNickname(name);
+            }
+            cached = new pr(name, user, tp.a((Object) imUser), 0, 24);
+            senders.put(vrVar.c, cached);
+        }
+        return (pr) cached;
     }
 
-    public final synchronized Z.uq a(boolean r17) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ur.a(boolean):Z.uq");
+    public final synchronized uq a(boolean refresh) throws ReflectiveOperationException {
+        if (!this.a && this.f == null) {
+            this.b = true;
+            return new uq(CollectionsKt.emptyList(), false);
+        }
+        if (Intrinsics.areEqual(Looper.myLooper(), Looper.getMainLooper())) {
+            throw new IllegalStateException("Check failed.");
+        }
+        if (refresh) {
+            this.p = null;
+            this.c = false;
+            this.i = null;
+        }
+        final String uid = sq.a();
+        if (!Intrinsics.areEqual(this.f, uid)) {
+            this.f = uid;
+            this.j = false;
+            this.d = SetsKt.emptySet();
+            this.e = MapsKt.emptyMap();
+            this.o.clear();
+            this.p = null;
+            this.c = false;
+            this.i = null;
+            synchronized (this.k) {
+                this.n.clear();
+                this.m.clear();
+                this.l.clear();
+                this.k.clear();
+                this.q = null;
+                Unit unit = Unit.INSTANCE;
+            }
+        }
+        this.b = false;
+        if (uid == null) {
+            if (refresh) {
+                b("dm_feed_login");
+            }
+            return new uq(CollectionsKt.emptyList(), false);
+        }
+        if (refresh) {
+            if (this.h != null) {
+                a("dm_feed_loading");
+            }
+            this.o.clear();
+            final Set selected = this.d;
+            LinkedHashMap sources = new LinkedHashMap();
+            for (Object entryObject : this.e.entrySet()) {
+                Map.Entry entry = (Map.Entry) entryObject;
+                if (selected.contains((wr) entry.getKey())) {
+                    sources.put(entry.getKey(), entry.getValue());
+                }
+            }
+            this.e = sources;
+            List priority;
+            if (selected.isEmpty()) {
+                priority = CollectionsKt.emptyList();
+            } else {
+                priority = SequencesKt.toList(SequencesKt.distinctBy(SequencesKt.filter(CollectionsKt.asSequence(this.n), new Function1() {
+                    public final Object invoke(Object obj) {
+                        return Boolean.valueOf(ur.a(selected, (vr) obj));
+                    }
+                }), new Function1() {
+                    public final Object invoke(Object obj) {
+                        return ur.b((vr) obj);
+                    }
+                }));
+            }
+            synchronized (this.k) {
+                this.n.clear();
+                this.m.clear();
+                this.l.clear();
+                Unit unit = Unit.INSTANCE;
+            }
+            this.p = new ft(uid, SequencesKt.sequence(new at(priority, uid, (Continuation) null)), selected, s, new Function1() {
+                public final Object invoke(Object obj) {
+                    return ur.a(ur.this, uid, (List) obj);
+                }
+            });
+        }
+        final ft loader = this.p;
+        if (loader == null) {
+            return new uq(CollectionsKt.emptyList(), false);
+        }
+        as page = loader.a(new Function0() {
+            public final Object invoke() {
+                return Boolean.valueOf(ur.a(loader, ur.this));
+            }
+        });
+        if (page == null) {
+            if (refresh && loader == this.p) {
+                this.b = true;
+            }
+            return new uq(CollectionsKt.emptyList(), this.c);
+        }
+        if (!Intrinsics.areEqual(sq.a(), uid)) {
+            throw new IllegalStateException("Check failed.");
+        }
+        if (loader != this.p) {
+            return new uq(CollectionsKt.emptyList(), false);
+        }
+        IdentityHashMap loaded = new IdentityHashMap();
+        for (Object entryObject : page.a.entrySet()) {
+            Map.Entry entry = (Map.Entry) entryObject;
+            vr message = (vr) entry.getKey();
+            Aweme aweme = (Aweme) entry.getValue();
+            pr sender = a(message);
+            or.a.getClass();
+            ContentModel contentModel = aweme.contentModel;
+            if (contentModel == null) {
+                contentModel = new ContentModel();
+                aweme.contentModel = contentModel;
+            }
+            StandardBusinessModel businessModel = contentModel.standardBusinessModel;
+            if (businessModel == null) {
+                businessModel = new StandardBusinessModel();
+                contentModel.standardBusinessModel = businessModel;
+            }
+            IMInfo imInfo = new IMInfo();
+            User user = sender.b;
+            if (user == null) {
+                user = new User();
+                user.setUid(message.c);
+                user.setNickname(sender.a);
+            }
+            imInfo.user = user;
+            imInfo.displayQuickReplyBox = true;
+            imInfo.recType = 1;
+            ContentIMConversation conversation = new ContentIMConversation();
+            conversation.conversationId = message.a;
+            conversation.conversationType = message.c() ? 2 : 1;
+            String groupName = message.h;
+            if (groupName != null && StringsKt.isBlank(groupName)) {
+                groupName = k7.a("dm_feed_group");
+            }
+            conversation.groupName = groupName;
+            String groupAvatar = message.i;
+            if (groupAvatar != null && StringsKt.isBlank(groupAvatar)) {
+                groupAvatar = null;
+            }
+            conversation.groupAvatarUrl = groupAvatar != null ? groupAvatar : sender.c;
+            imInfo.contentIMConversation = conversation;
+            businessModel.setImInfo(imInfo);
+            loaded.put(aweme, new wq(message, aweme.photoModeImageInfo != null));
+            if (!message.c() || message.i != null || sender.c == null) {
+                continue;
+            }
+            // A group without its own picture shows the avatars of its last senders.
+            pr group = (pr) this.e.get(message.b());
+            if (group == null || group.e != null || Intrinsics.areEqual(group.c, sender.c)) {
+                continue;
+            }
+            group = group.c == null ? pr.a(group, sender.c, (String) null, 27) : pr.a(group, (String) null, sender.c, 15);
+            this.e = MapsKt.plus(this.e, TuplesKt.to(message.b(), group));
+        }
+        if (loader != this.p) {
+            return new uq(CollectionsKt.emptyList(), false);
+        }
+        this.c = !loader.h || !loader.g.isEmpty();
+        synchronized (this.k) {
+            if (refresh) {
+                this.k.clear();
+                this.q = null;
+            }
+            this.m.addAll(page.b);
+            this.k.putAll(loaded);
+            Unit unit = Unit.INSTANCE;
+        }
+        if (page.a.isEmpty()) {
+            if (refresh) {
+                b("dm_feed_empty");
+            }
+            return new uq(CollectionsKt.emptyList(), false);
+        }
+        if (refresh) {
+            a((String) null);
+        }
+        return new uq(CollectionsKt.toList(page.a.values()), this.c);
     }
 
     public static final boolean a(Set set, vr vrVar) {

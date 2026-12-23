@@ -1,4 +1,8 @@
 package com.windukk.mod.hooks;
+
+import Z.g7;
+import Z.ur;
+import Z.vp;
 import com.windukk.hook.HookMethod;
 import java.lang.ref.WeakReference;
 import java.util.WeakHashMap;

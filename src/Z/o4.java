@@ -1,5 +1,6 @@
 package Z;
 
+import java.io.IOException;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -177,7 +178,7 @@ public final class o4 {
     // __UNIVERSAL_DATA_FOR_REHYDRATION__ JSON (webapp.video-detail or webapp.reflow.video.detail ->
     // itemInfo.itemStruct.video) and turns its bitrateInfo/bitrateAudioInfo into o3 choices. Requests for the
     // returned URLs carry the page's cookies, User-Agent and Referer. DASH entries are paired with an audio track.
-    public static List a(Video video, String awemeId) {
+    public static List a(Video video, String awemeId) throws IOException {
         for (int i = 0; i < awemeId.length(); i++) {
             if (!Character.isDigit(awemeId.charAt(i))) {
                 throw new IllegalArgumentException("Unexpected aweme id".toString());

@@ -452,7 +452,7 @@ public final class HookBridge {
         requireHookableMethod(member);
         if (hookMethod != null) {
             if (NativeCrashGuard.f42a) {
-                return new HookMethod.Unhook(member);
+                return hookMethod.new Unhook(member);
             }
             requireNativeLoaded();
             HashMap<Member, HookInfo> hashMap = HOOKS;
@@ -471,7 +471,7 @@ public final class HookBridge {
                 }
                 hookInfo.callbacks.add(hookMethod);
             }
-            return new HookMethod.Unhook(member);
+            return hookMethod.new Unhook(member);
         }
         throw new NullPointerException("callback");
     }

@@ -90,7 +90,6 @@ public final class ht {
             layoutParams.setMarginStart(hi.a(this.b.a, 12.0f));
             linearLayout2.addView(textView, layoutParams);
             final int i5 = i4;
-            ImageView[] imageViewArr2 = imageViewArr;
             PopupWindow popupWindow3 = popupWindow2;
             linearLayout2.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -106,7 +105,6 @@ public final class ht {
             i4 = i5 + 1;
             popupWindow2 = popupWindow3;
             consumer2 = consumer3;
-            imageViewArr = imageViewArr2;
             f = 12.0f;
             strArr3 = strArr2;
         }
@@ -228,7 +226,7 @@ public final class ht {
                     consumer.accept(new Runnable() {
                         @Override
                         public final void run() {
-                            r1.accept(r2);
+                            intConsumer2.accept(i);
                         }
                     });
                 }

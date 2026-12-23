@@ -103,9 +103,8 @@ public abstract class t {
         }
     }
 
-    public static final s a(String str, final String str2, final String str3, final int i, final Map map) {
-        try {
-            return (s) a(str, new Function2() {
+    public static final s a(String str, final String str2, final String str3, final int i, final Map map) throws IOException {
+        return (s) a(str, new Function2() {
                 public final Object invoke(Object obj, Object obj2) {
                     try {
                         return t.a(str2, str3, i, map, (OkHttpClient) obj, (String) obj2);
@@ -114,9 +113,6 @@ public abstract class t {
                     }
                 }
             });
-        } catch (IOException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
     }
 
     public static final s a(String str, final String str2, final byte[] bArr, final String str3, final HashMap hashMap) throws IOException {
@@ -136,7 +132,7 @@ public abstract class t {
         return a(okHttpClient, str3, str, (String) null, i, map, RequestBody.Companion.create$default(RequestBody.Companion, bArr, MediaType.Companion.get(str2), 0, 0, 6, (Object) null));
     }
 
-    public static final void a(String str, String str2) {
+    public static final void a(String str, String str2) throws IOException {
         a(zm.b("api/v1/ping"), Main.userAgent("Stats"), (String) null, 1024, MapsKt.mapOf(new Pair[]{TuplesKt.to("X-TTY-Ping", str), TuplesKt.to("X-SSAID", str2)}));
     }
 
@@ -155,7 +151,7 @@ public abstract class t {
         if (str3 != null && str3.length() != 0) {
             method.header("If-None-Match", str3);
         }
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry<?, ?> entry : ((Map<?, ?>) map).entrySet()) {
             method.header((String) entry.getKey(), (String) entry.getValue());
         }
         Response execute = okHttpClient.newCall(method.build()).execute();
@@ -196,7 +192,9 @@ public abstract class t {
                                 return sVar2;
                             }
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(byteStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IOException("Response too large: " + contentLength);
@@ -204,7 +202,9 @@ public abstract class t {
             } else {
                 throw new r(code, str);
             }
-        } finally {
+        } catch (Throwable error) {
+            CloseableKt.closeFinally(execute, error);
+            throw error;
         }
     }
 

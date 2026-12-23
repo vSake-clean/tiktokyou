@@ -65,7 +65,7 @@ public final class ct {
         this.e = a;
         Map map = urVar.e;
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry<?, ?> entry : ((Map<?, ?>) map).entrySet()) {
             wr wrVar = (wr) entry.getKey();
             if (this.e.containsKey(wrVar) || urVar.d.contains(wrVar)) {
                 linkedHashMap.put(entry.getKey(), entry.getValue());
@@ -97,7 +97,7 @@ public final class ct {
         });
         a.addView(a2);
         LinearLayout a3 = this.c.a(4);
-        for (Map.Entry entry : this.f.entrySet()) {
+        for (Map.Entry<?, ?> entry : ((Map<?, ?>) this.f).entrySet()) {
             a3.addView(a((wr) entry.getKey(), (pr) entry.getValue()));
         }
         if (this.f.isEmpty()) {
@@ -153,7 +153,6 @@ public final class ct {
         Iterator it = this.g.entrySet().iterator();
         while (true) {
             textView = null;
-            r3 = null;
             Drawable drawable = null;
             if (!it.hasNext()) {
                 break;

@@ -187,7 +187,7 @@ public final class zf {
         c.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                zf.a(yf.this, view);
+                zf.a(yfVar, view);
             }
         });
         return c;
@@ -234,7 +234,7 @@ public final class zf {
         xfVar.setOnReleased(new Runnable() {
             @Override
             public final void run() {
-                hi.this.d();
+                hiVar.d();
             }
         });
         LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, hi.a(this.b.a, 31.0f));

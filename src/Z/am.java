@@ -14,13 +14,11 @@ public final class am implements TextWatcher {
         try {
             bm.a(editable);
         } catch (Throwable th) {
-            try {
-                String decrypt = "Mention badge strip failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-            } finally {
-                this.a = false;
-            }
+            String decrypt = "Mention badge strip failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+        } finally {
+            this.a = false;
         }
     }
 

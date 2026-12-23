@@ -47,50 +47,46 @@ public abstract class fr {
         return v9Var.a(Class.forName(v9Var.a.b), Long.TYPE, String.class);
     }
 
-    public static final void b(String str, vr vrVar) throws ReflectiveOperationException {
-        Object obj;
-        Object d;
-        Object a2;
+    public static final void b(String str, vr vrVar) {
         try {
-            Result.Companion companion = Result.Companion;
-            sq sqVar = sq.a;
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        if (Intrinsics.areEqual(str, sq.a()) && (a2 = sq.a((d = sq.d()), vrVar)) != null) {
+            if (!Intrinsics.areEqual(str, sq.a())) {
+                return;
+            }
+            Object d = sq.d();
+            Object a2 = sq.a(d, vrVar);
+            if (a2 == null) {
+                return;
+            }
             long a3 = sq.a(a2, "getContentReadIndex");
-            List list = br.a;
             long j = vrVar.f;
             long a4 = sq.a(a2, "getReadIndex");
             long j2 = vrVar.g;
-            if (j > 0 && j > a4 && (vrVar.c() || j2 <= 0 || j2 > a3)) {
-                e9 e9Var = com.windukk.mod.w0.e;
-                Object obj2 = e9Var.a(Class.forName(e9Var.a.b)).get(d);
-                v9 v9Var = com.windukk.mod.w0.f;
-                Object invoke = v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj2, null);
-                final dr drVar = new dr(vrVar.f, vrVar.a);
-                final cr crVar = new cr(str, vrVar, a3, sq.a(a2, "getReadBadgeCount"));
-                if (a.putIfAbsent(drVar, crVar) != null) {
-                    return;
-                }
-                try {
-                    ((Method) c.getValue()).invoke(invoke, Long.valueOf(vrVar.f), vrVar.a);
-                    obj = ResultCompat.constructor(b.schedule(new Runnable() {
-                        @Override
-                        public final void run() {
-                            fr.a(dr.this, crVar);
-                        }
-                    }, 30L, TimeUnit.SECONDS));
-                    Throwable th2 = ResultCompat.exceptionOrNull(obj);
-                    if (th2 != null) {
-                        g7.a(6, g7.a("DM feed mark read failed", new Object[0]), th2);
-                    }
-                } catch (Throwable th3) {
-                    a.remove(drVar, crVar);
-                    throw th3;
-                }
+            if (j <= 0 || j <= a4 || !(vrVar.c() || j2 <= 0 || j2 > a3)) {
+                return;
             }
+            e9 e9Var = com.windukk.mod.w0.e;
+            Object obj2 = e9Var.a(Class.forName(e9Var.a.b)).get(d);
+            v9 v9Var = com.windukk.mod.w0.f;
+            Object invoke = v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(obj2, (Object[]) null);
+            final dr drVar = new dr(vrVar.f, vrVar.a);
+            final cr crVar = new cr(str, vrVar, a3, sq.a(a2, "getReadBadgeCount"));
+            if (a.putIfAbsent(drVar, crVar) != null) {
+                return;
+            }
+            try {
+                ((Method) c.getValue()).invoke(invoke, Long.valueOf(vrVar.f), vrVar.a);
+                b.schedule(new Runnable() {
+                    @Override
+                    public final void run() {
+                        fr.a(drVar, crVar);
+                    }
+                }, 30L, TimeUnit.SECONDS);
+            } catch (Throwable th) {
+                a.remove(drVar, crVar);
+                throw th;
+            }
+        } catch (Throwable th) {
+            g7.a(6, g7.a("DM feed mark read failed", new Object[0]), th);
         }
     }
 
@@ -98,11 +94,7 @@ public abstract class fr {
         b.execute(new Runnable() {
             @Override
             public final void run() {
-                try {
-                    fr.b(str, vrVar);
-                } catch (ReflectiveOperationException sneaky) {
-                    throw SneakyThrow.sneakyThrow(sneaky);
-                }
+                fr.b(str, vrVar);
             }
         });
     }
@@ -111,58 +103,39 @@ public abstract class fr {
         a.remove(drVar, crVar);
     }
 
-    public static boolean a(Object obj) throws ReflectiveOperationException {
-        Object obj2;
-        String str;
-        ConcurrentHashMap concurrentHashMap = a;
-        boolean z = false;
-        if (concurrentHashMap.isEmpty()) {
+    public static boolean a(Object obj) {
+        if (a.isEmpty()) {
             return false;
         }
         try {
-            Result.Companion companion = Result.Companion;
-            Object obj3 = se.a((Class) obj.getClass(), "conversation_id").get(obj);
-            str = obj3 instanceof String ? (String) obj3 : null;
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            obj2 = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        if (str == null) {
-            return false;
-        }
-        Object obj4 = se.a((Class) obj.getClass(), "read_message_index").get(obj);
-        Long l = obj4 instanceof Long ? (Long) obj4 : null;
-        if (l != null) {
-            dr drVar = new dr(l.longValue(), str);
-            cr crVar = (cr) concurrentHashMap.get(drVar);
+            Object obj2 = se.a((Class) obj.getClass(), "conversation_id").get(obj);
+            String str = obj2 instanceof String ? (String) obj2 : null;
+            if (str == null) {
+                return false;
+            }
+            Object obj3 = se.a((Class) obj.getClass(), "read_message_index").get(obj);
+            if (!(obj3 instanceof Long)) {
+                return false;
+            }
+            dr drVar = new dr(((Long) obj3).longValue(), str);
+            cr crVar = (cr) a.get(drVar);
             if (crVar == null) {
                 return false;
             }
-            Object obj5 = se.a((Class) obj.getClass(), "server_message_id").get(obj);
-            Long l2 = obj5 instanceof Long ? (Long) obj5 : null;
-            if (l2 != null) {
-                long longValue = l2.longValue();
-                Object obj6 = se.a((Class) obj.getClass(), "content_read_index").get(obj);
-                Long l3 = obj6 instanceof Long ? (Long) obj6 : null;
-                long longValue2 = l3 != null ? l3.longValue() : 0L;
-                if (crVar.f.get()) {
-                    String str2 = crVar.a;
-                    sq sqVar = sq.a;
-                    if (Intrinsics.areEqual(str2, sq.a()) && SystemClock.elapsedRealtime() - crVar.e < 30000) {
-                        vr vrVar = crVar.b;
-                        if (longValue == vrVar.b && longValue2 <= Math.max(crVar.c, vrVar.g) && concurrentHashMap.remove(drVar, crVar)) {
-                            z = true;
-                        }
-                    }
-                }
-                obj2 = ResultCompat.constructor(Boolean.valueOf(z));
-                Boolean bool = Boolean.FALSE;
-                if (ResultCompat.isFailure(obj2)) {
-                    obj2 = bool;
-                }
-                return ((Boolean) obj2).booleanValue();
+            Object obj4 = se.a((Class) obj.getClass(), "server_message_id").get(obj);
+            if (!(obj4 instanceof Long)) {
+                return false;
             }
+            long longValue = ((Long) obj4).longValue();
+            Object obj5 = se.a((Class) obj.getClass(), "content_read_index").get(obj);
+            long longValue2 = obj5 instanceof Long ? ((Long) obj5).longValue() : 0L;
+            if (!crVar.f.get() || !Intrinsics.areEqual(crVar.a, sq.a()) || SystemClock.elapsedRealtime() - crVar.e >= 30000) {
+                return false;
+            }
+            vr vrVar = crVar.b;
+            return longValue == vrVar.b && longValue2 <= Math.max(crVar.c, vrVar.g) && a.remove(drVar, crVar);
+        } catch (Throwable th) {
+            return false;
         }
-        return false;
     }
 }

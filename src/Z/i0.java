@@ -17,7 +17,7 @@ public final class i0 extends sf {
         }).a(k7.a("settings_streak"), new Consumer() {
             @Override
             public final void accept(Object obj) {
-                ng.this.a((LinearLayout) obj);
+                ngVar.a((LinearLayout) obj);
             }
         }));
         return true;

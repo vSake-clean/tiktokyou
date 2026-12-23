@@ -10,7 +10,7 @@ import java.util.LinkedHashSet;
 import ni.shikatu.kotlin.jvm.internal.ByteCompanionObject;
 
 public abstract class d {
-    public static LinkedHashSet a(File file) throws IOException {
+    public static LinkedHashSet<String> a(File file) throws IOException {
         byte[] readAllBytes = Files.readAllBytes(file.toPath());
         if (readAllBytes.length >= 112) {
             ByteBuffer order = ByteBuffer.wrap(readAllBytes).order(ByteOrder.LITTLE_ENDIAN);
@@ -23,7 +23,7 @@ public abstract class d {
             a(a3, a2, 4, readAllBytes.length);
             a(a5, a4, 4, readAllBytes.length);
             a(a7, a6, 32, readAllBytes.length);
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            LinkedHashSet<String> linkedHashSet = new LinkedHashSet<>();
             for (int i = 0; i < a6; i++) {
                 int i2 = order.getInt((i * 32) + a7);
                 if (i2 >= 0 && i2 < a4) {
@@ -42,7 +42,7 @@ public abstract class d {
         throw new IOException("Truncated dex header");
     }
 
-    public static LinkedHashSet b(File file) throws IOException {
+    public static LinkedHashSet<String> b(File file) throws IOException {
         byte[] readAllBytes = Files.readAllBytes(file.toPath());
         if (readAllBytes.length >= 112) {
             ByteBuffer order = ByteBuffer.wrap(readAllBytes).order(ByteOrder.LITTLE_ENDIAN);
@@ -52,7 +52,7 @@ public abstract class d {
             int a5 = a(order.getInt(68), readAllBytes.length, "type_ids_off");
             a(a3, a2, 4, readAllBytes.length);
             a(a5, a4, 4, readAllBytes.length);
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            LinkedHashSet<String> linkedHashSet = new LinkedHashSet<>();
             for (int i = 0; i < a4; i++) {
                 int i2 = order.getInt((i * 4) + a5);
                 if (i2 >= 0 && i2 < a2) {

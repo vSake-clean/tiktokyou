@@ -188,10 +188,7 @@ public final class mi {
                         if (obj2 instanceof Context) {
                             context = (Context) obj2;
                         }
-                        obj = ResultCompat.constructor(context);
-                        contextA = (Context) (ResultCompat.isFailure(obj) ? null : obj);
                     }
-                    context = null;
                     obj = ResultCompat.constructor(context);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;

@@ -742,7 +742,7 @@ public final class x {
         frameLayout.setLayoutParams(new LinearLayout.LayoutParams(a2, a2));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(0);
-        gradientDrawable.setCornerRadius(r3 + a3);
+        gradientDrawable.setCornerRadius(hi.a(this.b.a, 4.0f) + a3);
         int a4 = hi.a(this.b.a, 2.0f);
         this.b.getClass();
         gradientDrawable.setStroke(a4, hi.a());

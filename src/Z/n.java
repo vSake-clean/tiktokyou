@@ -82,13 +82,13 @@ public abstract class n {
             view.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view2) {
-                    n.a(view2);
+                    a(view2);
                 }
             });
             view.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public final boolean onLongClick(View view2) {
-                    return n.c(view2);
+                    return c(view2);
                 }
             });
             a(view, lVar);
@@ -238,7 +238,7 @@ public abstract class n {
         c.forEach(new BiConsumer() {
             @Override
             public final void accept(Object obj, Object obj2) {
-                n.a((View) obj, (l) obj2);
+                a((View) obj, (l) obj2);
             }
         });
     }
@@ -248,6 +248,7 @@ public abstract class n {
         Context baseContext;
         Context context = view.getContext();
         int i2 = 0;
+        activity = null;
         while (i2 < 12 && context != null) {
             if (context instanceof Activity) {
                 activity = (Activity) context;
@@ -259,7 +260,6 @@ public abstract class n {
             i2++;
             context = baseContext;
         }
-        activity = null;
         ViewGroup a2 = a(view, activity, z);
         if (a2 == null) {
             return null;

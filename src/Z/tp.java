@@ -7,6 +7,11 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.widget.ImageView;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -111,9 +116,34 @@ public abstract class tp {
         imageView.setBackground(null);
     }
 
-    public static android.graphics.Bitmap a(java.lang.String r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.tp.a(java.lang.String):android.graphics.Bitmap");
+    public static Bitmap a(String str) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(str).openConnection();
+        try {
+            connection.setConnectTimeout(8000);
+            connection.setReadTimeout(8000);
+            connection.setInstanceFollowRedirects(true);
+            byte[] data = null;
+            try (InputStream input = connection.getInputStream()) {
+                ByteArrayOutputStream output = new ByteArrayOutputStream(Math.min(524288, 16384));
+                byte[] buffer = new byte[8192];
+                int total = 0;
+                while (true) {
+                    int read = input.read(buffer);
+                    if (read < 0) {
+                        data = output.toByteArray();
+                        break;
+                    }
+                    total += read;
+                    if (total > 524288) {
+                        break;
+                    }
+                    output.write(buffer, 0, read);
+                }
+            }
+            return data != null ? a(data) : null;
+        } finally {
+            connection.disconnect();
+        }
     }
 
     public static Bitmap a(byte[] bArr) {

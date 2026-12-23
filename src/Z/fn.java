@@ -707,17 +707,17 @@ public final class fn {
                 String formatElapsedTime = DateUtils.formatElapsedTime(size);
                 sb.append(a(decrypt2, formatElapsedTime));
             }
-            final fc a = new fc(this.a).b(this.i).a((CharSequence) sb.toString());
+            final fc a = new fc(this.a).b((CharSequence) this.i).a((CharSequence) sb.toString());
             a.x = new Runnable() {
                 @Override
                 public final void run() {
-                    fn.a(booleanRef, this);
+                    fn.a(booleanRef, fn.this);
                 }
             };
             a.a(this.i, new Runnable() {
                 @Override
                 public final void run() {
-                    fn.a(booleanRef, a, this, list);
+                    fn.a(booleanRef, a, fn.this, list);
                 }
             });
             a.d(a("filter_cancel", new Object[0]), null);
@@ -752,7 +752,7 @@ public final class fn {
         fcVar.c(new Runnable() {
             @Override
             public final void run() {
-                fn.a(fn.this, list);
+                fn.a(fnVar, list);
             }
         });
     }
@@ -761,7 +761,7 @@ public final class fn {
         fnVar.g.c(new Runnable() {
             @Override
             public final void run() {
-                fn.b(fn.this, list);
+                fn.b(fnVar, list);
             }
         });
     }

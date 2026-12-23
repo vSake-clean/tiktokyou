@@ -1,9 +1,14 @@
 package c;
 
+import java.util.List;
+import java.util.Map;
+import util.PkgBridge;
 import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -73,180 +78,119 @@ public abstract class i {
     }
 
     public static h a(File file, File file2, String str, byte[] bArr) throws GeneralSecurityException, IOException {
-        FileInputStream fileInputStream;
-        LinkedHashSet linkedHashSet;
         if (file.isFile()) {
             if (!file2.isDirectory() && !file2.mkdirs()) {
                 throw new IOException("Cannot create staging directory");
             }
-            ZipFile zipFile = new ZipFile(file);
-            try {
-                LinkedHashMap a2 = a(zipFile);
-                String decrypt = "manifest.json";
-                ZipEntry zipEntry = (ZipEntry) a2.get(decrypt);
-                if (zipEntry != null) {
-                    byte[] a3 = a(zipFile, zipEntry, 524288);
-                    e a4 = e.a(a3);
-                    LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-                    Iterator it = a4.d.iterator();
-                    while (it.hasNext()) {
-                        linkedHashSet2.add(((d) it.next()).f31b);
+            try (ZipFile zipFile = new ZipFile(file)) {
+                LinkedHashMap<String, ZipEntry> a2 = a(zipFile);
+                ZipEntry zipEntry = a2.get("manifest.json");
+                if (zipEntry == null) {
+                    throw new IOException("Missing manifest.json");
+                }
+                byte[] a3 = a(zipFile, zipEntry, 524288);
+                e a4 = e.a(a3);
+                LinkedHashSet<String> linkedHashSet2 = new LinkedHashSet<>();
+                for (d dVar : (List<d>) a4.d) {
+                    linkedHashSet2.add(dVar.f31b);
+                }
+                LinkedHashSet<String> linkedHashSet3 = new LinkedHashSet<>();
+                for (String str2 : a2.keySet()) {
+                    if (str2.matches("classes(?:[2-9][0-9]*)?\\.dex")) {
+                        linkedHashSet3.add(str2);
                     }
-                    LinkedHashSet linkedHashSet3 = new LinkedHashSet();
-                    for (String str2 : a2.keySet()) {
-                        if (str2.matches("classes(?:[2-9][0-9]*)?\\.dex")) {
-                            linkedHashSet3.add(str2);
-                        }
-                    }
-                    if (linkedHashSet3.equals(linkedHashSet2)) {
-                        a(a4, str);
-                        a(a4, str);
-                        if (1797959742 == a4.f35c) {
-                            String decrypt2 = "signature.der";
-                            ZipEntry zipEntry2 = (ZipEntry) a2.get(decrypt2);
-                            if (zipEntry2 != null) {
-                                a(a3, a(zipFile, zipEntry2, 4096), bArr);
-                                LinkedHashSet<String> linkedHashSet4 = new LinkedHashSet();
-                                for (String str3 : a2.keySet()) {
-                                    if (!str3.equals("manifest.json") && !str3.equals("signature.der")) {
-                                        linkedHashSet4.add(str3);
-                                    }
-                                }
-                                if (linkedHashSet4.equals(a4.e.keySet())) {
-                                    for (String str4 : linkedHashSet4) {
-                                        InputStream inputStream = zipFile.getInputStream((ZipEntry) a2.get(str4));
-                                        try {
-                                            g gVar = new g(inputStream);
-                                            try {
-                                                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                                                byte[] bArr2 = new byte[65536];
-                                                while (true) {
-                                                    int read = gVar.read(bArr2);
-                                                    linkedHashSet = linkedHashSet4;
-                                                    if (read == -1) {
-                                                        break;
-                                                    }
-                                                    messageDigest.update(bArr2, 0, read);
-                                                    linkedHashSet4 = linkedHashSet;
-                                                }
-                                                if (!b.a.a((String) a4.e.get(str4), b.a.a(messageDigest.digest()))) {
-                                                    throw new IOException("Hash mismatch for " + str4);
-                                                }
-                                                if (inputStream == null) {
-                                                    linkedHashSet4 = linkedHashSet;
-                                                } else {
-                                                    inputStream.close();
-                                                    linkedHashSet4 = linkedHashSet;
-                                                }
-                                            } catch (NoSuchAlgorithmException e) {
-                                                throw new AssertionError(e);
-                                            }
-                                        } finally {
-                                        }
-                                    }
-                                    LinkedHashSet<String> linkedHashSet5 = linkedHashSet4;
-                                    ArrayList arrayList = new ArrayList();
-                                    Iterator it2 = a4.d.iterator();
-                                    while (it2.hasNext()) {
-                                        d dVar = (d) it2.next();
-                                        File file3 = new File(file2, dVar.f30a);
-                                        String str5 = dVar.f31b;
-                                        ZipEntry zipEntry3 = (ZipEntry) a2.get(str5);
-                                        if (zipEntry3 != null) {
-                                            a(zipFile.getInputStream(zipEntry3), file3);
-                                            byte[] bArr3 = a3;
-                                            e eVar = a4;
-                                            if (file3.length() == dVar.d) {
-                                                FileInputStream fileInputStream2 = new FileInputStream(file3);
-                                                try {
-                                                    String str6 = dVar.f32c;
-                                                    try {
-                                                        MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
-                                                        Iterator it3 = it2;
-                                                        byte[] bArr4 = new byte[65536];
-                                                        while (true) {
-                                                            int read2 = fileInputStream2.read(bArr4);
-                                                            fileInputStream = fileInputStream2;
-                                                            if (read2 == -1) {
-                                                                break;
-                                                            }
-                                                            try {
-                                                                messageDigest2.update(bArr4, 0, read2);
-                                                                fileInputStream2 = fileInputStream;
-                                                            } catch (Throwable th) {
-                                                                th = th;
-                                                                Throwable th2 = th;
-                                                                try {
-                                                                    fileInputStream.close();
-                                                                    throw th2;
-                                                                } catch (Throwable th3) {
-                                                                    th2.addSuppressed(th3);
-                                                                    throw th2;
-                                                                }
-                                                            }
-                                                        }
-                                                        if (b.a.a(str6, b.a.a(messageDigest2.digest()))) {
-                                                            fileInputStream.close();
-                                                            arrayList.add(file3);
-                                                            it2 = it3;
-                                                            a3 = bArr3;
-                                                            a4 = eVar;
-                                                        } else {
-                                                            throw new IOException("Target dex SHA-256 mismatch for " + dVar.f30a);
-                                                        }
-                                                    } catch (NoSuchAlgorithmException e2) {
-                                                        throw new AssertionError(e2);
-                                                    }
-                                                } catch (Throwable th4) {
-                                                    th = th4;
-                                                    fileInputStream = fileInputStream2;
-                                                }
-                                            } else {
-                                                throw new IOException("Target dex size mismatch for " + dVar.f30a);
-                                            }
-                                        } else {
-                                            throw new IOException("Missing " + str5);
-                                        }
-                                    }
-                                    byte[] bArr5 = a3;
-                                    e eVar2 = a4;
-                                    a.e.a(arrayList);
-                                    File file4 = new File(file2, "resources");
-                                    for (String str7 : linkedHashSet5) {
-                                        if (str7.startsWith("resources/")) {
-                                            String substring = str7.substring("resources/".length());
-                                            if (!substring.isEmpty()) {
-                                                File a5 = a(file4, substring);
-                                                a(zipFile.getInputStream((ZipEntry) a2.get(str7)), a5);
-                                                a5.setReadOnly();
-                                            } else {
-                                                throw new IOException("Empty resource path");
-                                            }
-                                        }
-                                    }
-                                    int size = arrayList.size();
-                                    int i = 0;
-                                    while (i < size) {
-                                        Object obj = arrayList.get(i);
-                                        i++;
-                                        ((File) obj).setReadOnly();
-                                    }
-                                    Files.write(new File(file2, "manifest.json").toPath(), bArr5, new OpenOption[0]);
-                                    new File(file2, "manifest.json").setReadOnly();
-                                    h hVar = new h(eVar2, arrayList);
-                                    zipFile.close();
-                                    return hVar;
-                                }
-                                throw new IOException("Manifest hashes do not exactly cover payload/resources");
-                            }
-                            throw new IOException("Missing " + decrypt2);
-                        }
-                        throw new IOException("Stable API mismatch: expected " + 1797959742 + ", package is " + a4.f35c);
-                    }
+                }
+                if (!linkedHashSet3.equals(linkedHashSet2)) {
                     throw new IOException("Package dex payloads do not match manifest");
                 }
-                throw new IOException("Missing " + decrypt);
-            } finally {
+                a(a4, str);
+                a(a4, str);
+                if (1797959742 != a4.f35c) {
+                    throw new IOException("Stable API mismatch: expected " + 1797959742 + ", package is " + a4.f35c);
+                }
+                ZipEntry zipEntry2 = a2.get("signature.der");
+                if (zipEntry2 == null) {
+                    throw new IOException("Missing signature.der");
+                }
+                a(a3, a(zipFile, zipEntry2, 4096), bArr);
+                LinkedHashSet<String> linkedHashSet4 = new LinkedHashSet<>();
+                for (String str3 : a2.keySet()) {
+                    if (!str3.equals("manifest.json") && !str3.equals("signature.der")) {
+                        linkedHashSet4.add(str3);
+                    }
+                }
+                if (!linkedHashSet4.equals(a4.e.keySet())) {
+                    throw new IOException("Manifest hashes do not exactly cover payload/resources");
+                }
+                for (String str4 : linkedHashSet4) {
+                    try (InputStream inputStream = zipFile.getInputStream(a2.get(str4))) {
+                        g gVar = new g(inputStream);
+                        try {
+                            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                            byte[] bArr2 = new byte[65536];
+                            while (true) {
+                                int read = gVar.read(bArr2);
+                                if (read == -1) {
+                                    break;
+                                }
+                                messageDigest.update(bArr2, 0, read);
+                            }
+                            if (!PkgBridge.a((String) a4.e.get(str4), PkgBridge.b(messageDigest.digest()))) {
+                                throw new IOException("Hash mismatch for " + str4);
+                            }
+                        } catch (NoSuchAlgorithmException e) {
+                            throw new AssertionError(e);
+                        }
+                    }
+                }
+                ArrayList<File> arrayList = new ArrayList<>();
+                for (d dVar : (List<d>) a4.d) {
+                    File file3 = new File(file2, dVar.f30a);
+                    ZipEntry zipEntry3 = a2.get(dVar.f31b);
+                    if (zipEntry3 == null) {
+                        throw new IOException("Missing " + dVar.f31b);
+                    }
+                    a(zipFile.getInputStream(zipEntry3), file3);
+                    if (file3.length() != dVar.d) {
+                        throw new IOException("Target dex size mismatch for " + dVar.f30a);
+                    }
+                    try (FileInputStream fileInputStream = new FileInputStream(file3)) {
+                        MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
+                        byte[] bArr3 = new byte[65536];
+                        while (true) {
+                            int read2 = fileInputStream.read(bArr3);
+                            if (read2 == -1) {
+                                break;
+                            }
+                            messageDigest2.update(bArr3, 0, read2);
+                        }
+                        if (!PkgBridge.a(dVar.f32c, PkgBridge.b(messageDigest2.digest()))) {
+                            throw new IOException("Target dex SHA-256 mismatch for " + dVar.f30a);
+                        }
+                    } catch (NoSuchAlgorithmException e2) {
+                        throw new AssertionError(e2);
+                    }
+                    arrayList.add(file3);
+                }
+                PkgBridge.c(arrayList);
+                File file4 = new File(file2, "resources");
+                for (String str7 : linkedHashSet4) {
+                    if (str7.startsWith("resources/")) {
+                        String substring = str7.substring("resources/".length());
+                        if (substring.isEmpty()) {
+                            throw new IOException("Empty resource path");
+                        }
+                        File a5 = a(file4, substring);
+                        a(zipFile.getInputStream(a2.get(str7)), a5);
+                        a5.setReadOnly();
+                    }
+                }
+                for (File file5 : arrayList) {
+                    file5.setReadOnly();
+                }
+                Files.write(new File(file2, "manifest.json").toPath(), a3, new OpenOption[0]);
+                new File(file2, "manifest.json").setReadOnly();
+                return new h(a4, arrayList);
             }
         } else {
             throw new IOException("Package does not exist");
@@ -296,14 +240,40 @@ public abstract class i {
         throw new IOException("Resource path escapes root");
     }
 
-    public static byte[] a(java.util.zip.ZipFile r6, java.util.zip.ZipEntry r7, int r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: c.i.a(java.util.zip.ZipFile, java.util.zip.ZipEntry, int):byte[]");
+    public static byte[] a(ZipFile zipFile, ZipEntry zipEntry, int limit) throws IOException {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        try (InputStream input = zipFile.getInputStream(zipEntry)) {
+            int total = 0;
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                total += read;
+                if (total > limit) {
+                    throw new IOException(zipEntry.getName() + " is too large");
+                }
+                output.write(buffer, 0, read);
+            }
+        }
+        return output.toByteArray();
     }
 
-    public static void a(java.io.InputStream r7, java.io.File r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: c.i.a(java.io.InputStream, java.io.File):void");
+    public static void a(InputStream inputStream, File file) throws IOException {
+        File parent = file.getParentFile();
+        if (!parent.isDirectory() && !parent.mkdirs()) {
+            throw new IOException("Cannot create output directory");
+        }
+        try (InputStream input = inputStream; BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(file))) {
+            byte[] buffer = new byte[65536];
+            long total = 0;
+            int read;
+            while ((read = input.read(buffer)) != -1) {
+                total += read;
+                if (total > 134217728L) {
+                    throw new IOException("Entry exceeds size limit");
+                }
+                output.write(buffer, 0, read);
+            }
+        }
     }
 
     public static void a(byte[] bArr, byte[] bArr2, byte[] bArr3) throws GeneralSecurityException, IOException {

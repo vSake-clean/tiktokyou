@@ -1,8 +1,10 @@
 package com.windukk.mod.hooks;
 
+import Z.xc;
+import Z.yc;
 import com.windukk.hook.HookMethod;
 
-abstract class PublishTabHooks extends HookMethod {
+public abstract class PublishTabHooks extends HookMethod {
     protected PublishTabHooks() {
     }
 

@@ -71,7 +71,7 @@ public abstract class v3 {
         ((Handler) b.getValue()).postDelayed(new Runnable() {
             @Override
             public final void run() {
-                v3.c(p4.this);
+                v3.c(p4Var);
             }
         }, 300000L);
     }

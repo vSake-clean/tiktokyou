@@ -28,52 +28,57 @@ public abstract class l {
                         }
                         String decrypt = "pathList";
                         for (Class cls = BaseDexClassLoader.class; cls != null; cls = cls.getSuperclass()) {
+                            Field declaredField;
                             try {
-                                Field declaredField = cls.getDeclaredField(decrypt);
+                                declaredField = cls.getDeclaredField(decrypt);
                                 declaredField.setAccessible(true);
-                                Object obj = declaredField.get(classLoader);
-                                Class<?> cls2 = obj.getClass();
-                                String decrypt2 = "dexElements";
-                                for (Class<?> cls3 = cls2; cls3 != null; cls3 = cls3.getSuperclass()) {
-                                    try {
-                                        Field declaredField2 = cls3.getDeclaredField(decrypt2);
-                                        declaredField2.setAccessible(true);
-                                        ArrayList arrayList = new ArrayList();
-                                        int i = 0;
-                                        try {
-                                            declaredMethod = obj.getClass().getDeclaredMethod("makeDexElements", List.class, File.class, List.class, ClassLoader.class, Boolean.TYPE);
-                                            objArr = new Object[]{new ArrayList(list), file, arrayList, classLoader, Boolean.FALSE};
-                                        } catch (NoSuchMethodException e) {
-                                            declaredMethod = obj.getClass().getDeclaredMethod("makeDexElements", List.class, File.class, List.class, ClassLoader.class);
-                                            objArr = new Object[]{new ArrayList(list), file, arrayList, classLoader};
-                                        }
-                                        declaredMethod.setAccessible(true);
-                                        Object[] objArr2 = (Object[]) declaredMethod.invoke(null, objArr);
-                                        if (!arrayList.isEmpty()) {
-                                            IllegalStateException illegalStateException = new IllegalStateException("Cannot create dynamic dex elements");
-                                            int size = arrayList.size();
-                                            while (i < size) {
-                                                Object obj2 = arrayList.get(i);
-                                                i++;
-                                                illegalStateException.addSuppressed((IOException) obj2);
-                                            }
-                                            throw illegalStateException;
-                                        }
-                                        Object[] objArr3 = (Object[]) declaredField2.get(obj);
-                                        if (objArr2.length == list.size()) {
-                                            Object[] copyOf = Arrays.copyOf(objArr2, objArr2.length + objArr3.length);
-                                            System.arraycopy(objArr3, 0, copyOf, objArr2.length, objArr3.length);
-                                            declaredField2.set(obj, copyOf);
-                                            f20a = true;
-                                        } else {
-                                            throw new IllegalStateException("Expected " + list.size() + " dynamic dex elements, got " + objArr2.length);
-                                        }
-                                    } catch (NoSuchFieldException e2) {
-                                    }
-                                }
-                                throw new NoSuchFieldException(cls2.getName() + "." + decrypt2);
                             } catch (NoSuchFieldException e3) {
+                                continue;
                             }
+                            Object obj = declaredField.get(classLoader);
+                            Class<?> cls2 = obj.getClass();
+                            String decrypt2 = "dexElements";
+                            for (Class<?> cls3 = cls2; cls3 != null; cls3 = cls3.getSuperclass()) {
+                                Field declaredField2;
+                                try {
+                                    declaredField2 = cls3.getDeclaredField(decrypt2);
+                                    declaredField2.setAccessible(true);
+                                } catch (NoSuchFieldException e2) {
+                                    continue;
+                                }
+                                ArrayList arrayList = new ArrayList();
+                                int i = 0;
+                                try {
+                                    declaredMethod = obj.getClass().getDeclaredMethod("makeDexElements", List.class, File.class, List.class, ClassLoader.class, Boolean.TYPE);
+                                    objArr = new Object[]{new ArrayList(list), file, arrayList, classLoader, Boolean.FALSE};
+                                } catch (NoSuchMethodException e) {
+                                    declaredMethod = obj.getClass().getDeclaredMethod("makeDexElements", List.class, File.class, List.class, ClassLoader.class);
+                                    objArr = new Object[]{new ArrayList(list), file, arrayList, classLoader};
+                                }
+                                declaredMethod.setAccessible(true);
+                                Object[] objArr2 = (Object[]) declaredMethod.invoke(null, objArr);
+                                if (!arrayList.isEmpty()) {
+                                    IllegalStateException illegalStateException = new IllegalStateException("Cannot create dynamic dex elements");
+                                    int size = arrayList.size();
+                                    while (i < size) {
+                                        Object obj2 = arrayList.get(i);
+                                        i++;
+                                        illegalStateException.addSuppressed((IOException) obj2);
+                                    }
+                                    throw illegalStateException;
+                                }
+                                Object[] objArr3 = (Object[]) declaredField2.get(obj);
+                                if (objArr2.length == list.size()) {
+                                    Object[] copyOf = Arrays.copyOf(objArr2, objArr2.length + objArr3.length);
+                                    System.arraycopy(objArr3, 0, copyOf, objArr2.length, objArr3.length);
+                                    declaredField2.set(obj, copyOf);
+                                    f20a = true;
+                                    return;
+                                } else {
+                                    throw new IllegalStateException("Expected " + list.size() + " dynamic dex elements, got " + objArr2.length);
+                                }
+                            }
+                            throw new NoSuchFieldException(cls2.getName() + "." + decrypt2);
                         }
                         throw new NoSuchFieldException(BaseDexClassLoader.class.getName() + "." + decrypt);
                     }

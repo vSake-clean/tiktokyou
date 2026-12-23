@@ -6,6 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.windukk.mod.Main;
+import ni.shikatu.kotlin.text.StringsKt;
 
 public final class t2 extends FrameLayout {
     public final TextView a;
@@ -34,8 +35,17 @@ public final class t2 extends FrameLayout {
         addView(imageView2, new FrameLayout.LayoutParams(Main.dp(24.0f), Main.dp(24.0f), 8388693));
     }
 
-    public final void a(Z.pr r9) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.t2.a(Z.pr):void");
+    public final void a(pr prVar) {
+        String initial = null;
+        if (prVar != null && prVar.a != null && !StringsKt.isBlank(prVar.a)) {
+            initial = prVar.a.substring(0, prVar.a.offsetByCodePoints(0, 1));
+        }
+        this.a.setText(initial);
+        boolean hasBadge = prVar != null && prVar.e != null;
+        this.a.setVisibility(hasBadge ? 8 : 0);
+        int size = hasBadge ? Main.dp(24.0f) : -1;
+        this.b.setLayoutParams(new FrameLayout.LayoutParams(size, size, 8388659));
+        tp.a(prVar != null ? prVar.c : null, this.b);
+        tp.a(prVar != null ? prVar.e : null, this.c);
     }
 }

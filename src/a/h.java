@@ -1,5 +1,5 @@
 package a;
 
 public interface h {
-    long a();
+    long a() throws java.io.IOException;
 }

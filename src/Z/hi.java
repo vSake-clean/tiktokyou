@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.R;
 import android.app.Activity;
 import android.content.Context;
@@ -112,7 +113,9 @@ public final class hi {
                     open.close();
                 }
                 return decodeStream;
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(open, error);
+                throw error;
             }
         } catch (IOException e2) {
             return null;
@@ -165,7 +168,9 @@ public final class hi {
                     open.close();
                 }
                 return decodeStream;
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(open, error);
+                throw error;
             }
         } catch (IOException e2) {
             return null;

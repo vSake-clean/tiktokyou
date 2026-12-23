@@ -65,7 +65,7 @@ public abstract class os {
         }
     }
 
-    public static boolean c(String str) {
+    public static boolean c(String str) throws IOException, r {
         if (str == null || !str.matches("ttb_[A-Za-z0-9_-]{43}")) {
             return false;
         }

@@ -61,7 +61,6 @@ public class b extends HookMethod {
                                         }
                                     }
                                 }
-                                str = null;
                             }
                             if (str == null) {
                                 StickerImage currentThumbnail = stickerItem.currentThumbnail();
@@ -76,7 +75,6 @@ public class b extends HookMethod {
                                         }
                                     }
                                 }
-                                str = null;
                             }
                             if (str != null) {
                                 Constructor constructor = this.a;

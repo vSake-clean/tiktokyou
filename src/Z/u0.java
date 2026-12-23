@@ -653,42 +653,29 @@ public final class u0 {
                 String str = ib.a.c[0];
                 Class cls3 = Long.TYPE;
                 Object objInvoke2 = se.b(cls2, str, null, 5, cls3, cls3, Boolean.TYPE, String.class).invoke(objInvoke, 0L, 80L, Boolean.FALSE, "favourite_tab", objNewProxyInstance);
+                boolean timedOut = false;
                 if (!b(objInvoke2)) {
-                    if (!countDownLatch.await(8L, TimeUnit.SECONDS)) {
-                        g7.a(6, g7.a("Favorites API timed out", new Object[0]), null);
-                        listEmptyList2 = CollectionsKt.emptyList();
-                    } else {
+                    if (countDownLatch.await(8L, TimeUnit.SECONDS)) {
                         objInvoke2 = objArr[0];
+                    } else {
+                        g7.a(6, g7.a("Favorites API timed out", new Object[0]), null);
+                        timedOut = true;
                     }
                 }
-                if (objInvoke2 == null) {
+                if (timedOut || objInvoke2 == null) {
                     listEmptyList2 = CollectionsKt.emptyList();
                 } else {
-                    if (!(objInvoke2 instanceof Throwable)) {
-                        String name = objInvoke2.getClass().getName();
-                        if (!StringsKt.endsWith$default(name, "Failure", false, 2, (Object) null) && !StringsKt.contains$default(name, "Result$Failure", false, 2, (Object) null)) {
-                            List listA = (List) se.a(List.class, objInvoke2, "stickers");
-                            if (listA == null) {
-                                listA = se.a(objInvoke2, "getStickers");
-                            }
-                            listFilterNotNull = listA != null ? CollectionsKt.filterNotNull(listA) : null;
-                            if (listFilterNotNull == null) {
-                                listEmptyList2 = CollectionsKt.emptyList();
-                            }
-                            obj = ResultCompat.constructor(listFilterNotNull);
-                            th = ResultCompat.exceptionOrNull(obj);
-                            if (th != null) {
-                                g7.a(6, g7.a("Favorites API lookup failed", new Object[0]), th);
-                            }
-                            listEmptyList = CollectionsKt.emptyList();
-                            if (ResultCompat.isFailure(obj)) {
-                                obj = listEmptyList;
-                            }
-                            return (List) obj;
+                    String name = objInvoke2.getClass().getName();
+                    if (objInvoke2 instanceof Throwable || StringsKt.endsWith$default(name, "Failure", false, 2, (Object) null) || StringsKt.contains$default(name, "Result$Failure", false, 2, (Object) null)) {
+                        g7.a(6, g7.a("Favorites API failed: %s", new Object[]{objInvoke2}), null);
+                        listEmptyList2 = CollectionsKt.emptyList();
+                    } else {
+                        List listA = (List) se.a(List.class, objInvoke2, "stickers");
+                        if (listA == null) {
+                            listA = se.a(objInvoke2, "getStickers");
                         }
+                        listEmptyList2 = listA != null ? CollectionsKt.filterNotNull(listA) : CollectionsKt.emptyList();
                     }
-                    g7.a(6, g7.a("Favorites API failed: %s", new Object[]{objInvoke2}), null);
-                    listEmptyList2 = CollectionsKt.emptyList();
                 }
             }
             listFilterNotNull = listEmptyList2;

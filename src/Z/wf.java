@@ -345,7 +345,7 @@ public final class wf {
         this.y.setTextSize(2, 14.0f);
         this.y.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         this.y.setGravity(17);
-        this.y.setMinWidth(Math.max((int) Math.ceil(r2.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
+        this.y.setMinWidth(Math.max((int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates"))), (int) Math.ceil(this.y.getPaint().measureText(k7.a("settings_check_updates_progress")))));
         LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(-2, -2);
         layoutParams5.leftMargin = hi.a(this.b.a, 8.0f);
         linearLayout2.addView(this.y, layoutParams5);
@@ -428,7 +428,7 @@ public final class wf {
         c.addView(hiVar.a(a, decrypt, z, new gi() {
             @Override
             public final void a(boolean z2) {
-                ac.this.c(z2);
+                a2.c(z2);
             }
         }));
         hi hiVar2 = this.b;
@@ -440,7 +440,7 @@ public final class wf {
         c.addView(hiVar2.a(a3, decrypt2, z2, new gi() {
             @Override
             public final void a(boolean z3) {
-                ac.this.i(z3);
+                a4.i(z3);
             }
         }));
         return c;
@@ -548,7 +548,7 @@ public final class wf {
         a3.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return wf.a(ln.this, view, motionEvent);
+                return wf.a(lnVar, view, motionEvent);
             }
         });
         frameLayout.addView(a3, new FrameLayout.LayoutParams(-1, -2));
@@ -572,31 +572,21 @@ public final class wf {
 
     public final void d() {
         ClipboardManager clipboardManager;
-        Object objInvoke;
+        Object objInvoke = null;
         String strTrim = null;
         try {
             e9 e9Var = l9.a;
             Class<?> cls = Class.forName("X.09UP");
             v9 v9Var = l9.b;
             Method methodA = v9Var.a(cls, new Class[0]);
-            if (!Modifier.isStatic(methodA.getModifiers())) {
+            if (Modifier.isStatic(methodA.getModifiers())) {
+                objInvoke = methodA.invoke(null, (Object[]) null);
+            } else {
                 Object obj = l9.a.a(cls).get(null);
                 if (obj != null) {
-                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
-                }
-                if (TextUtils.isEmpty(strTrim)) {
-                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
-                    return;
-                }
-                clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
-                if (clipboardManager == null) {
-                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
-                } else {
-                    clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
-                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, (Object[]) null);
                 }
             }
-            objInvoke = methodA.invoke(null, null);
             if (objInvoke != null) {
                 if (Boolean.TRUE.equals(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null))) {
                     Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
@@ -841,7 +831,7 @@ public final class wf {
     }
 
     public final void a(int i) {
-        float max = Math.max(0.0f, Math.min(1.0f, i / Math.max(1, this.k.getTop() - this.u)));
+        float max = Math.max(0.0f, Math.min(1.0f, (float) i / Math.max(1, this.k.getTop() - this.u)));
         LinearLayout linearLayout = this.j;
         if (linearLayout != null) {
             linearLayout.setAlpha(1.0f - max);

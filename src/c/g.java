@@ -1,9 +1,9 @@
 package c;
 
-import Z.SneakyThrow;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import util.SneakyThrow;
 
 public final class g extends InputStream {
 

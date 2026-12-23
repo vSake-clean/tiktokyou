@@ -61,7 +61,7 @@ public abstract class cl {
         a3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                cl.a(bl.this, zArr, intConsumer, b, view);
+                cl.a(blVar, zArr, intConsumer, b, view);
             }
         });
         blVar.i = new IntConsumer() {

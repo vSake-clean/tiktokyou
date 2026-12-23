@@ -1,4 +1,7 @@
 package com.windukk.mod.hooks;
+
+import Z.g7;
+import Z.vp;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Method;
 import ni.shikatu.kotlin.Metadata;

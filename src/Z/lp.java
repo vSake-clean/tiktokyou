@@ -1,5 +1,6 @@
 package Z;
 
+import java.util.Collection;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -285,23 +286,25 @@ public final class lp {
         final ArrayList arrayList2 = new ArrayList(arrayList.size());
         int size = arrayList.size();
         int i2 = 0;
-        final String str2 = null;
+        String title = null;
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
             hp hpVar2 = (hp) obj;
             if (!hpVar2.d.a.isRecycled()) {
                 arrayList2.add(hpVar2.d);
-                if (str2 == null && (str = hpVar2.a) != null && !str.isEmpty()) {
-                    str2 = hpVar2.a;
+                if (title == null && (str = hpVar2.a) != null && !str.isEmpty()) {
+                    title = hpVar2.a;
                 }
             }
         }
+        final String str2 = title;
         if (arrayList2.isEmpty()) {
             fl.b(this.a, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
             return;
         }
         Context context = this.b.getContext();
+        activity = null;
         while (context != null) {
             if (context instanceof Activity) {
                 activity = (Activity) context;
@@ -312,7 +315,9 @@ public final class lp {
                 context = baseContext;
             }
         }
-        activity = (Activity) f3.f.get();
+        if (activity == null) {
+            activity = (Activity) f3.f.get();
+        }
         if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
             ep epVar = new ep(activity, arrayList2, new Runnable() {
                 @Override
@@ -376,7 +381,7 @@ public final class lp {
         try {
             c a = fl.a(this.f, viewHolder.itemView);
             int i = 0;
-            for (hp hpVar : this.c.values()) {
+            for (hp hpVar : (Collection<hp>) this.c.values()) {
                 if (!hpVar.d.a.isRecycled()) {
                     i += hpVar.d.a.getHeight();
                 }
@@ -515,6 +520,7 @@ public final class lp {
                 if (obj3 instanceof MotionEvent) {
                     RecyclerView recyclerView = (RecyclerView) obj2;
                     MotionEvent motionEvent = (MotionEvent) obj3;
+                    boolean consumed = false;
                     if (!this.t) {
                         switch (motionEvent.getActionMasked()) {
                             case 0:
@@ -525,7 +531,7 @@ public final class lp {
                                 this.u = motionEvent.getX();
                                 this.v = motionEvent.getY();
                                 this.w = true;
-                                r3 = false;
+                                consumed = false;
                                 break;
                             case 1:
                                 if (this.w && recyclerView.getScrollState() == 0) {
@@ -572,7 +578,7 @@ public final class lp {
                                     }
                                 } else {
                                     this.w = false;
-                                    r3 = false;
+                                    consumed = false;
                                     break;
                                 }
                                 break;
@@ -594,13 +600,13 @@ public final class lp {
                                 break;
                             case 3:
                                 this.w = false;
-                                r3 = false;
+                                consumed = false;
                                 break;
                         }
-                        return Boolean.valueOf(r3);
+                        return Boolean.valueOf(consumed);
                     }
-                    r3 = false;
-                    return Boolean.valueOf(r3);
+                    consumed = false;
+                    return Boolean.valueOf(consumed);
                 }
             }
         }

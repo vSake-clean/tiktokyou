@@ -70,7 +70,7 @@ public final class js implements Application.ActivityLifecycleCallbacks {
 
     @Override
     public final void onActivityStopped(Activity activity) {
-        this.a.element = RangesKt.coerceAtLeast(r4.element - 1, 0);
+        this.a.element = RangesKt.coerceAtLeast(this.a.element - 1, 0);
         if (this.a.element == 0) {
             this.b.postDelayed(this.c, 700L);
         }

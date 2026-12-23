@@ -22,18 +22,11 @@ public class m6 extends HookMethod {
         try {
             Object[] objArr = hookMethodParam.args;
             Typeface typeface = (Typeface) objArr[0];
-            if (objArr.length < 2) {
-                if (typeface != null) {
-                    style = typeface.getStyle();
-                } else {
-                    style = 0;
-                }
-                typefaceA = MandatoryLoginHooks.a(style, strF);
-                if (typefaceA != null) {
-                    hookMethodParam.args[0] = typefaceA;
-                }
+            if (objArr.length >= 2) {
+                style = ((Integer) objArr[1]).intValue();
+            } else {
+                style = typeface != null ? typeface.getStyle() : 0;
             }
-            style = ((Integer) objArr[1]).intValue();
             typefaceA = MandatoryLoginHooks.a(style, strF);
             if (typefaceA != null) {
                 hookMethodParam.args[0] = typefaceA;

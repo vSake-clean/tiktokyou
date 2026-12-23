@@ -24,7 +24,7 @@ public final class u extends sf {
         setContentView(agVar.a(a, new Consumer() {
             @Override
             public final void accept(Object obj) {
-                x.this.a((LinearLayout) obj);
+                xVar.a((LinearLayout) obj);
             }
         }));
         return true;

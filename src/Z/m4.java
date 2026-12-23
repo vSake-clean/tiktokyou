@@ -146,7 +146,7 @@ public final class m4 {
             fcVar.c(new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(p3.this);
+                    m4.a(p3Var);
                 }
             });
         }
@@ -162,7 +162,7 @@ public final class m4 {
             fcVar2.c(new Runnable() {
                 @Override
                 public final void run() {
-                    m4.b(p3.this, o3Var);
+                    m4.b(p3Var, o3Var);
                 }
             });
         }
@@ -183,7 +183,7 @@ public final class m4 {
                 fcVar.a(linearLayout2, new Runnable() {
                     @Override
                     public final void run() {
-                        m4.a(o3.this, atomicBoolean, fcVar, p3Var);
+                        m4.a(o3Var, atomicBoolean, fcVar, p3Var);
                     }
                 });
             } else {
@@ -230,6 +230,7 @@ public final class m4 {
                 String format = String.format(Locale.getDefault(), k7.a(decrypt, decrypt2), Arrays.copyOf(new Object[]{Integer.valueOf(size2)}, 1));
                 boolean contains = CollectionsKt.contains(e4Var.b, objectRef2.element);
                 List list2 = e4Var.b;
+                z = true;
                 if (!(list2 instanceof Collection) || !list2.isEmpty()) {
                     Iterator it2 = list2.iterator();
                     while (it2.hasNext()) {
@@ -239,7 +240,6 @@ public final class m4 {
                         }
                     }
                 }
-                z = true;
                 LinearLayout a2 = a(fcVar, str3, joinToString$default, format, true, contains, z);
                 fcVar.a(a2, new Runnable() {
                     @Override
@@ -259,7 +259,7 @@ public final class m4 {
             fcVar.c(new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(p3.this, o3Var);
+                    m4.a(p3Var, o3Var);
                 }
             });
         }
@@ -269,18 +269,16 @@ public final class m4 {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
-            final fc b = new fc(activity).b(k7.a("download_quality_variants_title", "Варианты загрузки"));
-            b.u = 0.0f;
-            LinearLayout a2 = b.a(4);
-            for (final o3 o3Var : e4Var.b) {
+            final fc fcVar2 = new fc(activity).b(k7.a("download_quality_variants_title", "Варианты загрузки"));
+            fcVar2.u = 0.0f;
+            LinearLayout a2 = fcVar2.a(4);
+            for (final o3 o3Var : (List<o3>) e4Var.b) {
                 m4Var.getClass();
-                LinearLayout a3 = a(b, c(o3Var), a(o3Var), b(o3Var), false, Intrinsics.areEqual(o3Var, CollectionsKt.firstOrNull(e4Var.b)), o3Var.b());
-                final fc fcVar2 = b;
+                LinearLayout a3 = a(fcVar2, c(o3Var), a(o3Var), b(o3Var), false, Intrinsics.areEqual(o3Var, CollectionsKt.firstOrNull(e4Var.b)), o3Var.b());
                 final AtomicBoolean atomicBoolean2 = atomicBoolean;
                 final fc fcVar3 = fcVar;
                 final p3 p3Var2 = p3Var;
-                b = fcVar2;
-                b.a(a3, new Runnable() {
+                fcVar2.a(a3, new Runnable() {
                     @Override
                     public final void run() {
                         m4.a(atomicBoolean2, fcVar2, fcVar3, p3Var2, o3Var);
@@ -292,14 +290,14 @@ public final class m4 {
                 p3Var = p3Var2;
             }
             final fc fcVar4 = fcVar;
-            b.a().addView(b.a((View) a2, 0.58f));
-            b.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
+            fcVar2.a().addView(fcVar2.a((View) a2, 0.58f));
+            fcVar2.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(fc.this, fcVar4);
+                    m4.a(fcVar2, fcVar4);
                 }
             });
-            obj = ResultCompat.constructor(Boolean.valueOf(b.g()));
+            obj = ResultCompat.constructor(Boolean.valueOf(fcVar2.g()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));

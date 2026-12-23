@@ -157,6 +157,7 @@ public final class ft {
                                     i7 = i15;
                                     size2 = i16;
                                     take = list3;
+                                    continue;
                                 }
                             }
                             xrVar = null;

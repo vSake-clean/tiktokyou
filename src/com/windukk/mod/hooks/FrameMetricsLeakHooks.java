@@ -1,5 +1,7 @@
 package com.windukk.mod.hooks;
 
+import Z.ac;
+import Z.zh;
 import com.windukk.hook.HookMethod;
 
 public class FrameMetricsLeakHooks extends HookMethod {

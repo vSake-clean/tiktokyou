@@ -1,7 +1,9 @@
 package c;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.function.BiConsumer;
 import ni.shikatu.kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import ni.shikatu.okhttp3.internal.http.HttpStatusCodesKt;
@@ -44,9 +46,127 @@ public final class f {
         fVar.a();
     }
 
-    public final java.io.Serializable b(int r8) {
+    // Reads one JSON value; a(String) always throws.
+    public final Serializable b(int depth) throws IOException {
+        if (depth < 0) {
+            a("JSON nesting limit exceeded");
+            throw null;
+        }
+        b();
+        if (this.f37b >= this.f36a.length()) {
+            a("Missing value");
+            throw null;
+        }
+        char first = this.f36a.charAt(this.f37b);
+        if (first == '{') {
+            this.f37b++;
+            LinkedHashMap object = new LinkedHashMap();
+            b();
+            if (a('}')) {
+                return object;
+            }
+            while (true) {
+                b();
+                if (this.f37b >= this.f36a.length() || this.f36a.charAt(this.f37b) != '"') {
+                    a("Object key expected");
+                    throw null;
+                }
+                String key = c();
+                if (object.containsKey(key)) {
+                    a("Duplicate key: " + key);
+                    throw null;
+                }
+                b();
+                b(':');
+                object.put(key, b(depth - 1));
+                b();
+                if (a('}')) {
+                    return object;
+                }
+                b(',');
+            }
+        }
+        if (first == '[') {
+            return a(depth - 1);
+        }
+        if (first == '"') {
+            return c();
+        }
+        if (first != '-' && !Character.isDigit(first)) {
+            if (this.f36a.startsWith("true", this.f37b)) {
+                this.f37b += "true".length();
+                return Boolean.TRUE;
+            }
+            if (this.f36a.startsWith("false", this.f37b)) {
+                this.f37b += "false".length();
+                return Boolean.FALSE;
+            }
+            if (this.f36a.startsWith("null", this.f37b)) {
+                this.f37b += "null".length();
+                return null;
+            }
+            a("Unexpected token");
+            throw null;
+        }
+        int start = this.f37b;
+        if (a('-') && this.f37b >= this.f36a.length()) {
+            a("Truncated number");
+            throw null;
+        }
+        if (a('0')) {
+            if (digit()) {
+                a("Leading zero");
+                throw null;
+            }
+        } else {
+            if (!digit()) {
+                a("Invalid number");
+                throw null;
+            }
+            digits();
+        }
+        boolean decimal = false;
+        if (a('.')) {
+            if (!digit()) {
+                a("Invalid fraction");
+                throw null;
+            }
+            digits();
+            decimal = true;
+        }
+        if (this.f37b < this.f36a.length() && (this.f36a.charAt(this.f37b) == 'e' || this.f36a.charAt(this.f37b) == 'E')) {
+            this.f37b++;
+            if (this.f37b < this.f36a.length() && (this.f36a.charAt(this.f37b) == '+' || this.f36a.charAt(this.f37b) == '-')) {
+                this.f37b++;
+            }
+            if (!digit()) {
+                a("Invalid exponent");
+                throw null;
+            }
+            digits();
+            decimal = true;
+        }
+        try {
+            String number = this.f36a.substring(start, this.f37b);
+            if (decimal) {
+                return Double.valueOf(number);
+            }
+            return Long.valueOf(number);
+        } catch (NumberFormatException e) {
+            a("Invalid number");
+            throw null;
+        }
+    }
 
-        throw new UnsupportedOperationException("Method not decompiled: c.f.b(int):java.io.Serializable");
+    // Both helpers are inlined at every use in the bytecode.
+    private boolean digit() {
+        return this.f37b < this.f36a.length() && Character.isDigit(this.f36a.charAt(this.f37b));
+    }
+
+    private void digits() {
+        while (digit()) {
+            this.f37b++;
+        }
     }
 
     public final String c() throws IOException {

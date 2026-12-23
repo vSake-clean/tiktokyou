@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.content.Context;
 import android.text.TextUtils;
 import com.windukk.mod.Main;
@@ -57,7 +58,9 @@ public abstract class x0 {
                             }
                             byteArrayOutputStream.write(bArr, 0, read);
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(byteArrayOutputStream, error);
+                        throw error;
                     }
                 } catch (Throwable th) {
                     if (open != null) {
@@ -96,7 +99,7 @@ public abstract class x0 {
         return linkedHashMap;
     }
 
-    public static w0 a(String str, String str2) {
+    public static w0 a(String str, String str2) throws IOException {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         linkedHashMap.put("Cache-Control", "no-cache, no-store");
         if (!TextUtils.isEmpty(str2)) {
@@ -149,9 +152,13 @@ public abstract class x0 {
                             return byteArrayOutputStream2;
                         }
                     }
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(byteArrayOutputStream, error);
+                    throw error;
                 }
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(fileInputStream, error);
+                throw error;
             }
         } catch (IOException e) {
             g7.a(6, g7.a("Failed to read cache file %s: %s", new Object[]{file.getName(), e.getMessage()}), null);

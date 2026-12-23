@@ -1,7 +1,6 @@
 package com.windukk.mod;
 
 import Z.ResultCompat;
-
 import Z.ac;
 import Z.ao;
 import Z.b3;
@@ -12,6 +11,7 @@ import Z.d7;
 import Z.dd;
 import Z.df;
 import Z.dg;
+import Z.e;
 import Z.el;
 import Z.f3;
 import Z.fs;
@@ -32,19 +32,15 @@ import Z.m5;
 import Z.m7;
 import Z.mi;
 import Z.ml;
-import com.windukk.mod.hooks.MandatoryLoginHooks;
-import com.windukk.mod.hooks.CommentSelectionHooks;
 import Z.o6;
 import Z.of;
 import Z.pj;
 import Z.pk;
 import Z.qd;
-import com.windukk.mod.hooks.UnlockLimitsHooks;
 import Z.qs;
 import Z.re;
 import Z.rf;
 import Z.rm;
-import com.windukk.mod.hooks.DmFeedHooks;
 import Z.rs;
 import Z.sn;
 import Z.ss;
@@ -53,7 +49,6 @@ import Z.v1;
 import Z.v3;
 import Z.xl;
 import Z.yc;
-import com.windukk.mod.hooks.SearchHooks;
 import Z.ye;
 import Z.z2;
 import Z.zh;
@@ -65,6 +60,11 @@ import android.os.Looper;
 import android.util.TypedValue;
 import com.ss.android.ugc.aweme.utils.CommonUtils;
 import com.windukk.hook.HookBridge;
+import com.windukk.mod.hooks.CommentSelectionHooks;
+import com.windukk.mod.hooks.DmFeedHooks;
+import com.windukk.mod.hooks.MandatoryLoginHooks;
+import com.windukk.mod.hooks.SearchHooks;
+import com.windukk.mod.hooks.UnlockLimitsHooks;
 import com.windukk.stable.NativeCrashGuard;
 import com.windukk.stable.RemoteConfig;
 import java.io.File;
@@ -222,7 +222,7 @@ public final class Main {
                     v1.h();
                 }
                 if (RemoteConfig.isFeatureEnabled("comment_sticker_download")) {
-                    z2.a();
+                    Z.z2.a();
                 }
                 if (RemoteConfig.isFeatureEnabled("config_hooks")) {
                     b3.a();
@@ -262,7 +262,7 @@ public final class Main {
                         String[] strArr = el.a;
                         CommentSelectionHooks.a();
                         el.a(m.a, m.b, m.c, m.d, null, false);
-                        el.a(i.a, l.a, i.b, i.e, i.c, true);
+                        el.a(com.windukk.mod.i.a, com.windukk.mod.l.a, com.windukk.mod.i.b, com.windukk.mod.i.e, com.windukk.mod.i.c, true);
                     }
                     if (RemoteConfig.isFeatureEnabled("hooks")) {
                         il.a();
@@ -322,12 +322,11 @@ public final class Main {
                         }
                     }
                 } catch (Exception e2) {
-                    e = e2;
-                    g7.a(6, g7.a("Exception during hooks setup", new Object[0]), e);
+                    g7.a(6, g7.a("Exception during hooks setup", new Object[0]), e2);
                 }
             } catch (Exception e3) {
-                e = e3;
                 z = false;
+                g7.a(6, g7.a("Exception during hooks setup", new Object[0]), e3);
             }
         } else {
             g7.a(6, g7.a("Hooks are disabled for this launch", new Object[0]), null);

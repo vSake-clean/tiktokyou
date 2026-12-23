@@ -126,10 +126,7 @@ public abstract class u2 {
         }
     }
 
-    public static void a() throws ReflectiveOperationException {
-        Method a;
-        Class<?> cls;
-        Method a2;
+    public static void a() {
         try {
             Class<?> cls2 = Class.forName("X.0Puy");
             e9 e9Var = com.windukk.mod.t0.a;
@@ -144,78 +141,73 @@ public abstract class u2 {
         }
         try {
             v9 v9Var2 = h8.b;
-            a = v9Var2.a(Class.forName(v9Var2.a.b), new Class[0]);
+            Method a = v9Var2.a(Class.forName(v9Var2.a.b), new Class[0]);
             v9 v9Var3 = h8.a;
-            cls = Boolean.TYPE;
-            a2 = v9Var3.a(Class.forName(v9Var3.a.b), cls);
+            Class<?> cls = Boolean.TYPE;
+            Method a2 = v9Var3.a(Class.forName(v9Var3.a.b), cls);
+            if (a.getReturnType() != cls || a2.getReturnType() != cls) {
+                throw new NoSuchMethodException("Unexpected comment translation gate signature");
+            }
+            Boolean bool = Boolean.TRUE;
+            HookBridge.hookMethod(a, ReplaceMethod.returnConstant(bool));
+            HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(bool));
         } catch (Throwable th2) {
             String decrypt2 = "Comment translation availability hook error";
             Object obj2 = g7.a;
             g7.a(6, String.valueOf(decrypt2), th2);
         }
-        if (a.getReturnType() == cls && a2.getReturnType() == cls) {
-            Boolean bool = Boolean.TRUE;
-            HookBridge.hookMethod(a, ReplaceMethod.returnConstant(bool));
-            HookBridge.hookMethod(a2, ReplaceMethod.returnConstant(bool));
-            try {
-                HookBridge.hookAllMethods(CommentTimeSortFeatExp.class, e8.a.c[0], new o2());
-            } catch (Throwable th3) {
-                String decrypt3 = "Second style sort hook error";
-                Object obj3 = g7.a;
-                g7.a(6, String.valueOf(decrypt3), th3);
-            }
-            try {
-                v9 v9Var4 = z7.a;
-                HookBridge.hookAllMethods(Class.forName("X.0Nrl"), z7.a.c[0], new ConfigHooks());
-            } catch (Throwable th4) {
-                String decrypt4 = "CommentHooks inline sort placement hook error";
-                Object obj4 = g7.a;
-                g7.a(6, String.valueOf(decrypt4), th4);
-            }
-            try {
-                String decrypt5 = "getAllowDownloadPhoto";
-                Boolean bool2 = Boolean.TRUE;
-                HookBridge.hookAllMethods(Comment.class, decrypt5, ReplaceMethod.returnConstant(bool2));
-                HookBridge.hookAllMethods(Comment.class, "getForbidVideoReply", ReplaceMethod.returnConstant(bool2));
-            } catch (Throwable th5) {
-                String decrypt6 = "Exception during init";
-                Object obj5 = g7.a;
-                g7.a(6, String.valueOf(decrypt6), th5);
-            }
-            try {
-                e9 e9Var2 = x7.a;
-                Class<?> cls4 = Class.forName("X.1Mwd");
-                l2 l2Var = new l2();
-                int i = 0;
-                for (String str : (String[]) x7.c.c.clone()) {
-                    for (Method method : cls4.getDeclaredMethods()) {
-                        if (str.equals(method.getName()) && method.getParameterCount() == 0 && method.getReturnType() == Void.TYPE) {
-                            HookBridge.hookMethod(method, l2Var);
-                            i++;
-                        }
-                    }
-                    if (i > 0) {
-                        break;
+        try {
+            HookBridge.hookAllMethods(CommentTimeSortFeatExp.class, e8.a.c[0], new o2());
+        } catch (Throwable th3) {
+            String decrypt3 = "Second style sort hook error";
+            Object obj3 = g7.a;
+            g7.a(6, String.valueOf(decrypt3), th3);
+        }
+        try {
+            v9 v9Var4 = z7.a;
+            HookBridge.hookAllMethods(Class.forName("X.0Nrl"), z7.a.c[0], new ConfigHooks());
+        } catch (Throwable th4) {
+            String decrypt4 = "CommentHooks inline sort placement hook error";
+            Object obj4 = g7.a;
+            g7.a(6, String.valueOf(decrypt4), th4);
+        }
+        try {
+            String decrypt5 = "getAllowDownloadPhoto";
+            Boolean bool2 = Boolean.TRUE;
+            HookBridge.hookAllMethods(Comment.class, decrypt5, ReplaceMethod.returnConstant(bool2));
+            HookBridge.hookAllMethods(Comment.class, "getForbidVideoReply", ReplaceMethod.returnConstant(bool2));
+        } catch (Throwable th5) {
+            String decrypt6 = "Exception during init";
+            Object obj5 = g7.a;
+            g7.a(6, String.valueOf(decrypt6), th5);
+        }
+        try {
+            e9 e9Var2 = x7.a;
+            Class<?> cls4 = Class.forName("X.1Mwd");
+            l2 l2Var = new l2();
+            int i = 0;
+            for (String str : (String[]) x7.c.c.clone()) {
+                for (Method method : cls4.getDeclaredMethods()) {
+                    if (str.equals(method.getName()) && method.getParameterCount() == 0 && method.getReturnType() == Void.TYPE) {
+                        HookBridge.hookMethod(method, l2Var);
+                        i++;
                     }
                 }
                 if (i > 0) {
-                } else {
+                    break;
                 }
-            } catch (Throwable th6) {
-                String decrypt7 = "CommentHooks mGv hook error";
-                Object obj6 = g7.a;
-                g7.a(6, String.valueOf(decrypt7), th6);
             }
-            try {
-                HookBridge.hookAllMethods(CommentCollectViewHolder.class, "copy", new m2());
-                return;
-            } catch (Throwable th7) {
-                String decrypt8 = "Collect hook error";
-                Object obj7 = g7.a;
-                g7.a(6, String.valueOf(decrypt8), th7);
-                return;
-            }
+        } catch (Throwable th6) {
+            String decrypt7 = "CommentHooks mGv hook error";
+            Object obj6 = g7.a;
+            g7.a(6, String.valueOf(decrypt7), th6);
         }
-        throw new NoSuchMethodException("Unexpected comment translation gate signature");
+        try {
+            HookBridge.hookAllMethods(CommentCollectViewHolder.class, "copy", new m2());
+        } catch (Throwable th7) {
+            String decrypt8 = "Collect hook error";
+            Object obj7 = g7.a;
+            g7.a(6, String.valueOf(decrypt8), th7);
+        }
     }
 }

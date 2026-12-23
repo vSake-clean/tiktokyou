@@ -118,9 +118,13 @@ public final class q6 {
                 CloseableKt.closeFinally(fileOutputStream, (Throwable) null);
                 String absolutePath = resolve2.getAbsolutePath();
                 return absolutePath;
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(fileInputStream, error);
+                throw error;
             }
-        } finally {
+        } catch (Throwable error) {
+            CloseableKt.closeFinally(fileOutputStream, error);
+            throw error;
         }
     }
 }

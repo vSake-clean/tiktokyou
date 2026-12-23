@@ -187,17 +187,20 @@ public final class ln extends View {
             } else {
                 f4 = f7;
                 float max = (f3 * 1.7f) + Math.max(0.8f, Math.min(2.4f, (((float) Math.sin(((0.11f * f13) + (0.021f * f12)) - f8)) * 0.25f) + (((float) Math.sin(((0.052f * f12) - (0.035f * f13)) + f7)) * 0.45f) + 1.55f));
+                boolean visible = true;
                 if (z) {
                     float max2 = (((float) j4) - Math.max(0.0f, ((f2 - (f12 / this.d)) / 0.5f) * 520.0f)) / 420.0f;
-                    if (max2 > 0.0f) {
-                        if (max2 < f2) {
-                            float f18 = max2 - f2;
-                            max *= (1.70158f * f18 * f18) + (2.70158f * f18 * f18 * f18) + f2;
-                        }
+                    if (max2 <= 0.0f) {
+                        visible = false;
+                    } else if (max2 < f2) {
+                        float f18 = max2 - f2;
+                        max *= (1.70158f * f18 * f18) + (2.70158f * f18 * f18 * f18) + f2;
                     }
                 }
-                this.a.setAlpha(Math.min(255, round));
-                canvas.drawCircle(f12, f13, max, this.a);
+                if (visible) {
+                    this.a.setAlpha(Math.min(255, round));
+                    canvas.drawCircle(f12, f13, max, this.a);
+                }
             }
             i4++;
             f7 = f4;

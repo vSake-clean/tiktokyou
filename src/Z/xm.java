@@ -9,6 +9,7 @@ import com.ss.android.ugc.aweme.feed.model.PhotoModeImageInfo;
 import com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel;
 import com.ss.android.ugc.aweme.feed.model.Video;
 import com.windukk.mod.b;
+import com.windukk.mod.hooks.a;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -130,7 +131,7 @@ public final class xm {
     }
 
     public static final Method a() {
-        v9 v9Var = b.a;
+        v9 v9Var = com.windukk.mod.b.a;
         try {
             return v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
         } catch (ReflectiveOperationException e) {
@@ -336,47 +337,40 @@ public final class xm {
     }
 
     public static Object a(long j2, Function0 function0, final Function1 function1, Function0 function02) throws InterruptedException {
-        boolean z = false;
-        int i2 = 0;
+        int attempt = 0;
         while (true) {
-            long elapsedRealtime = k - SystemClock.elapsedRealtime();
-            if (elapsedRealtime > 0) {
-                a(elapsedRealtime, function0, null);
+            long wait = k - SystemClock.elapsedRealtime();
+            if (wait > 0) {
+                a(wait, function0, null);
             }
+            Throwable error;
             try {
-                Object invoke = function02.invoke();
+                Object result = function02.invoke();
                 k = SystemClock.elapsedRealtime() + j2;
-                return invoke;
+                return result;
             } catch (Throwable th) {
-                try {
-                    function0.invoke();
-                    if (a(th) && i2 < 5) {
-                        long min = Math.min(30000L, 2000 << i2);
-                        i2++;
-                        try {
-                            g7.a(4, g7.a("Profile cleanup rate limited (attempt " + i2 + "/5), retrying in " + min + "ms: " + th.getMessage(), new Object[0]), null);
-                            a(min, function0, new Function1() {
-                                public final Object invoke(Object obj) {
-                                    return xm.a(function1, ((Long) obj).longValue());
-                                }
-                            });
-                            if (function1 != null) {
-                                function1.invoke((Object) null);
-                            }
-                        } catch (Throwable th2) {
-                            th = th2;
-                            z = true;
-                            if (!z) {
-                                k = SystemClock.elapsedRealtime() + j2;
-                            }
-                            throw th;
-                        }
-                    } else {
-                        throw th;
-                    }
-                } catch (Throwable th3) {
-                    th = th3;
+                error = th;
+            }
+            long delay;
+            try {
+                function0.invoke();
+                if (!a(error) || attempt >= 5) {
+                    throw SneakyThrow.sneakyThrow(error);
                 }
+                delay = Math.min(30000L, 2000L << attempt);
+            } catch (Throwable th) {
+                k = SystemClock.elapsedRealtime() + j2;
+                throw SneakyThrow.sneakyThrow(th);
+            }
+            attempt++;
+            g7.a(4, g7.a("Profile cleanup rate limited (attempt " + attempt + "/5), retrying in " + delay + "ms: " + error.getMessage(), new Object[0]), null);
+            a(delay, function0, new Function1() {
+                public final Object invoke(Object obj) {
+                    return xm.a(function1, ((Long) obj).longValue());
+                }
+            });
+            if (function1 != null) {
+                function1.invoke((Object) null);
             }
         }
     }
@@ -391,7 +385,11 @@ public final class xm {
     public static void a(final ym ymVar, final wm wmVar, Function0 function0, Function1 function1) throws InterruptedException {
         a(1000L, function0, function1, new Function0() {
             public final Object invoke() {
-                return xm.a(ym.this, wmVar);
+                try {
+                    return xm.a(ymVar, wmVar);
+                } catch (ExecutionException | IOException | InterruptedException | ReflectiveOperationException | TimeoutException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }

@@ -1,6 +1,7 @@
 package a;
 
-import Z.SneakyThrow;
+import ni.shikatu.kotlin.io.CloseableKt;
+import util.PkgBridge;
 import android.content.Context;
 import com.windukk.stable.DynamicStatus;
 import java.io.ByteArrayOutputStream;
@@ -110,9 +111,62 @@ public final class i {
         return file;
     }
 
-    public final a.g d() {
-
-        throw new UnsupportedOperationException("Method not decompiled: a.i.d():a.g");
+    public final g d() throws IOException {
+        Context context = this.f14a;
+        if (context == null) {
+            throw new IOException("Bundled dex is unavailable without Android context");
+        }
+        String[] assets = context.getAssets().list("tty/bundled");
+        ArrayList names = new ArrayList();
+        if (assets != null) {
+            for (String asset : assets) {
+                if (asset != null && asset.matches("classes(?:[2-9][0-9]*)?\\.dex")) {
+                    names.add(asset);
+                }
+            }
+        }
+        names.sort(Comparator.comparingInt(new ToIntFunction() {
+            @Override
+            public final int applyAsInt(Object obj) {
+                return i.a((String) obj);
+            }
+        }));
+        a(names);
+        File bundled = new File(this.f15b, "bundled");
+        File staging = new File(this.f15b, "bundled.tmp");
+        c(staging);
+        if (!staging.mkdirs()) {
+            throw new IOException("Cannot create bundled staging directory");
+        }
+        for (Object nameObject : names) {
+            String name = (String) nameObject;
+            try (InputStream input = this.f14a.getAssets().open("tty/bundled/" + name); FileOutputStream output = new FileOutputStream(new File(staging, name))) {
+                byte[] buffer = new byte[65536];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                }
+                output.getFD().sync();
+            }
+        }
+        List staged = d(staging);
+        PkgBridge.c(staged);
+        String hash = a(staged);
+        String installedHash = null;
+        if (bundled.isDirectory()) {
+            List installed = e(bundled);
+            if (!installed.isEmpty()) {
+                installedHash = a(installed);
+            }
+        }
+        if (hash.equals(installedHash)) {
+            c(staging);
+        } else {
+            c(bundled);
+            b(staging, bundled);
+            h(bundled);
+        }
+        return new g("bundled", d(bundled), (File) null, false, hash);
     }
 
     public final synchronized long g() throws IOException {
@@ -222,14 +276,14 @@ public final class i {
             String decrypt2 = "pending";
             File a5 = a();
             List d = d(a5);
-            e.a(d);
+            PkgBridge.c(d);
             return new g(decrypt2, d, a5, true, a(d));
         }
         if (j(a())) {
             String decrypt3 = "active";
             File a6 = a();
             List d2 = d(a6);
-            e.a(d2);
+            PkgBridge.c(d2);
             return new g(decrypt3, d2, a6, false, a(d2));
         }
         File n2 = n();
@@ -245,7 +299,7 @@ public final class i {
             String decrypt4 = "active";
             File a7 = a();
             List d3 = d(a7);
-            e.a(d3);
+            PkgBridge.c(d3);
             return new g(decrypt4, d3, a7, true, a(d3));
         }
         if (a().exists()) {
@@ -255,7 +309,7 @@ public final class i {
             String decrypt5 = "previous";
             File l3 = l();
             List d4 = d(l3);
-            e.a(d4);
+            PkgBridge.c(d4);
             return new g(decrypt5, d4, l3, false, a(d4));
         }
         if (l().exists()) {
@@ -291,12 +345,8 @@ public final class i {
         try {
             j2 = new h() {
                 @Override
-                public final long a() {
-                    try {
-                        return i.this.e();
-                    } catch (IOException sneaky) {
-                        throw SneakyThrow.sneakyThrow(sneaky);
-                    }
+                public final long a() throws IOException {
+                    return i.this.e();
                 }
             }.a();
         } catch (IOException e5) {
@@ -305,12 +355,8 @@ public final class i {
         try {
             j3 = new h() {
                 @Override
-                public final long a() {
-                    try {
-                        return i.this.h();
-                    } catch (IOException sneaky) {
-                        throw SneakyThrow.sneakyThrow(sneaky);
-                    }
+                public final long a() throws IOException {
+                    return i.this.h();
                 }
             }.a();
         } catch (IOException e6) {
@@ -319,12 +365,8 @@ public final class i {
         try {
             j4 = new h() {
                 @Override
-                public final long a() {
-                    try {
-                        return i.this.i();
-                    } catch (IOException sneaky) {
-                        throw SneakyThrow.sneakyThrow(sneaky);
-                    }
+                public final long a() throws IOException {
+                    return i.this.i();
                 }
             }.a();
         } catch (IOException e7) {
@@ -333,12 +375,8 @@ public final class i {
         try {
             j = new h() {
                 @Override
-                public final long a() {
-                    try {
-                        return i.this.j();
-                    } catch (IOException sneaky) {
-                        throw SneakyThrow.sneakyThrow(sneaky);
-                    }
+                public final long a() throws IOException {
+                    return i.this.j();
                 }
             }.a();
         } catch (IOException e8) {
@@ -402,11 +440,23 @@ public final class i {
                         }
                         channel.close();
                         randomAccessFile.close();
-                    } finally {
+                    } catch (Throwable error) {
+                        if (lock != null) {
+                            try {
+                                lock.close();
+                            } catch (Throwable suppressed) {
+                                error.addSuppressed(suppressed);
+                            }
+                        }
+                        throw error;
                     }
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(channel, error);
+                    throw error;
                 }
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(randomAccessFile, error);
+                throw error;
             }
         }
     }
@@ -589,13 +639,30 @@ public final class i {
         }
     }
 
-    public final void a(java.io.File r9, long r10, a.f r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: a.i.a(java.io.File, long, a.f):void");
+    public final void a(File file, long j, f fVar) throws IOException {
+        synchronized (e) {
+            f();
+            try (RandomAccessFile lockFile = new RandomAccessFile(new File(this.f15b, "verified_install.lock"), "rw"); FileChannel channel = lockFile.getChannel(); FileLock lock = channel.lock()) {
+                PkgBridge.c(d(file));
+                boolean accepted = c(j);
+                if (fVar != null) {
+                    fVar.run();
+                }
+                if (!accepted) {
+                    c(new File(this.f15b, "highest_accepted_version"), Long.toString(j));
+                }
+                c(k());
+                b(file, k());
+                h(k());
+                if (new File(this.f15b, "force_bundled").exists() && !new File(this.f15b, "force_bundled").delete()) {
+                    throw new IOException("Cannot cancel the bundled dex request");
+                }
+            }
+        }
     }
 
     public final synchronized void a(File file) throws IOException {
-        e.a(d(file));
+        PkgBridge.c(d(file));
         c(k());
         b(file, k());
         h(k());
@@ -637,13 +704,15 @@ public final class i {
                     while (true) {
                         int read = fileInputStream.read(bArr);
                         if (read == -1) {
-                            String a2 = b.a.a(messageDigest.digest());
+                            String a2 = PkgBridge.b(messageDigest.digest());
                             fileInputStream.close();
                             return a2;
                         }
                         messageDigest.update(bArr, 0, read);
                     }
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(fileInputStream, error);
+                    throw error;
                 }
             } catch (NoSuchAlgorithmException e2) {
                 throw new AssertionError(e2);
@@ -666,17 +735,19 @@ public final class i {
                             }
                             messageDigest2.update(bArr2, 0, read2);
                         }
-                        String a3 = b.a.a(messageDigest2.digest());
+                        String a3 = PkgBridge.b(messageDigest2.digest());
                         fileInputStream.close();
                         append.append(a3).append('\n');
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(fileInputStream, error);
+                        throw error;
                     }
                 } catch (NoSuchAlgorithmException e3) {
                     throw new AssertionError(e3);
                 }
             }
             try {
-                return b.a.a(MessageDigest.getInstance("SHA-256").digest(sb.toString().getBytes(StandardCharsets.UTF_8)));
+                return PkgBridge.b(MessageDigest.getInstance("SHA-256").digest(sb.toString().getBytes(StandardCharsets.UTF_8)));
             } catch (NoSuchAlgorithmException e4) {
                 throw new AssertionError(e4);
             }

@@ -9,8 +9,8 @@ public final class PkgBridge {
     private PkgBridge() {
     }
 
-    public static c.b a(byte[] bArr) throws IOException {
-        return c.b.a(bArr);
+    public static c.e a(byte[] bArr) throws IOException {
+        return c.e.a(bArr);
     }
 
     public static boolean a(String str, String str2) {
@@ -22,14 +22,14 @@ public final class PkgBridge {
     }
 
     public static void c(List list) throws IOException {
-        a.c.a(list);
+        a.e.a(list);
     }
 
     public static LinkedHashSet a(File file) throws IOException {
-        return a.b.a(file);
+        return a.d.a(file);
     }
 
     public static LinkedHashSet b(File file) throws IOException {
-        return a.b.b(file);
+        return a.d.b(file);
     }
 }

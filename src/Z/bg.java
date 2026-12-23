@@ -42,7 +42,7 @@ public class bg {
         }
     });
 
-    public class a extends HookMethod {
+    public static class a extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
                 hookMethodParam.setResult(bg.m6$$Nest$smk());
@@ -50,7 +50,7 @@ public class bg {
         }
     }
 
-    public class b extends HookMethod {
+    public static class b extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
                 hookMethodParam.setResult(bg.m6$$Nest$smk());
@@ -58,7 +58,7 @@ public class bg {
         }
     }
 
-    public class c extends HookMethod {
+    public static class c extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
                 hookMethodParam.setResult(Boolean.FALSE);
@@ -66,7 +66,7 @@ public class bg {
         }
     }
 
-    public class d extends HookMethod {
+    public static class d extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             PackageInfo a;
             if (Boolean.FALSE.equals(bg.h.get())) {
@@ -80,7 +80,7 @@ public class bg {
         }
     }
 
-    public class e extends HookMethod {
+    public static class e extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (!Boolean.FALSE.equals(bg.h.get()) && hookMethodParam.args.length > 0 && "com.zhiliaoapp.musically".equals(hookMethodParam.args[0])) {
                 hookMethodParam.setResult("com.android.vending");
@@ -88,7 +88,7 @@ public class bg {
         }
     }
 
-    public class f extends HookMethod {
+    public static class f extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (!Boolean.FALSE.equals(bg.h.get()) && hookMethodParam.args.length > 0 && "com.zhiliaoapp.musically".equals(hookMethodParam.args[0])) {
                 bg.a(hookMethodParam.getResult());
@@ -96,7 +96,7 @@ public class bg {
         }
     }
 
-    public class g extends HookMethod {
+    public static class g extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.FALSE.equals(bg.h.get())) {
                 return;
@@ -340,7 +340,7 @@ public class bg {
         }
     }
 
-    public class h implements Parcelable.Creator<PackageInfo> {
+    public static class h implements Parcelable.Creator<PackageInfo> {
         @Override
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public PackageInfo createFromParcel(Parcel parcel) {

@@ -17,8 +17,6 @@ public abstract class l7 {
                 locale = Locale.getDefault();
             }
             String language = locale.getLanguage();
-            te[] teVarArr = ue.a;
-            int i = 0;
             if (language == null) {
                 lowerCase = "";
             } else {
@@ -70,16 +68,11 @@ public abstract class l7 {
                 return !"mod_version".equals(str) ? a : a.replace("{mod_version}", Main.MOD_VERSION).replace("{version_code}", String.valueOf(Main.versionCode));
             }
             if (str.startsWith("region_")) {
-                te[] teVarArr2 = ue.a;
-                int length = teVarArr2.length;
-                while (true) {
-                    if (i < length) {
-                        teVar = teVarArr2[i];
-                        if (!teVar.b.equals(str)) {
-                            i++;
-                        }
-                    } else {
-                        teVar = null;
+                teVar = null;
+                for (te candidate : ue.a) {
+                    if (candidate.b.equals(str)) {
+                        teVar = candidate;
+                        break;
                     }
                 }
                 if (teVar != null) {

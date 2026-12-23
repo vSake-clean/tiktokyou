@@ -1,5 +1,8 @@
 package com.windukk.mod.hooks;
 
+import Z.g7;
+import Z.ur;
+import Z.vp;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Field;
 import ni.shikatu.kotlin.Metadata;
@@ -15,8 +18,26 @@ public final class DmFeedHooks$before$2 extends HookMethod {
         this.b = field2;
     }
 
-    public void beforeHookedMethod(com.windukk.hook.HookMethod.HookMethodParam r8) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.rq$before$2.beforeHookedMethod(com.windukk.hook.HookMethod$HookMethodParam):void");
+    public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+        try {
+            Object request = this.a.get(hookMethodParam.thisObject);
+            if (request == null) {
+                return;
+            }
+            DmFeedHooks hooks = DmFeedHooks.a;
+            int type = this.b.getInt(request);
+            if (type == 1002 || type == 1003) {
+                ur feed = DmFeedHooks.a(hooks, request);
+                hookMethodParam.args[1] = Boolean.valueOf(feed.c);
+                if (feed.c && feed.a) {
+                    vp panel = (vp) feed.g.get();
+                    if (panel != null) {
+                        panel.g();
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Unhandled hook exception on " + hookMethodParam.method.getName(), new Object[0]), th);
+        }
     }
 }

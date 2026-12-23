@@ -18,7 +18,7 @@ public abstract class jt {
         ktVar.post(new Runnable() {
             @Override
             public final void run() {
-                jt.a(kt.this);
+                jt.a(ktVar);
             }
         });
     }
@@ -44,7 +44,7 @@ public abstract class jt {
             ktVar2.postDelayed(new Runnable() {
                 @Override
                 public final void run() {
-                    jt.b(kt.this);
+                    jt.b(ktVar2);
                 }
             }, 1600L);
         }
@@ -92,7 +92,7 @@ public abstract class jt {
             ktVar.animate().alpha(0.0f).setDuration(160L).withEndAction(new Runnable() {
                 @Override
                 public final void run() {
-                    jt.c(kt.this);
+                    jt.c(ktVar);
                 }
             }).start();
         }

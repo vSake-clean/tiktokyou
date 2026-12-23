@@ -13,11 +13,21 @@ public class i extends HookMethod {
         int i = n.j;
         boolean z = (i == -1 || i == 0 || id != i) ? false : true;
         if (!z) {
+            boolean known = false;
             if (id != -1 && id != 0) {
                 for (int i2 = 0; i2 < n.g; i2++) {
-                    if (n.f[i2] != id) {
+                    if (n.f[i2] == id) {
+                        known = true;
+                        break;
                     }
                 }
+            }
+            if (known) {
+                m a = n.a(view, false);
+                if (a != null && n.d()) {
+                    a.c();
+                }
+                return;
             }
             WeakHashMap weakHashMap = n.d;
             if (weakHashMap.isEmpty()) {

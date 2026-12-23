@@ -1,5 +1,10 @@
 package com.windukk.mod.hooks;
 
+import Z.g7;
+import Z.gc;
+import Z.hc;
+import Z.ic;
+import Z.jc;
 import android.R;
 import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
@@ -64,7 +69,7 @@ public abstract class EdgeSpeedupHooks {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                EdgeSpeedupHooks.a(jc.this, ((Float) valueAnimator2.getAnimatedValue()).floatValue());
+                EdgeSpeedupHooks.a(jcVar, ((Float) valueAnimator2.getAnimatedValue()).floatValue());
             }
         });
         ofFloat.addListener(new ic(jcVar, runnable));

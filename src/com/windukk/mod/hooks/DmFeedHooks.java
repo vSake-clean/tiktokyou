@@ -1,5 +1,20 @@
 package com.windukk.mod.hooks;
 
+import Z.ResultCompat;
+import Z.ac;
+import Z.e9;
+import Z.fr;
+import Z.g7;
+import Z.hi;
+import Z.k7;
+import Z.or;
+import Z.se;
+import Z.tr;
+import Z.ur;
+import Z.v9;
+import Z.vp;
+import Z.w7;
+import Z.ys;
 import android.R;
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -331,7 +346,7 @@ public final class DmFeedHooks {
         return c.get() == null;
     }
 
-    public static void j() {
+    public static void j() throws ReflectiveOperationException {
         e9 e9Var = com.windukk.mod.v0.e0;
         Field a2 = e9Var.a(Class.forName(e9Var.a.b));
         Method a3 = se.a(a2.getType(), "getIconData", new Class[0]);
@@ -365,7 +380,7 @@ public final class DmFeedHooks {
         return stateListDrawable.getConstantState();
     }
 
-    public static void l() {
+    public static void l() throws ReflectiveOperationException {
         v9 v9Var = com.windukk.mod.v0.k0;
         Method a2 = v9Var.a(Class.forName(v9Var.a.b), com.windukk.mod.v0.i0.a(), com.windukk.mod.v0.j0.a());
         HookBridge.hookMethod(a2, new DmFeedHooks$before$9());
@@ -402,7 +417,7 @@ public final class DmFeedHooks {
         throw new NoSuchElementException("Array contains no element matching the predicate.");
     }
 
-    public static void n() {
+    public static void n() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.m.a();
         Method a3 = se.a(a2, "getTab", new Class[0]);
         v9 v9Var = com.windukk.mod.v0.n;
@@ -438,11 +453,38 @@ public final class DmFeedHooks {
     }
 
     public static void q() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.rq.q():void");
+        TextView title = (TextView) d.get();
+        if (title == null) {
+            return;
+        }
+        vp panel = (vp) c.get();
+        if (panel != null && panel.d) {
+            panel = null;
+        }
+        String text = panel != null ? ys.a(panel.b, title, false) : null;
+        if (text == null) {
+            text = k7.a("dm_feed_tab");
+        }
+        if (!Intrinsics.areEqual(title.getText().toString(), text)) {
+            title.setText(text);
+        }
+        if (panel == null) {
+            title.setCompoundDrawablesRelative(null, null, null, null);
+            return;
+        }
+        if (title.getCompoundDrawablesRelative()[2] != null) {
+            return;
+        }
+        Bitmap chevron = hi.a(title.getContext(), "dm_feed/chevron");
+        if (chevron == null) {
+            return;
+        }
+        BitmapDrawable drawable = new BitmapDrawable(title.getResources(), chevron);
+        drawable.setBounds(0, 0, Main.dp(20.0f), Main.dp(20.0f));
+        title.setCompoundDrawablesRelative(null, null, drawable, null);
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         Class a2 = com.windukk.mod.v0.E.a();
         Method a3 = se.a(a2, "getHoxNodeTag", new Class[0]);
         v9 v9Var = com.windukk.mod.v0.F;
@@ -482,6 +524,7 @@ public final class DmFeedHooks {
         boolean z;
         WeakHashMap weakHashMap = b;
         synchronized (weakHashMap) {
+            z = false;
             Collection values = weakHashMap.values();
             if (!(values instanceof Collection) || !values.isEmpty()) {
                 Iterator it = values.iterator();
@@ -492,7 +535,6 @@ public final class DmFeedHooks {
                     }
                 }
             }
-            z = false;
         }
         return z;
     }

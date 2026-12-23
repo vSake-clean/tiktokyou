@@ -2,20 +2,26 @@ package Z;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
+import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.ss.android.ugc.aweme.feed.model.Video;
 import com.windukk.mod.Main;
 import com.windukk.stable.RemoteConfig;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadFactory;
+import java.util.function.BooleanSupplier;
 
 public abstract class qo {
     public static volatile long h;
@@ -74,9 +80,97 @@ public abstract class qo {
         }
     }
 
-    public static void c(final java.lang.String r19) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qo.c(java.lang.String):void");
+    public static void c(final String str) {
+        try {
+            long version = so.b + (ns.c << 32);
+            List local = so.a();
+            List remote = ns.b().getBoolean("remote_enabled", true) ? ns.a() : Collections.EMPTY_LIST;
+            ArrayList spans = new ArrayList();
+            if (!local.isEmpty() || !remote.isEmpty()) {
+                to fingerprint = (to) e.get(str);
+                boolean needed = !remote.isEmpty();
+                for (Object item : local) {
+                    if (!str.equals(((ro) item).c)) {
+                        needed = true;
+                    }
+                }
+                if (needed && fingerprint == null) {
+                    Video video = (Video) c.get(str);
+                    if (video == null) {
+                        Object service = com.windukk.mod.e.b.a(com.windukk.mod.e.a.a(), new Class[0]).invoke(null, (Object[]) null);
+                        Aweme aweme = service != null ? (Aweme) com.windukk.mod.e.c.a(service.getClass(), new Class[]{String.class}).invoke(service, str) : null;
+                        video = aweme != null ? aweme.getVideo() : null;
+                    }
+                    if (video == null) {
+                        if (!Thread.currentThread().isInterrupted() && str.equals(f)) {
+                            k = true;
+                        }
+                        return;
+                    }
+                    if (video.getDuration() > 600000) {
+                        d.put(str, new oo(version, spans));
+                        return;
+                    }
+                    short[] samples = wo.a(video, new BooleanSupplier() {
+                        @Override
+                        public final boolean getAsBoolean() {
+                            return qo.b(str);
+                        }
+                    });
+                    fingerprint = uo.a(samples, 0, samples.length);
+                    e.put(str, fingerprint);
+                }
+                for (Object item : local) {
+                    ro banner = (ro) item;
+                    if (str.equals(banner.c)) {
+                        spans.add(new po(banner.d, banner.d + banner.g.b, banner.a));
+                    }
+                }
+                if (fingerprint != null) {
+                    yo matcher;
+                    synchronized (p) {
+                        matcher = a(version, local, remote);
+                    }
+                    String[] ids = s;
+                    String[] sources = t;
+                    if (Thread.currentThread().isInterrupted() || !str.equals(f)) {
+                        throw new CancellationException();
+                    }
+                    for (Object item : matcher.a(fingerprint)) {
+                        xo match = (xo) item;
+                        if (!str.equals(sources[match.a])) {
+                            spans.add(new po(match.b, match.c, ids[match.a]));
+                        }
+                    }
+                }
+            }
+            if (Thread.currentThread().isInterrupted() || !str.equals(f)) {
+                return;
+            }
+            spans.sort(new Comparator() {
+                @Override
+                public final int compare(Object obj, Object obj2) {
+                    return Long.compare(((po) obj).a, ((po) obj2).a);
+                }
+            });
+            ArrayList merged = new ArrayList();
+            for (Object item : spans) {
+                po span = (po) item;
+                po previous = merged.isEmpty() ? null : (po) merged.get(merged.size() - 1);
+                if (previous != null && span.a <= previous.b) {
+                    previous.b = Math.max(previous.b, span.b);
+                    previous.c.addAll(span.c);
+                } else {
+                    merged.add(span.a());
+                }
+            }
+            d.put(str, new oo(version, merged));
+        } catch (CancellationException e2) {
+        } catch (Throwable th) {
+            if (!Thread.currentThread().isInterrupted()) {
+                g7.a(6, g7.a("Audio banner scan failed aid=%s", new Object[]{str}), th);
+            }
+        }
     }
 
     public static long d(String str) {
@@ -154,9 +248,73 @@ public abstract class qo {
         }
     }
 
-    public static synchronized void a(long r15, final long r17, final java.lang.String r19) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.qo.a(long, long, java.lang.String):void");
+    public static synchronized void a(long position, final long duration, final String str) {
+        if (str == null || str.isEmpty() || duration <= 0) {
+            return;
+        }
+        if (!str.equals(f)) {
+            Future future = n;
+            if (future != null) {
+                future.cancel(true);
+            }
+            a.removeCallbacks(o);
+            f = str;
+            l = "";
+            j = new s2();
+            u = null;
+        }
+        s2 s2Var = j;
+        long last = s2Var.c;
+        boolean restarted = last >= duration - 1500 && position + 1500 < last && position < 1000;
+        if (restarted || position < s2Var.a - 500) {
+            s2Var.a = -1L;
+        }
+        s2Var.c = position;
+        h = position;
+        if (!a() || str.equals(g)) {
+            return;
+        }
+        final long version = so.b + (ns.c << 32);
+        oo plan = (oo) d.get(str);
+        if (plan != null && plan.a == version) {
+            if (u != null) {
+                return;
+            }
+            for (Object item : plan.b) {
+                final po poVar = (po) item;
+                if (j.a(poVar.a, poVar.b, position)) {
+                    u = poVar;
+                    a.post(new Runnable() {
+                        @Override
+                        public final void run() {
+                            qo.b(str, poVar, duration, version);
+                        }
+                    });
+                    return;
+                }
+            }
+            return;
+        }
+        long now = SystemClock.elapsedRealtime();
+        boolean changed = !str.equals(l) || m != version;
+        boolean retry = false;
+        Future running = n;
+        if (running != null && running.isDone()) {
+            if (k) {
+                retry = c.containsKey(str) || now - i >= 1000;
+            } else {
+                retry = now - i >= 30000;
+            }
+        }
+        if (!changed && !retry) {
+            return;
+        }
+        l = str;
+        m = version;
+        i = now;
+        k = false;
+        a.removeCallbacks(o);
+        a.postDelayed(o, changed ? 450L : 0L);
     }
 
     public static yo a(long j2, List list, List list2) {

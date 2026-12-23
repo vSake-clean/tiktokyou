@@ -1,6 +1,6 @@
 package com.windukk.stable;
 
-import Z.SneakyThrow;
+import ni.shikatu.kotlin.io.CloseableKt;
 import a.f;
 import a.i;
 import a.k;
@@ -15,6 +15,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.GeneralSecurityException;
+import util.SneakyThrow;
 
 public final class DynamicUpdates {
     public static final long MAX_PACKAGE_BYTES = 201326592;
@@ -59,7 +60,9 @@ public final class DynamicUpdates {
                     return;
                 }
                 throw new IOException("Cannot open selected file");
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(openInputStream, error);
+                throw error;
             }
         } finally {
             createTempFile.delete();
@@ -166,18 +169,15 @@ public final class DynamicUpdates {
     }
 
     public static long workingDynamicVersion(Context context) throws IOException {
-        long i;
         i iVar = new i(context);
         synchronized (iVar) {
             iVar.f();
             File a2 = iVar.a();
             if (!i.e(a2).isEmpty() && iVar.b(a2)) {
-                i = i.i(iVar.a());
-            } else {
-                i = iVar.j(iVar.l()) ? i.i(iVar.l()) : iVar.e();
+                return i.i(iVar.a());
             }
+            return iVar.j(iVar.l()) ? i.i(iVar.l()) : iVar.e();
         }
-        return i;
     }
 
     public static byte[] a(Context context) throws IOException {

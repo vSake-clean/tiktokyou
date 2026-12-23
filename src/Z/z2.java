@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -279,7 +280,9 @@ public abstract class z2 {
                         }
                         byteArrayOutputStream.write(bArr, 0, read);
                     }
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(inputStream, error);
+                    throw error;
                 }
             } else {
                 throw new Exception("http " + responseCode);

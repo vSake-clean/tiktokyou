@@ -9,7 +9,11 @@ public final  class sr extends FunctionReferenceImpl implements Function1 {
     }
 
     public final Object invoke(Object obj) {
-        ((sq) ((FunctionReferenceImpl) this).receiver).getClass();
-        return sq.a((List) obj);
+        try {
+            ((sq) this.receiver).getClass();
+            return sq.a((List) obj);
+        } catch (ReflectiveOperationException sneaky) {
+            throw SneakyThrow.sneakyThrow(sneaky);
+        }
     }
 }

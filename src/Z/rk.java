@@ -1,5 +1,6 @@
 package Z;
 
+import java.util.Collection;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
@@ -137,7 +138,8 @@ public final class rk {
         linearLayout2.setDividerDrawable(gradientDrawable2);
         linearLayout2.setShowDividers(2);
         String[] strArr = {k7.a("audio_banner_tab_phrases"), k7.a("audio_banner_tab_audio")};
-        for (final int i2 = 0; i2 < 2; i2++) {
+        for (int i4 = 0; i4 < 2; i4++) {
+            final int i2 = i4;
             TextView textView = new TextView(this.a);
             textView.setText(strArr[i2]);
             textView.setTextSize(2, 14.0f);
@@ -262,8 +264,17 @@ public final class rk {
     }
 
     public final void j() {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.rk.j():void");
+        boolean enabled = y5.a().d || Main.getApplicationContext().getSharedPreferences("audio_banners", 0).getBoolean("enabled", false) || (ac.a() != null && ac.e().d);
+        LinearLayout section = this.g;
+        if (section != null) {
+            section.setAlpha(enabled ? 1.0f : 0.3f);
+            zf.a(this.g, enabled);
+        }
+        TextView label = this.m;
+        if (label != null) {
+            label.setEnabled(enabled);
+            this.m.setAlpha(enabled ? 1.0f : 0.5f);
+        }
     }
 
     public final void a(LinearLayout linearLayout) {
@@ -344,7 +355,7 @@ public final class rk {
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
-                ec ecVar2 = ec.this;
+                ec ecVar2 = ecVar;
                 fc.a(a2, !ecVar2.b.getText().toString().trim().isEmpty());
             }
         };
@@ -486,7 +497,7 @@ public final class rk {
     }
 
     public final  void a(View view) {
-        b(null);
+        b((String) null);
     }
 
     public final  void a(List list) {
@@ -727,7 +738,7 @@ public final class rk {
         }
         if (z) {
             LinkedHashSet linkedHashSet = new LinkedHashSet();
-            for (String str2 : this.e) {
+            for (String str2 : (Collection<String>) this.e) {
                 if (str2.equals(str)) {
                     str2 = trim;
                 }

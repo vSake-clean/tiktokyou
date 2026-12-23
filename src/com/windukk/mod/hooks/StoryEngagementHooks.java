@@ -1,9 +1,11 @@
 package com.windukk.mod.hooks;
+
+import Z.ac;
 import com.windukk.hook.HookMethod;
 import com.windukk.stable.RemoteConfig;
 import java.util.function.Supplier;
 
-class StoryEngagementHooks extends HookMethod {
+public class StoryEngagementHooks extends HookMethod {
     final  Supplier a;
 
     public StoryEngagementHooks(Supplier supplier) {

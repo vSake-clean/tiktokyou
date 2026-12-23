@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -134,43 +135,26 @@ public abstract class fl {
     }
 
     public static void a(List list, Context context, String str, int i) {
-        Bitmap bitmap;
+        Bitmap bitmap = null;
         try {
             bitmap = a(list);
-            try {
-                a(context, bitmap, str);
-                if (i == 1) {
-                    b(context, k7.a("comment_image_saved", "Комментарий сохранён в галерею"));
-                } else {
-                    b(context, String.format(Locale.getDefault(), k7.a("comment_images_saved", "Сохранено комментариев: %d"), Integer.valueOf(i)));
-                }
-                if (!bitmap.isRecycled()) {
-                    bitmap.recycle();
-                }
-                Iterator it = list.iterator();
-                while (it.hasNext()) {
-                    ((c) it.next()).a();
-                }
-            } catch (Throwable th) {
-                th = th;
-                try {
-                    String decrypt = "Comment image save failed";
-                    Object obj = g7.a;
-                    g7.a(6, String.valueOf(decrypt), th);
-                    b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
-                } finally {
-                    if (bitmap != null && !bitmap.isRecycled()) {
-                        bitmap.recycle();
-                    }
-                    Iterator it2 = list.iterator();
-                    while (it2.hasNext()) {
-                        ((c) it2.next()).a();
-                    }
-                }
+            a(context, bitmap, str);
+            if (i == 1) {
+                b(context, k7.a("comment_image_saved", "Комментарий сохранён в галерею"));
+            } else {
+                b(context, String.format(Locale.getDefault(), k7.a("comment_images_saved", "Сохранено комментариев: %d"), Integer.valueOf(i)));
             }
-        } catch (Throwable th2) {
-            th = th2;
-            bitmap = null;
+        } catch (Throwable th) {
+            g7.a(6, "Comment image save failed", th);
+            b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+        } finally {
+            if (bitmap != null && !bitmap.isRecycled()) {
+                bitmap.recycle();
+            }
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                ((c) it.next()).a();
+            }
         }
     }
 
@@ -202,54 +186,48 @@ public abstract class fl {
         return null;
     }
 
-    public static Comment a(RecyclerView.ViewHolder viewHolder) throws ReflectiveOperationException {
-        Field field;
-        Object obj;
-        Method method;
+    public static Comment a(RecyclerView.ViewHolder viewHolder) {
         if (viewHolder == null) {
             return null;
         }
         try {
-            String decrypt = "item";
+            Field field = null;
             for (Class<?> cls = viewHolder.getClass(); cls != null && cls != Object.class; cls = cls.getSuperclass()) {
                 try {
-                    field = cls.getDeclaredField(decrypt);
+                    field = cls.getDeclaredField("item");
                     field.setAccessible(true);
                     break;
                 } catch (NoSuchFieldException e) {
                 }
             }
-            field = null;
-        } catch (Throwable th) {
-        }
-        if (field == null || (obj = field.get(viewHolder)) == null) {
-            return null;
-        }
-        v9 v9Var = y7.a;
-        Class<?> cls2 = obj.getClass();
-        Class[] clsArr = new Class[0];
-        v9Var.getClass();
-        try {
-            method = v9Var.a(cls2, clsArr);
-        } catch (NoSuchMethodException e2) {
-            method = null;
-        }
-        if (method != null && method.getParameterCount() == 0) {
-            Object invoke = method.invoke(obj, null);
-            if (invoke instanceof Comment) {
-                return (Comment) invoke;
+            Object item = field == null ? null : field.get(viewHolder);
+            if (item == null) {
+                return null;
             }
-        }
-        for (Class<?> cls3 = obj.getClass(); cls3 != null && cls3 != Object.class; cls3 = cls3.getSuperclass()) {
-            for (Field field2 : cls3.getDeclaredFields()) {
-                if (field2.getType() == Comment.class) {
-                    field2.setAccessible(true);
-                    Object obj2 = field2.get(obj);
-                    if (obj2 instanceof Comment) {
-                        return (Comment) obj2;
+            Method method;
+            try {
+                method = y7.a.a(item.getClass(), new Class[0]);
+            } catch (NoSuchMethodException e2) {
+                method = null;
+            }
+            if (method != null && method.getParameterCount() == 0) {
+                Object invoke = method.invoke(item, (Object[]) null);
+                if (invoke instanceof Comment) {
+                    return (Comment) invoke;
+                }
+            }
+            for (Class<?> cls2 = item.getClass(); cls2 != null && cls2 != Object.class; cls2 = cls2.getSuperclass()) {
+                for (Field field2 : cls2.getDeclaredFields()) {
+                    if (field2.getType() == Comment.class) {
+                        field2.setAccessible(true);
+                        Object value = field2.get(item);
+                        if (value instanceof Comment) {
+                            return (Comment) value;
+                        }
                     }
                 }
             }
+        } catch (Throwable th) {
         }
         return null;
     }
@@ -274,25 +252,23 @@ public abstract class fl {
                 Canvas canvas = new Canvas(createBitmap);
                 canvas.drawColor(i);
                 view.draw(canvas);
-                return new c(createBitmap, i);
             } catch (Throwable th) {
-                try {
-                    createBitmap.recycle();
-                    throw th;
-                } finally {
-                    for (int size = arrayList.size() - 1; size >= 0; size--) {
-                        b bVar = (b) arrayList.get(size);
-                        Drawable drawable = bVar.b;
-                        if (drawable != null) {
-                            bVar.a.setBackground(drawable);
-                        }
-                        Drawable drawable2 = bVar.c;
-                        if (drawable2 != null) {
-                            bVar.a.setForeground(drawable2);
-                        }
+                createBitmap.recycle();
+                throw th;
+            } finally {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    b bVar = (b) arrayList.get(size);
+                    Drawable drawable = bVar.b;
+                    if (drawable != null) {
+                        bVar.a.setBackground(drawable);
+                    }
+                    Drawable drawable2 = bVar.c;
+                    if (drawable2 != null) {
+                        bVar.a.setForeground(drawable2);
                     }
                 }
             }
+            return new c(createBitmap, i);
         }
         throw new IllegalStateException("Comment view is not laid out");
     }
@@ -392,34 +368,19 @@ public abstract class fl {
     }
 
     public static int a(RecyclerView recyclerView) {
-        View view;
+        View view = recyclerView;
         int i;
-        if (recyclerView instanceof RecyclerView) {
-            view = recyclerView;
-        } else {
-            if (recyclerView != null) {
-                RecyclerView parent = recyclerView.getParent();
-                if (parent instanceof View) {
-                    view = (View) parent;
-                }
-            }
-            view = null;
-        }
         int i2 = 0;
         if (view != null) {
             View rootView = view.getRootView();
             while (view != null && view != rootView && view.getId() != 16908290) {
                 i = b(view);
                 if (i != 0 && i != -16777216) {
-                    break;
+                    return i;
                 }
                 Object parent2 = view.getParent();
                 view = parent2 instanceof View ? (View) parent2 : null;
             }
-        }
-        i = 0;
-        if (i != 0) {
-            return i;
         }
         if (recyclerView instanceof ViewGroup) {
             i2 = a((ViewGroup) recyclerView, 0);
@@ -439,8 +400,9 @@ public abstract class fl {
                     TextView textView = (TextView) childAt;
                     CharSequence text = textView.getText();
                     if (text != null && text.length() > 0) {
-                        if (Color.alpha(textView.getCurrentTextColor()) >= 192) {
-                            double blue = (Color.blue(r2) * 0.114d) + (Color.green(r2) * 0.587d) + (Color.red(r2) * 0.299d);
+                        int color = textView.getCurrentTextColor();
+                        if (Color.alpha(color) >= 192) {
+                            double blue = (Color.blue(color) * 0.114d) + (Color.green(color) * 0.587d) + (Color.red(color) * 0.299d);
                             if (blue < 70.0d) {
                                 return -1;
                             }
@@ -594,7 +556,9 @@ public abstract class fl {
                             throw new IllegalStateException("PNG encoding failed");
                         }
                         throw new IllegalStateException("MediaStore output stream unavailable");
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(openOutputStream, error);
+                        throw error;
                     }
                 } catch (Throwable th) {
                     contentResolver.delete(insert, null, null);

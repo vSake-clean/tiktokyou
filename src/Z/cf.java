@@ -17,9 +17,6 @@ public class cf extends ReplaceMethod {
         if (bitmap != null && activity != null) {
             boolean a2 = df.a(activity, bitmap);
             df.a(a, a2);
-            (a2 ? "without" : "failed,");
-            if (!a2) {
-            }
             return null;
         }
         df.a(a, false);

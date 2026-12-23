@@ -3,6 +3,8 @@ package Z;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
@@ -30,6 +32,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import ni.shikatu.kotlin.Lazy;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.io.ByteStreamsKt;
 import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
@@ -91,30 +94,28 @@ public abstract class ie {
             fgVar.getClass();
             fgVar.a(eg.a, heVar);
         } catch (Throwable th) {
-            try {
-                g7.a(6, g7.a("Direct progressive download failed", new Object[0]), th);
-                AtomicLong atomicLong2 = r4.a;
-                r4.a(Long.valueOf(p4Var.a), th.getClass().getSimpleName(), th.getMessage());
-                if (z) {
-                    Function0 function0 = new Function0() {
-                        public final Object invoke() {
-                            return ie.a(t3.this, th);
-                        }
-                    };
-                    fgVar.getClass();
-                    fgVar.a(eg.c, function0);
-                } else {
-                    Function0 function02 = new Function0() {
-                        public final Object invoke() {
-                            return ie.b(t3.this, th);
-                        }
-                    };
-                    fgVar.getClass();
-                    fgVar.a(eg.b, function02);
-                }
-            } finally {
-                a(file);
+            g7.a(6, g7.a("Direct progressive download failed", new Object[0]), th);
+            AtomicLong atomicLong2 = r4.a;
+            r4.a(Long.valueOf(p4Var.a), th.getClass().getSimpleName(), th.getMessage());
+            if (z) {
+                Function0 function0 = new Function0() {
+                    public final Object invoke() {
+                        return ie.a(t3Var, th);
+                    }
+                };
+                fgVar.getClass();
+                fgVar.a(eg.c, function0);
+            } else {
+                Function0 function02 = new Function0() {
+                    public final Object invoke() {
+                        return ie.b(t3Var, th);
+                    }
+                };
+                fgVar.getClass();
+                fgVar.a(eg.b, function02);
             }
+        } finally {
+            a(file);
         }
     }
 
@@ -232,7 +233,7 @@ public abstract class ie {
                                     long j4 = j2;
                                     j3 += read;
                                     if (longValue > j4) {
-                                        geVar.invoke(Integer.valueOf(RangesKt.coerceIn((int) ((j3 / longValue) * 99.0d), 0, 99)));
+                                        geVar.invoke(Integer.valueOf(RangesKt.coerceIn((int) (((double) j3 / longValue) * 99.0d), 0, 99)));
                                     }
                                     j2 = j4;
                                 } else {
@@ -242,9 +243,13 @@ public abstract class ie {
                                     return contentLengthLong;
                                 }
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(bufferedOutputStream, error);
+                            throw error;
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(bufferedInputStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IllegalStateException(("Unexpected content type: " + lowerCase).toString());
@@ -257,9 +262,55 @@ public abstract class ie {
         }
     }
 
-    public static void a(Z.o3 r16, java.io.File r17) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.ie.a(Z.o3, java.io.File):void");
+    public static void a(o3 o3Var, File file) throws IOException {
+        MediaExtractor extractor = new MediaExtractor();
+        try {
+            extractor.setDataSource(file.getAbsolutePath());
+            int videoTrack = -1;
+            for (int i = 0; i < extractor.getTrackCount(); i++) {
+                String mime = extractor.getTrackFormat(i).getString("mime");
+                if (StringsKt.startsWith$default(mime != null ? mime : "", "video/", false, 2, (Object) null)) {
+                    videoTrack = i;
+                    break;
+                }
+            }
+            int audioTrack = -1;
+            for (int i = 0; i < extractor.getTrackCount(); i++) {
+                String mime = extractor.getTrackFormat(i).getString("mime");
+                if (StringsKt.startsWith$default(mime != null ? mime : "", "audio/", false, 2, (Object) null)) {
+                    audioTrack = i;
+                    break;
+                }
+            }
+            if (videoTrack < 0) {
+                throw new IllegalStateException("Downloaded MP4 has no video track".toString());
+            }
+            if ((o3Var.f == ci.a || o3Var.f == ci.c) && audioTrack < 0) {
+                throw new IllegalStateException("Downloaded MP4 has no audio track".toString());
+            }
+            MediaFormat format = extractor.getTrackFormat(videoTrack);
+            String codec = format.getString("mime");
+            if (codec == null) {
+                codec = "";
+            }
+            if (!SetsKt.setOf(new String[]{"video/avc", "video/hevc", "video/mp4v-es", "video/av01"}).contains(codec)) {
+                throw new IllegalStateException(("Unsupported video codec: " + codec).toString());
+            }
+            int width = format.containsKey("width") ? format.getInteger("width") : 0;
+            int height = format.containsKey("height") ? format.getInteger("height") : 0;
+            int expectedWidth = o3Var.j;
+            int expectedHeight = o3Var.k;
+            if (expectedWidth > 0 && expectedHeight > 0 && width > 0 && height > 0) {
+                boolean same = width == expectedWidth && height == expectedHeight;
+                boolean rotated = width == expectedHeight && height == expectedWidth;
+                if (!same && !rotated) {
+                    throw new IllegalStateException(("Unexpected dimensions: " + width + "x" + height + " instead of " + expectedWidth + "x" + expectedHeight).toString());
+                }
+            }
+            r4.a(new Object[]{codec, Integer.valueOf(width), Integer.valueOf(height), Boolean.valueOf(audioTrack >= 0)});
+        } finally {
+            extractor.release();
+        }
     }
 
     public static void a(Context context, p4 p4Var, File file) {
@@ -301,9 +352,13 @@ public abstract class ie {
                                 Unit unit = Unit.INSTANCE;
                                 contentResolver.update(insert, contentValues2, null, null);
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(bufferedInputStream, error);
+                            throw error;
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(openOutputStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IllegalStateException("MediaStore output stream unavailable".toString());

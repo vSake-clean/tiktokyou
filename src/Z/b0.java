@@ -108,32 +108,20 @@ public final class b0 {
     }
 
     public static final void b(Context context, String str) {
-        Object obj;
         try {
+            Object obj;
             try {
-                Result.Companion companion = Result.Companion;
                 obj = ResultCompat.constructor(Main.getApplicationContext());
             } catch (Throwable th) {
-                try {
-                    g7.a(6, g7.a("Deferred run failed (" + str + ")", new Object[0]), th);
-                    return;
-                } finally {
-                    d.set(false);
-                }
+                obj = ResultCompat.constructor(ResultKt.createFailure(th));
             }
-        } catch (Throwable th2) {
-            Result.Companion companion2 = Result.Companion;
-            obj = ResultCompat.constructor(ResultKt.createFailure(th2));
+            Context context2 = (Context) (ResultCompat.isFailure(obj) ? null : obj);
+            a(context2 != null ? context2 : context, str);
+        } catch (Throwable th) {
+            g7.a(6, g7.a("Deferred run failed (" + str + ")", new Object[0]), th);
+        } finally {
+            d.set(false);
         }
-        if (ResultCompat.isFailure(obj)) {
-            obj = null;
-        }
-        Context context2 = (Context) obj;
-        if (context2 != null) {
-            context = context2;
-        }
-        a.getClass();
-        a(context, str);
     }
 
     public static final Thread a(Runnable runnable) {
@@ -347,7 +335,7 @@ public final class b0 {
             ac acVar = ac.a;
             acVar.getClass();
             ZonedDateTime withNano = now.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
-            final LocalDate localDate2 = null;
+            LocalDate pending = null;
             if (!now.isBefore(withNano) && now.isBefore(withNano.plusHours(12L))) {
                 localDate = withNano.toLocalDate();
             } else {
@@ -362,9 +350,10 @@ public final class b0 {
                     str2 = "";
                 }
                 if (!Intrinsics.areEqual(localDate3, str2)) {
-                    localDate2 = localDate;
+                    pending = localDate;
                 }
             }
+            final LocalDate localDate2 = pending;
             if (localDate2 != null && e.compareAndSet(false, true)) {
                 f.execute(new Runnable() {
                     @Override

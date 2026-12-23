@@ -3,14 +3,23 @@ package Z;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
 import android.os.SystemClock;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.windukk.stable.ResourceOverlay;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
+import java.util.Arrays;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import ni.shikatu.kotlin.Lazy;
@@ -185,6 +194,7 @@ public final class pg {
             pg pgVar = a;
             String decrypt = "itemType";
             pgVar.getClass();
+            obj3 = null;
             for (Class<?> cls2 = obj.getClass(); cls2 != null && !Intrinsics.areEqual(cls2, Object.class); cls2 = cls2.getSuperclass()) {
                 try {
                     Result.Companion companion = Result.Companion;
@@ -203,7 +213,6 @@ public final class pg {
                     break;
                 }
             }
-            obj3 = null;
             if (obj3 == null) {
                 obj3 = c;
             }
@@ -260,9 +269,88 @@ public final class pg {
         return newProxyInstance;
     }
 
-    public static final java.lang.Object a(java.lang.Object r16, com.ss.android.ugc.aweme.feed.model.Aweme r17, boolean r18, boolean r19, java.lang.Object r20, java.lang.reflect.Method r21, java.lang.Object[] r22) {
-
-        throw new UnsupportedOperationException("Method not decompiled: Z.pg.a(java.lang.Object, com.ss.android.ugc.aweme.feed.model.Aweme, boolean, boolean, java.lang.Object, java.lang.reflect.Method, java.lang.Object[]):java.lang.Object");
+    public static final Object a(Object target, Aweme aweme, boolean lightPanel, boolean audioBanner, Object proxy, Method method, Object[] args) {
+        a.getClass();
+        String name = method.getName();
+        Class<?>[] types = method.getParameterTypes();
+        if (Intrinsics.areEqual(name, "equals") && types.length == 1) {
+            return Boolean.valueOf(proxy == (args != null ? args[0] : null));
+        }
+        if (Intrinsics.areEqual(name, "hashCode") && types.length == 0) {
+            return Integer.valueOf(System.identityHashCode(proxy));
+        }
+        if (Intrinsics.areEqual(name, "toString") && types.length == 0) {
+            return "TTModAudioBannerAction";
+        }
+        if (Intrinsics.areEqual(name, "key") && types.length == 0) {
+            return "ttmod_audio_banner";
+        }
+        if (Intrinsics.areEqual(name, "enable") && types.length == 0) {
+            return Boolean.TRUE;
+        }
+        if (Intrinsics.areEqual(name, (String) e.getValue()) && types.length == 0 && Intrinsics.areEqual(method.getReturnType(), String.class)) {
+            return k7.a(audioBanner ? "audio_banner_select" : "aweme_info_title");
+        }
+        if (Intrinsics.areEqual(name, (String) f.getValue()) && types.length == 0 && Intrinsics.areEqual(method.getReturnType(), Integer.TYPE)) {
+            return Integer.valueOf(0);
+        }
+        if (Intrinsics.areEqual(name, (String) l.getValue()) && types.length == 0 && Intrinsics.areEqual(method.getReturnType(), Integer.TYPE)) {
+            return Integer.valueOf(0);
+        }
+        if (Intrinsics.areEqual(name, (String) g.getValue()) && types.length == 0 && Intrinsics.areEqual(method.getReturnType(), Boolean.TYPE)) {
+            return Boolean.FALSE;
+        }
+        if (types.length == 1 && Intrinsics.areEqual(types[0], TextView.class)) {
+            Object view = args != null ? args[0] : null;
+            if (view instanceof TextView) {
+                ((TextView) view).setText(k7.a(audioBanner ? "audio_banner_select" : "aweme_info_title"));
+            }
+            return null;
+        }
+        if (types.length == 3 && Intrinsics.areEqual(types[0], ImageView.class)) {
+            Object view = args != null ? args[0] : null;
+            if (view instanceof ImageView) {
+                ImageView icon = (ImageView) view;
+                try {
+                    String theme = hi.a(icon.getContext()) ? "dark" : lightPanel ? "light_long_click_panel" : "light";
+                    try (InputStream input = ResourceOverlay.open(icon.getContext(), "mod_icons/" + "ic_aweme_info" + "_" + theme + ".png")) {
+                        Bitmap bitmap = BitmapFactory.decodeStream(input);
+                        if (bitmap != null) {
+                            icon.clearColorFilter();
+                            icon.setImageDrawable(new BitmapDrawable(icon.getResources(), bitmap));
+                        }
+                    }
+                } catch (Throwable th) {
+                    g7.a(6, g7.a("Aweme info icon failed", new Object[0]), th);
+                }
+            }
+            return null;
+        }
+        if (((Set) d.getValue()).contains(name) && types.length == 2) {
+            Object anchor = null;
+            if (args != null) {
+                for (Object arg : args) {
+                    if (arg instanceof View || arg instanceof Context) {
+                        anchor = arg;
+                        break;
+                    }
+                }
+                if (anchor == null) {
+                    anchor = args[0];
+                }
+            }
+            a(anchor, aweme, audioBanner);
+            return null;
+        }
+        try {
+            Object[] callArgs = args != null ? args : new Object[0];
+            return method.invoke(target, Arrays.copyOf(callArgs, callArgs.length));
+        } catch (InvocationTargetException e2) {
+            g7.a(6, g7.a(new StringBuilder().append("Aweme info delegate ").append(name).append(" failed").toString(), new Object[0]), e2.getTargetException());
+            return a((Class) method.getReturnType());
+        } catch (Throwable th) {
+            return a((Class) method.getReturnType());
+        }
     }
 
     public static Object a(Class cls) {
@@ -297,7 +385,7 @@ public final class pg {
             return;
         }
         h = uptimeMillis;
-        final Activity activity = null;
+        Activity found = null;
         if (obj instanceof View) {
             obj2 = ((View) obj).getContext();
         } else {
@@ -308,12 +396,13 @@ public final class pg {
                 break;
             }
             if (obj2 instanceof Activity) {
-                activity = (Activity) obj2;
+                found = (Activity) obj2;
                 break;
             }
             obj2 = ((ContextWrapper) obj2).getBaseContext();
         }
-        if (activity == null && (activity = (Activity) f3.f.get()) == null) {
+        final Activity activity = found != null ? found : (Activity) f3.f.get();
+        if (activity == null) {
             return;
         }
         activity.runOnUiThread(new Runnable() {

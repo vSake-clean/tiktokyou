@@ -18,9 +18,18 @@ import ni.shikatu.kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
 public abstract class a {
 
-    public static c.b a(java.lang.String r11, c.c r12) {
-
-        throw new UnsupportedOperationException("Method not decompiled: c.a.a(java.lang.String, c.c):c.b");
+    public static b a(String str, c cVar) throws IOException {
+        if (StringsKt.startsWith$default(str, "ME", false, 2, (Object) null)) {
+            int lineEnd = StringsKt.indexOf$default((CharSequence) str, '\n', 0, false, 6, (Object) null);
+            if (1 <= lineEnd && lineEnd < 129) {
+                str = StringsKt.substringAfter$default(str, '\n', (String) null, 2, (Object) null);
+            }
+        }
+        b config = b(str, cVar);
+        if (config != null) {
+            return config;
+        }
+        throw new IllegalArgumentException("No compatible config".toString());
     }
 
     public static b b(String str, final c cVar) throws IOException {
@@ -45,7 +54,7 @@ public abstract class a {
             f.a(str, new BiConsumer() {
                 @Override
                 public final void accept(Object obj, Object obj2) {
-                    a.a(c.this, objectRef, booleanRef, (String) obj, obj2);
+                    a.a(cVar, objectRef, booleanRef, (String) obj, obj2);
                 }
             });
             if (!booleanRef.element) {
@@ -60,8 +69,8 @@ public abstract class a {
     public static final void a(c cVar, Ref.ObjectRef objectRef, Ref.BooleanRef booleanRef, String str, Object obj) {
         Regex regex = b.e;
         Intrinsics.checkNotNull(str);
-        ?? a2 = a(str, obj, cVar);
-        if (a2 == 0) {
+        b a2 = a(str, obj, cVar);
+        if (a2 == null) {
             return;
         }
         b bVar = (b) objectRef.element;
@@ -97,14 +106,12 @@ public abstract class a {
                     Iterator it = iterable.iterator();
                     while (it.hasNext()) {
                         if (!(it.next() instanceof Long)) {
+                            z3 = false;
                             break;
                         }
                     }
                 }
-                if (((List) obj2).contains(valueOf)) {
-                    areEqual = true;
-                }
-                areEqual = false;
+                areEqual = z3 && ((List) obj2).contains(valueOf);
             } else {
                 areEqual = Intrinsics.areEqual(obj2, valueOf);
             }
@@ -113,6 +120,7 @@ public abstract class a {
                 String str2 = cVar.d;
                 if (obj3 instanceof List) {
                     Iterable iterable2 = (Iterable) obj3;
+                    z2 = true;
                     if (!(iterable2 instanceof Collection) || !((Collection) iterable2).isEmpty()) {
                         Iterator it2 = iterable2.iterator();
                         while (it2.hasNext()) {
@@ -122,7 +130,6 @@ public abstract class a {
                             }
                         }
                     }
-                    z2 = true;
                     areEqual2 = z2 && ((List) obj3).contains(str2);
                 } else {
                     areEqual2 = Intrinsics.areEqual(obj3, str2);
@@ -132,6 +139,7 @@ public abstract class a {
                     String str3 = cVar.f29c;
                     if (obj4 instanceof List) {
                         Iterable iterable3 = (Iterable) obj4;
+                        z = true;
                         if (!(iterable3 instanceof Collection) || !((Collection) iterable3).isEmpty()) {
                             Iterator it3 = iterable3.iterator();
                             while (it3.hasNext()) {
@@ -141,7 +149,6 @@ public abstract class a {
                                 }
                             }
                         }
-                        z = true;
                         areEqual3 = z && ((List) obj4).contains(str3);
                     } else {
                         areEqual3 = Intrinsics.areEqual(obj4, str3);
@@ -169,14 +176,15 @@ public abstract class a {
                                     Object obj8 = map.get("disabled_features");
                                     List list = obj8 instanceof List ? (List) obj8 : null;
                                     if (list != null && list.size() <= 128) {
+                                        z3 = false;
                                         if (!list.isEmpty()) {
                                             for (Object obj9 : list) {
                                                 if (((obj9 instanceof String) && b.e.matches((CharSequence) obj9)) ? false : true) {
+                                                    z3 = true;
                                                     break;
                                                 }
                                             }
                                         }
-                                        z3 = false;
                                         if (!z3) {
                                             Object obj10 = map.get("overrides");
                                             Map map2 = obj10 instanceof Map ? (Map) obj10 : null;

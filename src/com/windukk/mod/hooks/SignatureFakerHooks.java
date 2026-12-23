@@ -23,15 +23,11 @@ public class SignatureFakerHooks extends HookMethod {
                     Object obj3 = objArr[0];
                     if (obj3 instanceof CharSequence) {
                         CharSequence charSequence = (CharSequence) obj3;
-                        if (TextUtils.isEmpty(charSequence)) {
+                        boolean marked = charSequence instanceof Spanned
+                                && ((qe[]) ((Spanned) charSequence).getSpans(0, charSequence.length(), qe.class)).length > 0;
+                        if (TextUtils.isEmpty(charSequence) || marked) {
                             obj = charSequence;
                         } else {
-                            if (charSequence instanceof Spanned) {
-                                Spanned spanned = (Spanned) charSequence;
-                                if (((qe[]) spanned.getSpans(0, spanned.length(), qe.class)).length > 0) {
-                                    obj = charSequence;
-                                }
-                            }
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
                             spannableStringBuilder.setSpan(new qe(), 0, spannableStringBuilder.length(), 33);
                             obj = spannableStringBuilder;

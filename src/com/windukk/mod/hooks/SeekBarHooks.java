@@ -1,5 +1,7 @@
 package com.windukk.mod.hooks;
 
+import Z.fe;
+import Z.g7;
 import android.view.View;
 import com.ss.android.ugc.profile.platform.business.header.assemble.ProfileHeaderBaseComponent;
 import com.windukk.hook.HookMethod;

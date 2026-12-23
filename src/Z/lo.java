@@ -105,7 +105,7 @@ public final class lo extends View {
             }
         }
         for (int i6 = 0; i6 < min; i6++) {
-            this.a[i6] = Math.max(0.08f, (float) Math.pow(r1[i6] / f, 0.72d));
+            this.a[i6] = Math.max(0.08f, (float) Math.pow(this.a[i6] / f, 0.72d));
         }
         this.o.setStyle(Paint.Style.STROKE);
         this.o.setStrokeCap(Paint.Cap.ROUND);

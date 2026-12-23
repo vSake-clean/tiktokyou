@@ -1,5 +1,6 @@
 package Z;
-import com.windukk.hook.HookBridge;
+
+import java.util.Arrays;import com.windukk.hook.HookBridge;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -254,54 +255,26 @@ public abstract class b3 {
     }
 
     public static void a() {
-        int i;
         synchronized (b3.class) {
         }
         HashMap hashMap = new HashMap(b());
         hashMap.putAll(a);
         int i2 = 0;
         for (String str : c) {
+            int i = 0;
             try {
-                i = 0;
                 for (Method method : Class.forName(str).getDeclaredMethods()) {
-                    try {
-                        Class<?>[] parameterTypes = method.getParameterTypes();
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= parameterTypes.length) {
-                                i3 = -1;
-                                break;
-                            } else if (parameterTypes[i3] == String.class) {
-                                break;
-                            } else {
-                                i3++;
-                            }
-                        }
-                        if (i3 >= 0) {
-                            HookBridge.hookMethod(method, new a3(i3, method));
-                            i++;
-                        }
-                    } catch (ClassNotFoundException e2) {
-                        String a2 = new StringBuilder().append("Class not found: ").append(str).append(" (skipping)").toString();
-                        Object obj = g7.a;
-                        g7.a(6, String.valueOf(a2), null);
-                        i2 += i;
-                    } catch (Exception e3) {
-                        e = e3;
-                        String a3 = new StringBuilder().append("Failed to hook ").append(str).toString();
-                        Object obj2 = g7.a;
-                        g7.a(6, String.valueOf(a3), e);
-                        i2 += i;
+                    int i3 = Arrays.asList(method.getParameterTypes()).indexOf(String.class);
+                    if (i3 >= 0) {
+                        HookBridge.hookMethod(method, new a3(i3, method));
+                        i++;
                     }
                 }
-                String str2 = "Hooked " + i + " methods in " + str;
-                Object obj3 = g7.a;
-                g7.a(4, String.valueOf(str2), null);
-            } catch (ClassNotFoundException e4) {
-                i = 0;
-            } catch (Exception e5) {
-                e = e5;
-                i = 0;
+                g7.a(4, "Hooked " + i + " methods in " + str, null);
+            } catch (ClassNotFoundException e2) {
+                g7.a(6, "Class not found: " + str + " (skipping)", null);
+            } catch (Exception e3) {
+                g7.a(6, "Failed to hook " + str, e3);
             }
             i2 += i;
         }

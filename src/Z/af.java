@@ -165,9 +165,10 @@ public class af extends BaseActivity {
                 if (!TextUtils.isEmpty(lowerCase)) {
                     teVar.getClass();
                     if (!teVar.a(Locale.getDefault()).trim().toLowerCase(Locale.getDefault()).contains(lowerCase) && !teVar.c.trim().toLowerCase(Locale.getDefault()).contains(lowerCase)) {
-                    }
-                }
-                teVar.getClass();
+        continue;
+    }
+}
+teVar.getClass();
                 String a2 = teVar.a(Locale.getDefault());
                 String str2 = "#";
                 if (!StringUtils.isBlank(a2)) {
@@ -273,7 +274,7 @@ public class af extends BaseActivity {
         scrollView.getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
             @Override
             public final void onScrollChanged() {
-                af.this.a(scrollView, textView);
+                af.this.b(scrollView, textView);
             }
         });
         scrollView.post(new Runnable() {

@@ -20,6 +20,7 @@ public class f extends HookMethod {
             if (view.getId() == n.j && y5.a().g) {
                 Context context = view.getContext();
                 int i = 0;
+                activity = null;
                 while (i < 12 && context != null) {
                     if (context instanceof Activity) {
                         activity = (Activity) context;
@@ -32,7 +33,6 @@ public class f extends HookMethod {
                         context = baseContext;
                     }
                 }
-                activity = null;
                 if (n.a(view, activity, true) == null) {
                     return;
                 }

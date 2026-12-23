@@ -46,7 +46,7 @@ public abstract class uo {
                     }
                     i++;
                 }
-                if (i2 >= (r5.length / 6) * 0.35d && hashMap.size() >= Math.min(30, toVar.a.length / 6)) {
+                if (i2 >= (toVar.a.length / 6) * 0.35d && hashMap.size() >= Math.min(30, toVar.a.length / 6)) {
                     return true;
                 }
             }
@@ -141,7 +141,9 @@ public abstract class uo {
                             int i16 = 0;
                             while (true) {
                                 int i17 = i15 / 2;
-                                if (i16 < i17) {
+                                if (i16 >= i17) {
+                                    break;
+                                } else {
                                     int i18 = i6 + i16;
                                     int i19 = i17 + i18;
                                     double d10 = dArr5[i19];
@@ -188,7 +190,7 @@ public abstract class uo {
                             }
                             i21++;
                         }
-                        if (d15 > 0.001d && d15 > (d16 / (r0 - r15[i20])) * 2.5d) {
+                        if (d15 > 0.001d && d15 > (d16 / (a[i3] - a[i20])) * 2.5d) {
                             sArr3[(i9 * 6) + i20] = (short) i22;
                         }
                         i20 = i3;
@@ -214,9 +216,6 @@ public abstract class uo {
         int i5;
         int i6;
         int[] iArr2;
-        int i7;
-        int i8;
-        int i9;
         int i10;
         to toVar3 = toVar2;
         double d3 = z ? 0.18d : 0.25d;
@@ -298,7 +297,6 @@ public abstract class uo {
                         iArr2 = iArr3;
                     } else {
                         i4 = min;
-                        int i28 = 6;
                         if (i27 >= toVar.a.length / 6) {
                             i5 = i23;
                             i6 = i26;
@@ -306,61 +304,41 @@ public abstract class uo {
                         } else {
                             i5 = i23;
                             i6 = i26;
-                            int i29 = 0;
                             int i30 = 0;
                             int i31 = 0;
                             int i32 = 0;
                             int i33 = -1;
-                            while (true) {
-                                iArr2 = iArr3;
-                                if (i29 >= i28) {
-                                    break;
+                            iArr2 = iArr3;
+                            for (int band = 0; band < 6; band++) {
+                                int value = toVar2.a[(i12 * 6) + band];
+                                if (value < 0) {
+                                    continue;
                                 }
-                                short s = toVar3.a[(i12 * 6) + i29];
-                                if (s < 0) {
-                                    i7 = i29;
-                                } else {
-                                    if (z) {
-                                        int i34 = ((s * i2) + 500) / 1000;
-                                        int[] iArr6 = a;
-                                        if (i34 < iArr6[i29]) {
-                                            i8 = i29 - 1;
-                                        } else {
-                                            int i35 = i29 + 1;
-                                            i8 = i34 >= iArr6[i35] ? i35 : i29;
-                                        }
-                                        if (i8 >= 0) {
-                                            i7 = i29;
-                                            i9 = i34;
-                                            if (i8 < 6) {
-                                                if (i8 == i33) {
-                                                }
-                                            }
-                                        } else {
-                                            i7 = i29;
-                                        }
-                                    } else {
-                                        i7 = i29;
-                                        i8 = i7;
-                                        i9 = s;
+                                int target = band;
+                                if (z) {
+                                    value = ((value * i2) + 500) / 1000;
+                                    if (value < a[band]) {
+                                        target = band - 1;
+                                    } else if (value >= a[band + 1]) {
+                                        target = band + 1;
                                     }
-                                    short s2 = toVar.a[(i27 * 6) + i8];
-                                    if (s2 >= 0) {
-                                        int abs = Math.abs(i9 - s2);
-                                        if (abs <= 1) {
-                                            i32++;
-                                        }
-                                        if (abs <= 2) {
-                                            i31 += 3 - abs;
-                                            i30++;
-                                            i33 = i8;
-                                        }
+                                    if (target < 0 || target >= 6 || target == i33) {
+                                        continue;
                                     }
                                 }
-                                i29 = i7 + 1;
-                                toVar3 = toVar2;
-                                iArr3 = iArr2;
-                                i28 = 6;
+                                short s2 = toVar.a[(i27 * 6) + target];
+                                if (s2 < 0) {
+                                    continue;
+                                }
+                                int abs = Math.abs(value - s2);
+                                if (abs <= 1) {
+                                    i32++;
+                                }
+                                if (abs <= 2) {
+                                    i31 += 3 - abs;
+                                    i30++;
+                                    i33 = target;
+                                }
                             }
                             i25 = Math.max(i25, i31);
                             if (i30 < 4) {

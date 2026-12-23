@@ -1,5 +1,6 @@
 package a;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.os.Process;
 import android.util.Log;
 import com.windukk.stable.NativeCrashGuard;
@@ -103,7 +104,9 @@ public final class j implements Thread.UncaughtExceptionHandler {
                 if (d != null) {
                     d.run();
                 }
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(fileOutputStream, error);
+                throw error;
             }
         } catch (Throwable th2) {
             Log.e("TTModCrashGuard", "Failed to write Java crash report", th2);

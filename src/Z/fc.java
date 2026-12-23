@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.res.ColorStateList;
@@ -288,7 +289,7 @@ public final class fc {
         return a(charSequence, new Runnable() {
             @Override
             public final void run() {
-                fc.this.b(runnable);
+                fc.this.c(runnable);
             }
         });
     }
@@ -514,7 +515,8 @@ public final class fc {
         a(linearLayout, 4);
         linearLayout.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
         final TextView[] textViewArr = new TextView[charSequenceArr.length];
-        for (final int i3 = 0; i3 < charSequenceArr.length; i3++) {
+        for (int i4 = 0; i4 < charSequenceArr.length; i4++) {
+            final int i3 = i4;
             TextView a2 = a(14.0f, false, this.j);
             a2.setText(charSequenceArr[i3]);
             a2.setGravity(17);
@@ -601,7 +603,9 @@ public final class fc {
                     open.close();
                 }
                 return bitmapDrawable;
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(open, error);
+                throw error;
             }
         } catch (Throwable th) {
             return null;
