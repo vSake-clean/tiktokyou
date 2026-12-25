@@ -134,7 +134,7 @@ public final class StickerPackUi {
             o.inSampleSize = sample;
             return BitmapFactory.decodeByteArray(data, 0, data.length, o);
         } catch (Throwable th) {
-            g7.a(5, "Sticker packs: cannot load " + url, th);
+            StickerPacks.error("cannot load " + url, th);
             return null;
         } finally {
             if (c != null) {
@@ -196,11 +196,24 @@ public final class StickerPackUi {
     // ---- "Add to pack" ----
 
     static void showAdd(Context context, final JSONObject sticker) {
+        showAdd(context, sticker, null);
+    }
+
+    /** onAdded runs once, the first time the sticker goes into a pack (it then leaves TikTok's favourites). */
+    static void showAdd(Context context, final JSONObject sticker, final Runnable onAdded) {
+        final boolean[] once = {false};
+        final Runnable added = () -> {
+            if (onAdded != null && !once[0]) {
+                once[0] = true;
+                onAdded.run();
+            }
+        };
         final Activity a = activity(context);
         if (a == null) {
-            g7.a(5, "Sticker packs: no activity for the add sheet", null);
+            StickerPacks.debug("no activity for the add sheet in " + context);
             return;
         }
+        StickerPacks.debug("add sheet for sticker " + StickerPacks.stickerId(sticker));
         final fc s = new fc(a).b((CharSequence) k7.a("sticker_pack_add"));
         String name = sticker.optString("name", "");
         if (name.length() > 0) {
@@ -219,10 +232,13 @@ public final class StickerPackUi {
             JSONObject f = first(p);
             final Row[] row = new Row[1];
             row[0] = row(s, image(a, f != null ? StickerPacks.thumbUrl(f) : null, 32.0f), p.name, count(p), check, () -> {
-                boolean added = StickerPacks.toggle(p, sticker);
-                s.a(check, added);
+                boolean isIn = StickerPacks.toggle(p, sticker);
+                s.a(check, isIn);
                 row[0].sub.setText(count(p));
                 StickerPackHooks.refresh();
+                if (isIn) {
+                    added.run();
+                }
             });
             rows.addView(row[0].view);
         }
@@ -231,6 +247,7 @@ public final class StickerPackUi {
                     StickerPacks.Pack p = StickerPacks.create(n);
                     StickerPacks.toggle(p, sticker);
                     StickerPackHooks.refresh();
+                    added.run();
                     toast(a, String.format(k7.a("sticker_pack_added"), n));
                 }))).view);
         addList(s, rows, packs.size(), 5, 0.45f);
@@ -367,6 +384,8 @@ public final class StickerPackUi {
         }
         List<StickerPacks.Pack> packs = StickerPacks.packs();
         int index = packs.indexOf(p);
+        box.addView(row(s, icon(s, "cp_inbox_add"), k7.a("sticker_pack_pick"), null, null,
+                () -> s.c(() -> showPicker(a, p, changed))).view);
         box.addView(row(s, icon(s, "ic_pencil"), k7.a("sticker_pack_rename"), null, null,
                 () -> s.c(() -> askName(a, k7.a("sticker_pack_rename"), p.name, n -> {
                     StickerPacks.rename(p, n);
@@ -428,6 +447,82 @@ public final class StickerPackUi {
             }
         }
         return grid;
+    }
+
+    static GradientDrawable cellBackground(fc s, boolean selected) {
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(s.g);
+        bg.setCornerRadius(Main.dp(14.0f));
+        if (selected) {
+            bg.setStroke(Main.dp(2.0f), s.e);
+        }
+        return bg;
+    }
+
+    /**
+     * Adding without a long-press: the user's TikTok favourites and the TikTok packs opened in the panel, as a
+     * grid; a tap adds or removes the sticker, a coloured frame marks the ones in the pack.
+     */
+    static void showPicker(final Activity a, final StickerPacks.Pack p, final Runnable changed) {
+        final fc s = new fc(a).b((CharSequence) k7.a("sticker_pack_pick"));
+        List<Object[]> groups = StickerPacks.available();
+        s.a((CharSequence) k7.a(groups.isEmpty() ? "sticker_pack_pick_empty" : "sticker_pack_pick_desc"));
+        LinearLayout box = s.a(8);
+        java.util.HashSet<Long> shown = new java.util.HashSet<>();
+        int total = 0;
+        for (Object[] group : groups) {
+            @SuppressWarnings("unchecked")
+            List<JSONObject> stickers = (List<JSONObject>) group[1];
+            java.util.ArrayList<JSONObject> fresh = new java.util.ArrayList<>();
+            for (JSONObject sticker : stickers) {
+                if (total < 400 && shown.add(StickerPacks.stickerId(sticker))) {
+                    fresh.add(sticker);
+                    total++;
+                }
+            }
+            if (fresh.isEmpty()) {
+                continue;
+            }
+            TextView title = s.a(13.0f, true, s.i);
+            title.setText((String) group[0]);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-1, -2);
+            tlp.topMargin = Main.dp(8.0f);
+            box.addView(title, tlp);
+            LinearLayout grid = new LinearLayout(a);
+            grid.setOrientation(LinearLayout.VERTICAL);
+            fc.a(grid, 8);
+            LinearLayout line = null;
+            for (int i = 0; i < fresh.size(); i++) {
+                if (i % 4 == 0) {
+                    line = new LinearLayout(a);
+                    line.setOrientation(LinearLayout.HORIZONTAL);
+                    fc.a(line, 8);
+                    grid.addView(line, new LinearLayout.LayoutParams(-1, -2));
+                }
+                final JSONObject sticker = fresh.get(i);
+                final FrameLayout cell = new FrameLayout(a);
+                cell.setBackground(cellBackground(s, StickerPacks.contains(p, sticker)));
+                int pad = Main.dp(8.0f);
+                cell.setPadding(pad, pad, pad, pad);
+                cell.addView(image(a, StickerPacks.thumbUrl(sticker), 56.0f), new FrameLayout.LayoutParams(-1, Main.dp(56.0f)));
+                cell.setOnClickListener(v -> {
+                    boolean added = StickerPacks.toggle(p, sticker);
+                    cell.setBackground(cellBackground(s, added));
+                    StickerPackHooks.refresh();
+                    changed.run();
+                });
+                line.addView(cell, new LinearLayout.LayoutParams(0, -2, 1.0f));
+            }
+            for (int i = fresh.size() % 4; i != 0 && i < 4; i++) {
+                line.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1.0f));
+            }
+            box.addView(grid, new LinearLayout.LayoutParams(-1, -2));
+        }
+        if (total > 0) {
+            s.a().addView(s.a(box, 0.65f));
+        }
+        s.d(k7.a("sticker_pack_back"), () -> showPack(a, p, changed));
+        s.g();
     }
 
     static void stickerActions(final Activity a, final StickerPacks.Pack p, final int index, JSONObject sticker,

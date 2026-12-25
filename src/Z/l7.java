@@ -408,6 +408,10 @@ public final class l7 {
         hashMap.put("sticker_packs_tiktok_empty", "\u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043f\u0430\u043d\u0435\u043b\u044c \u0441\u0442\u0438\u043a\u0435\u0440\u043e\u0432 \u0432 \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u044f\u0445, \u0438 \u0437\u0434\u0435\u0441\u044c \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u043d\u0430\u0431\u043e\u0440\u044b TikTok.");
         hashMap.put("sticker_packs_all_hidden", "\u0412\u0441\u0435 \u0441\u043a\u0440\u044b\u0442\u044b");
         hashMap.put("sticker_packs_hidden_count", "\u0421\u043a\u0440\u044b\u0442\u043e: %d");
+        hashMap.put("sticker_pack_pick", "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0441\u0442\u0438\u043a\u0435\u0440\u044b");
+        hashMap.put("sticker_pack_favourites", "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435");
+        hashMap.put("sticker_pack_pick_desc", "\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u0441\u0442\u0438\u043a\u0435\u0440, \u0447\u0442\u043e\u0431\u044b \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0438\u043b\u0438 \u0443\u0431\u0440\u0430\u0442\u044c \u0435\u0433\u043e. \u0420\u0430\u043c\u043a\u043e\u0439 \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u044b \u0441\u0442\u0438\u043a\u0435\u0440\u044b \u0438\u0437 \u043d\u0430\u0431\u043e\u0440\u0430.");
+        hashMap.put("sticker_pack_pick_empty", "\u0421\u0442\u0438\u043a\u0435\u0440\u043e\u0432 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442. \u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043f\u0430\u043d\u0435\u043b\u044c \u0441\u0442\u0438\u043a\u0435\u0440\u043e\u0432 \u0432 \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u044f\u0445 (\u0438\u0437\u0431\u0440\u0430\u043d\u043d\u043e\u0435 \u0438 \u043d\u0430\u0431\u043e\u0440\u044b TikTok \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u0442\u0430\u043c) \u0438 \u0432\u0435\u0440\u043d\u0438\u0442\u0435\u0441\u044c \u0441\u044e\u0434\u0430.");
         hashMap.put("filter_input_to", "До");
         hashMap.put("filter_max_likes_sheet_title", "Максимум лайков");
         hashMap.put("filter_max_likes_sheet_desc", "Скрывает из ленты видео, набравшие больше указанного числа лайков.");
@@ -865,6 +869,10 @@ public final class l7 {
         hashMap2.put("sticker_packs_tiktok_empty", "Open the sticker panel in comments once and TikTok's packs show up here.");
         hashMap2.put("sticker_packs_all_hidden", "All hidden");
         hashMap2.put("sticker_packs_hidden_count", "%d hidden");
+        hashMap2.put("sticker_pack_pick", "Add stickers");
+        hashMap2.put("sticker_pack_favourites", "Favourites");
+        hashMap2.put("sticker_pack_pick_desc", "Tap a sticker to add or remove it. Framed stickers are in the pack.");
+        hashMap2.put("sticker_pack_pick_empty", "No stickers yet. Open the sticker panel in comments first (favourites and TikTok packs load there), then come back.");
         hashMap2.put("filter_input_to", "Up to");
         hashMap2.put("filter_max_likes_sheet_title", "Maximum likes");
         hashMap2.put("filter_max_likes_sheet_desc", "Hides videos from the feed that have more than the specified number of likes.");
