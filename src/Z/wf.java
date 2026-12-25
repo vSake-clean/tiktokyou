@@ -510,31 +510,21 @@ public final class wf {
 
     public final void d() {
         ClipboardManager clipboardManager;
-        Object objInvoke;
+        Object objInvoke = null;
         String strTrim = null;
         try {
             e9 e9Var = l9.a;
             Class<?> cls = Class.forName("X.03sH");
             v9 v9Var = l9.b;
             Method methodA = v9Var.a(cls, new Class[0]);
-            if (!Modifier.isStatic(methodA.getModifiers())) {
+            if (Modifier.isStatic(methodA.getModifiers())) {
+                objInvoke = methodA.invoke(null, (Object[]) null);
+            } else {
                 Object obj = l9.a.a(cls).get(null);
                 if (obj != null) {
-                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, null);
-                }
-                if (TextUtils.isEmpty(strTrim)) {
-                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_unavailable"), 0).show();
-                    return;
-                }
-                clipboardManager = (ClipboardManager) this.a.getSystemService(ClipboardManager.class);
-                if (clipboardManager == null) {
-                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_failed"), 0).show();
-                } else {
-                    clipboardManager.setPrimaryClip(ClipData.newPlainText("uid", strTrim));
-                    Toast.makeText((Context) this.a, (CharSequence) k7.a("copy_uid_copied"), 0).show();
+                    objInvoke = v9Var.a(obj.getClass(), new Class[0]).invoke(obj, (Object[]) null);
                 }
             }
-            objInvoke = methodA.invoke(null, null);
             if (objInvoke != null) {
                 if (Boolean.TRUE.equals(se.a(objInvoke.getClass(), "isLogin", new Class[0]).invoke(objInvoke, null))) {
                     Object objInvoke2 = se.a(objInvoke.getClass(), "getCurUserId", new Class[0]).invoke(objInvoke, null);
@@ -774,7 +764,7 @@ public final class wf {
     }
 
     public final void a(int i) {
-        float max = Math.max(0.0f, Math.min(1.0f, i / Math.max(1, this.k.getTop() - this.u)));
+        float max = Math.max(0.0f, Math.min(1.0f, (float) i / Math.max(1, this.k.getTop() - this.u)));
         LinearLayout linearLayout = this.j;
         if (linearLayout != null) {
             linearLayout.setAlpha(1.0f - max);

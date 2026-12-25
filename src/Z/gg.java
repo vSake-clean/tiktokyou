@@ -8,7 +8,7 @@ import java.util.Map;
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class gg extends HookMethod {
     public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        View view;
+        View view = null;
         try {
             Object[] objArr = hookMethodParam.args;
             Map map = kg.a;
@@ -20,7 +20,6 @@ public class gg extends HookMethod {
                     }
                 }
             }
-            view = null;
             if (view != null) {
                 kg.a(hookMethodParam.thisObject, view);
             }

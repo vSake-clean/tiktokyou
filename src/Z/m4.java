@@ -231,6 +231,7 @@ public final class m4 {
                 String format = String.format(Locale.getDefault(), k7.a(decrypt, decrypt2), Arrays.copyOf(new Object[]{Integer.valueOf(size2)}, 1));
                 boolean contains = CollectionsKt.contains(e4Var.b, objectRef2.element);
                 List list2 = e4Var.b;
+                z = true;
                 if (!(list2 instanceof Collection) || !list2.isEmpty()) {
                     Iterator it2 = list2.iterator();
                     while (true) {

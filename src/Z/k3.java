@@ -147,30 +147,28 @@ public abstract class k3 {
             j3 j3Var = new j3(u3Var);
             fgVar.a(eg.a, j3Var);
         } catch (Throwable th) {
-            try {
-                g7.a(6, g7.a("DASH download/mux failed", new Object[0]), th);
-                AtomicLong atomicLong2 = r4.a;
-                r4.a(Long.valueOf(p4Var.a), th.getClass().getSimpleName(), th.getMessage());
-                if (z) {
-                    Function0 function0 = new Function0() {
-                        public final Object invoke() {
-                            return k3.a(u3Var, th);
-                        }
-                    };
-                    fgVar.getClass();
-                    fgVar.a(eg.c, function0);
-                } else {
-                    Function0 function02 = new Function0() {
-                        public final Object invoke() {
-                            return k3.b(u3Var, th);
-                        }
-                    };
-                    fgVar.getClass();
-                    fgVar.a(eg.b, function02);
-                }
-            } finally {
-                a(file);
+            g7.a(6, g7.a("DASH download/mux failed", new Object[0]), th);
+            AtomicLong atomicLong2 = r4.a;
+            r4.a(Long.valueOf(p4Var.a), th.getClass().getSimpleName(), th.getMessage());
+            if (z) {
+                Function0 function0 = new Function0() {
+                    public final Object invoke() {
+                        return k3.a(u3Var, th);
+                    }
+                };
+                fgVar.getClass();
+                fgVar.a(eg.c, function0);
+            } else {
+                Function0 function02 = new Function0() {
+                    public final Object invoke() {
+                        return k3.b(u3Var, th);
+                    }
+                };
+                fgVar.getClass();
+                fgVar.a(eg.b, function02);
             }
+        } finally {
+            a(file);
         }
     }
 
@@ -200,7 +198,7 @@ public abstract class k3 {
     public static final Unit a(Function1 function1, int i, int i2, long j, long j2) {
         if (j2 > 0) {
             int i3 = i2 - i;
-            function1.invoke(Integer.valueOf(RangesKt.coerceIn((int) (i3 * (j / j2)), 0, i3) + i));
+            function1.invoke(Integer.valueOf(RangesKt.coerceIn((int) (i3 * ((double) j / j2)), 0, i3) + i));
         }
         return Unit.INSTANCE;
     }
@@ -246,9 +244,13 @@ public abstract class k3 {
                                     return;
                                 }
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(bufferedOutputStream, error);
+                            throw error;
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(bufferedInputStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IllegalStateException(("Unexpected content type: " + lowerCase).toString());
@@ -446,9 +448,13 @@ public abstract class k3 {
                                 Unit unit = Unit.INSTANCE;
                                 contentResolver.update(insert, contentValues2, null, null);
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(bufferedInputStream, error);
+                            throw error;
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(openOutputStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IllegalStateException("MediaStore output stream unavailable".toString());

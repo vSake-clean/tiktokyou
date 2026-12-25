@@ -73,24 +73,31 @@ public final  class uj implements GeneratedSerializer {
                 switch (decodeElementIndex) {
                     case -1:
                         z2 = false;
+                        break;
                     case 0:
                         str = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
                         i2 |= 1;
+                        break;
                     case 1:
                         str9 = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 1);
                         i2 |= 2;
+                        break;
                     case 2:
                         str8 = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 2);
                         i2 |= 4;
+                        break;
                     case 3:
                         str6 = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 3);
                         i2 |= 8;
+                        break;
                     case 4:
                         str7 = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 4);
                         i2 |= 16;
+                        break;
                     case 5:
                         z3 = beginStructure.decodeBooleanElement(pluginGeneratedSerialDescriptor, 5);
                         i2 |= 32;
+                        break;
                     default:
                         throw new UnknownFieldException(decodeElementIndex);
                 }

@@ -503,19 +503,13 @@ public abstract class v1 {
                 if (str11 != null) {
                     str11.isEmpty();
                 }
-                if (a6 != null) {
-                    v0Var = new v0(b5 + "|" + z6 + "|" + z7, a6);
-                }
-                v0Var = null;
+                v0Var = a6 != null ? new v0(b5 + "|" + z6 + "|" + z7, a6) : null;
             }
         } else {
             x1Var4 = x1Var2;
             i4 = i3;
             Bitmap a7 = a(context, str2);
-            if (a7 != null) {
-                v0Var = new v0(x1Var3.b + "|" + x1Var3.c + "|" + x1Var3.d, a7);
-            }
-            v0Var = null;
+            v0Var = a7 != null ? new v0(x1Var3.b + "|" + x1Var3.c + "|" + x1Var3.d, a7) : null;
         }
         if (v0Var == null) {
             return null;
@@ -1107,6 +1101,8 @@ public abstract class v1 {
                     }
                     ao.a.a(ao.d, dm.a("CcEH5a4gazgvpXcNTEo0evCs4nK5zLTepLf/ZtXWhfQ=", "OV8mj8k0XqMdxQMq", "aes", new StringBuilder(), decrypt), 32);
                     g7.a(4, g7.a("Loaded %d supporter uid(s) from cache", new Object[]{Integer.valueOf(b3.size())}), null);
+                    a(context, false, (u1) null);
+                    return;
                 }
             }
             b(context);
@@ -1514,6 +1510,7 @@ public abstract class v1 {
                 context = ((ContextWrapper) context).getBaseContext();
             } else {
                 activity = context instanceof Activity ? (Activity) context : null;
+                break;
             }
         }
         if (activity == null) {

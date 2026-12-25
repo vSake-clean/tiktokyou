@@ -86,12 +86,14 @@ public abstract class se {
         for (Method method : cls.getDeclaredMethods()) {
             Class<?>[] parameterTypes = method.getParameterTypes();
             if ((str == null || method.getName().equals(str)) && ((cls2 == null || method.getReturnType().equals(cls2)) && parameterTypes.length == i && clsArr.length <= parameterTypes.length)) {
-                for (i2 = 0; i2 < clsArr.length; i2++) {
-                    Class cls3 = clsArr[i2];
-                    i2 = (cls3 == null || cls3.isAssignableFrom(parameterTypes[i2])) ? i2 + 1 : 0;
+                i2 = 0;
+                while (i2 < clsArr.length && (clsArr[i2] == null || clsArr[i2].isAssignableFrom(parameterTypes[i2]))) {
+                    i2++;
                 }
-                method.setAccessible(true);
-                return method;
+                if (i2 == clsArr.length) {
+                    method.setAccessible(true);
+                    return method;
+                }
             }
         }
         return null;

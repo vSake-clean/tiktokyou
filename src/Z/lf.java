@@ -27,6 +27,7 @@ class lf extends HookMethod {
                                 arrayList.add((Banner) list.get(i2));
                             }
                         }
+                        continue;
                     }
                 }
                 if (arrayList != null) {

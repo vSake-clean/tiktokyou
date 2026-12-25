@@ -1,5 +1,6 @@
 package com.windukk.mod;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import Z.ei;
 import Z.g7;
 import android.content.Context;
@@ -91,7 +92,9 @@ public final class p0 {
                             if (query.moveToFirst() && (columnIndex = query.getColumnIndex("_display_name")) >= 0) {
                                 str2 = query.getString(columnIndex);
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(query, error);
+                            throw error;
                         }
                     }
                     if (query != null) {

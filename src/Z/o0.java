@@ -42,27 +42,20 @@ public final class o0 {
     }
 
     public final void a(List list, boolean z) {
-        int i;
+        int i = 0;
         Object parent = this.b.getParent();
         View view = parent instanceof View ? (View) parent : null;
         if (view != null) {
             View view2 = view.isLaidOut() ? view : null;
             if (view2 != null) {
                 i = view2.getHeight();
-                this.h = list;
-                this.j = z;
-                b(list, z);
-                if (view != null || i <= 0) {
-                }
-                a(i, view);
-                return;
             }
         }
-        i = 0;
         this.h = list;
         this.j = z;
         b(list, z);
-        if (view != null) {
+        if (view != null && i > 0) {
+            a(i, view);
         }
     }
 

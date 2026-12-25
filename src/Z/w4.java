@@ -128,7 +128,7 @@ public abstract class w4 {
                 if (max <= i) {
                     return bitmap;
                 }
-                float f = i / max;
+                float f = (float) i / max;
                 try {
                     Bitmap createScaledBitmap = Bitmap.createScaledBitmap(bitmap, Math.max(1, Math.round(width * f)), Math.max(1, Math.round(height * f)), true);
                     if (createScaledBitmap != bitmap) {

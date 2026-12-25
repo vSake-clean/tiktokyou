@@ -443,7 +443,7 @@ public abstract class n {
     }
 
     public static void a(View view, m mVar, boolean z) {
-        float floatValue;
+        float floatValue = 1.0f;
         if (ac.a() != null && ac.e().f) {
             if (!mVar.e) {
                 int i2 = ac.e().s;
@@ -453,13 +453,11 @@ public abstract class n {
                     floatValue = (100 - i2) / 100.0f;
                 }
             }
-            floatValue = 1.0f;
         } else {
             Float f2 = (Float) mVar.c.get(view);
             if (f2 != null) {
                 floatValue = f2.floatValue();
             }
-            floatValue = 1.0f;
         }
         if (Math.abs(view.getAlpha() - floatValue) < 0.01f) {
             return;

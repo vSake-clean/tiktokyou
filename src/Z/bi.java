@@ -144,7 +144,7 @@ public final class bi extends View {
                     this.d.fling(0, (int) this.l, 0, (int) (-this.j.getYVelocity()), 0, 0, 0, (this.i - 1) * this.f);
                     int finalY = this.d.getFinalY();
                     this.d.forceFinished(true);
-                    a(Math.round(finalY / this.f));
+                    a(Math.round((float) finalY / this.f));
                 } else {
                     a(this.p + (((int) Math.floor(motionEvent.getY() / this.f)) - 2));
                 }

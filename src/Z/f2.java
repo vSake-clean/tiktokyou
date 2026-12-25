@@ -11,46 +11,32 @@ import java.util.concurrent.ConcurrentHashMap;
 class f2 extends HookMethod {
 
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        Context contextA = null;
-        String str = null;
-        Object objInvoke;
-        BioUserWebSiteComponent bioUserWebSiteComponent = (BioUserWebSiteComponent) hookMethodParam.thisObject;
-        ConcurrentHashMap concurrentHashMap = h2.a;
+        BioUserWebSiteComponent component = (BioUserWebSiteComponent) hookMethodParam.thisObject;
+        Context context;
         try {
-            Object objInvoke2 = se.a(bioUserWebSiteComponent.getClass(), "getContext", new Class[0]).invoke(bioUserWebSiteComponent, null);
-            contextA = objInvoke2 instanceof Context ? (Context) objInvoke2 : Main.getApplicationContext();
+            Object value = se.a(component.getClass(), "getContext", new Class[0]).invoke(component, (Object[]) null);
+            context = value instanceof Context ? (Context) value : Main.getApplicationContext();
         } catch (Throwable th) {
+            context = Main.getApplicationContext();
         }
+        String url = null;
         try {
-            Object obj = t7.b.a(bioUserWebSiteComponent.getClass()).get(bioUserWebSiteComponent);
-            if (obj != null) {
-                Object objInvoke3 = se.a(obj.getClass(), "getBioUrl", new Class[0]).invoke(obj, null);
-                if (objInvoke3 instanceof String) {
-                    str = (String) objInvoke3;
-                    if (h2.a(str, false) == null) {
-                        objInvoke = se.a(obj.getClass(), "getBioSecureUrl", new Class[0]).invoke(obj, null);
-                        if (objInvoke instanceof String) {
-                            str = (String) objInvoke;
-                        }
-                    }
+            Object user = t7.b.a(component.getClass()).get(component);
+            if (user != null) {
+                Object bioUrl = se.a(user.getClass(), "getBioUrl", new Class[0]).invoke(user, (Object[]) null);
+                if (bioUrl instanceof String && h2.a((String) bioUrl, false) != null) {
+                    url = (String) bioUrl;
                 } else {
-                    objInvoke = se.a(obj.getClass(), "getBioSecureUrl", new Class[0]).invoke(obj, null);
-                    if (objInvoke instanceof String) {
-                        str = (String) objInvoke;
+                    Object secureUrl = se.a(user.getClass(), "getBioSecureUrl", new Class[0]).invoke(user, (Object[]) null);
+                    if (secureUrl instanceof String) {
+                        url = (String) secureUrl;
                     }
-                }
-                if (h2.a(contextA, str, false)) {
-                    hookMethodParam.setResult((Object) null);
                 }
             }
-            str = null;
-        } catch (Throwable th2) {
-            String strDecrypt = "Failed to resolve profile bio url";
-            Object obj2 = g7.a;
-            g7.a(6, String.valueOf(strDecrypt), th2);
-            str = null;
+        } catch (Throwable th) {
+            g7.a(6, "Failed to resolve profile bio url", th);
         }
-        if (h2.a(contextA, str, false)) {
+        if (h2.a(context, url, false)) {
             hookMethodParam.setResult((Object) null);
         }
     }

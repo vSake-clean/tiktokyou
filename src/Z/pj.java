@@ -584,7 +584,9 @@ public final class pj {
                         }
                     }
                 }
-                a(wjVar, view2);
+                if (view2 != null) {
+                    a(wjVar, view2);
+                }
             }
         }
     }

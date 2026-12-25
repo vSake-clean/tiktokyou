@@ -205,7 +205,7 @@ public abstract class kg {
     }
 
     public static String a(long j, long j2, String str) {
-        double d2 = j / j2;
+        double d2 = (double) j / j2;
         if (d2 < 100.0d && d2 != Math.rint(d2)) {
             return String.format(Locale.US, "%.1f%s", Double.valueOf(d2), str);
         }

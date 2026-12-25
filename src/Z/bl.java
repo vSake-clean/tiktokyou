@@ -46,7 +46,7 @@ public final class bl extends View {
                 int blue = Color.blue(i) - Color.blue(i4);
                 int i5 = (blue * blue) + (green * green) + (red * red);
                 if (i5 < i2) {
-                    f2 = i3 / 49;
+                    f2 = i3 / 49.0f;
                     i2 = i5;
                 }
                 i3++;

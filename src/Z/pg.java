@@ -219,7 +219,9 @@ public final class pg {
                     Unit unit = Unit.INSTANCE;
                     CloseableKt.closeFinally(open, (Throwable) null);
                     return null;
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(open, error);
+                    throw error;
                 }
             } catch (Throwable th) {
                 g7.a(6, g7.a("Aweme info icon failed", new Object[0]), th);

@@ -38,7 +38,7 @@ public abstract class jn {
     }
 
     public static void a(Activity activity, File file, String str, String str2) {
-        String a;
+        String a = null;
         String str3;
         try {
             ProviderInfo[] providerInfoArr = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 8).providers;
@@ -55,7 +55,9 @@ public abstract class jn {
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
         }
-        a = d3.a("xPOE/FkUQaMbThohAaTPQB2QNlG1Mq1O9HQEp3PpIjc=", "o0ja7wuF9QsEKPiG", "aes", new StringBuilder().append(activity.getPackageName()));
+        if (a == null) {
+            a = d3.a("xPOE/FkUQaMbThohAaTPQB2QNlG1Mq1O9HQEp3PpIjc=", "o0ja7wuF9QsEKPiG", "aes", new StringBuilder().append(activity.getPackageName()));
+        }
         Uri uriForFile = FileProvider.getUriForFile(activity, a, file);
         Intent intent = new Intent("android.intent.action.SEND");
         intent.setType(str);

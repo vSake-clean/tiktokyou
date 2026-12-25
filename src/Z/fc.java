@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.res.ColorStateList;
@@ -622,7 +623,9 @@ public final class fc {
                     open.close();
                 }
                 return bitmapDrawable;
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(open, error);
+                throw error;
             }
         } catch (Throwable th) {
             return null;

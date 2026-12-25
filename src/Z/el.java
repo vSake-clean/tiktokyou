@@ -360,35 +360,27 @@ public abstract class el {
     }
 
     public static void a(Fragment fragment) {
-        for (Fragment fragment2 = fragment; fragment2 != null; fragment2 = fragment2.getParentFragment()) {
-            try {
-                if (fragment2 instanceof DialogFragment) {
-                    ((DialogFragment) fragment2).dismissAllowingStateLoss();
+        try {
+            for (Fragment current = fragment; current != null; current = current.getParentFragment()) {
+                if (current instanceof DialogFragment) {
+                    ((DialogFragment) current).dismissAllowingStateLoss();
                     return;
                 }
-            } catch (Throwable th) {
-                String decrypt = "Comment image panel dismiss error";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                return;
             }
-        }
-        for (Class<?> cls = fragment.getClass(); cls != null && cls != Fragment.class; cls = cls.getSuperclass()) {
-            for (Field field : cls.getDeclaredFields()) {
-                if (DialogFragment.class.isAssignableFrom(field.getType())) {
-                    field.setAccessible(true);
-                    Object obj2;
-                    try {
-                        obj2 = field.get(fragment);
-                    } catch (IllegalAccessException e) {
-                        throw SneakyThrow.sneakyThrow(e);
-                    }
-                    if (obj2 instanceof DialogFragment) {
-                        ((DialogFragment) obj2).dismissAllowingStateLoss();
-                        return;
+            for (Class<?> cls = fragment.getClass(); cls != null && cls != Fragment.class; cls = cls.getSuperclass()) {
+                for (Field field : cls.getDeclaredFields()) {
+                    if (DialogFragment.class.isAssignableFrom(field.getType())) {
+                        field.setAccessible(true);
+                        Object value = field.get(fragment);
+                        if (value instanceof DialogFragment) {
+                            ((DialogFragment) value).dismissAllowingStateLoss();
+                            return;
+                        }
                     }
                 }
             }
+        } catch (Throwable th) {
+            g7.a(6, "Comment image panel dismiss error", th);
         }
     }
 

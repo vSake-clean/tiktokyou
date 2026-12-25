@@ -166,12 +166,14 @@ public final class HiddenApiBypass {
 
     public static Method getDeclaredMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) throws NoSuchMethodException {
         List<Executable> methods = getDeclaredMethods(clazz);
+        candidates:
         for (Executable method : methods) {
             if (method.getName().equals(methodName) && (method instanceof Method)) {
                 Class<?>[] expectedTypes = method.getParameterTypes();
                 if (expectedTypes.length == parameterTypes.length) {
                     for (int i = 0; i < parameterTypes.length; i++) {
-                        if (parameterTypes[i] == expectedTypes[i]) {
+                        if (parameterTypes[i] != expectedTypes[i]) {
+                            continue candidates;
                         }
                     }
                     return (Method) method;
@@ -184,12 +186,14 @@ public final class HiddenApiBypass {
 
     public static Constructor<?> getDeclaredConstructor(Class<?> clazz, Class<?>... parameterTypes) throws NoSuchMethodException {
         List<Executable> methods = getDeclaredMethods(clazz);
+        candidates:
         for (Executable method : methods) {
             if (method instanceof Constructor) {
                 Class<?>[] expectedTypes = method.getParameterTypes();
                 if (expectedTypes.length == parameterTypes.length) {
                     for (int i = 0; i < parameterTypes.length; i++) {
-                        if (parameterTypes[i] == expectedTypes[i]) {
+                        if (parameterTypes[i] != expectedTypes[i]) {
+                            continue candidates;
                         }
                     }
                     return (Constructor) method;

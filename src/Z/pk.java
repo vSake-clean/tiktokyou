@@ -265,38 +265,25 @@ public abstract class pk {
     }
 
     public static void a(final Object obj, String str) {
-        if (str != null) {
-            try {
-                if (!str.isEmpty()) {
-                    g.put(obj, str);
-                }
-            } catch (Throwable th) {
-                String decrypt = "Caption overlay render hook error";
-                Object obj2 = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
+        try {
+            if (str != null && !str.isEmpty()) {
+                g.put(obj, str);
+            }
+            if (!o.getBoolean(obj)) {
                 return;
             }
-        }
-        try {
-            if (o.getBoolean(obj)) {
-                Object invoke;
-                try {
-                    invoke = n.invoke(obj, null);
-                } catch (InvocationTargetException e) {
-                    throw SneakyThrow.sneakyThrow(e);
-                }
-                if ((invoke instanceof View) && h.put((View) invoke, Boolean.TRUE) == null) {
-                    View view = (View) invoke;
-                    view.setOnTouchListener(new sk(view, new Supplier() {
-                        @Override
-                        public final Object get() {
-                            return pk.a(obj);
-                        }
-                    }));
-                }
+            Object invoke = n.invoke(obj, (Object[]) null);
+            if (invoke instanceof View && h.put((View) invoke, Boolean.TRUE) == null) {
+                View view = (View) invoke;
+                view.setOnTouchListener(new sk(view, new Supplier() {
+                    @Override
+                    public final Object get() {
+                        return pk.a(obj);
+                    }
+                }));
             }
-        } catch (IllegalAccessException e) {
-            throw SneakyThrow.sneakyThrow(e);
+        } catch (Throwable th) {
+            g7.a(6, "Caption overlay render hook error", th);
         }
     }
 
@@ -318,6 +305,7 @@ public abstract class pk {
                             break;
                         } catch (Throwable th) {
                             g7.a(6, g7.a("Caption ad skip intake hook error %s", new Object[]{method.getName()}), th);
+                            break;
                         }
                     } else {
                         i2++;
@@ -410,11 +398,9 @@ public abstract class pk {
         try {
             c(str);
         } catch (Throwable th) {
-            try {
-                g7.a(6, g7.a("Caption ad skip load error aid=%s", new Object[]{str}), th);
-            } finally {
-                f.remove(str);
-            }
+            g7.a(6, g7.a("Caption ad skip load error aid=%s", new Object[]{str}), th);
+        } finally {
+            f.remove(str);
         }
     }
 

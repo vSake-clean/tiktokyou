@@ -52,12 +52,14 @@ public final class LSPass {
 
     public static Method getDeclaredMethod(Class<?> clazz, String methodName, Class<?>... parameterTypes) throws NoSuchMethodException {
         List<Method> methods2 = getDeclaredMethods(clazz);
+        candidates:
         for (Method method : methods2) {
             if (method.getName().equals(methodName)) {
                 Class<?>[] expectedTypes = method.getParameterTypes();
                 if (expectedTypes.length == parameterTypes.length) {
                     for (int i = 0; i < parameterTypes.length; i++) {
-                        if (parameterTypes[i] == expectedTypes[i]) {
+                        if (parameterTypes[i] != expectedTypes[i]) {
+                            continue candidates;
                         }
                     }
                     return method;
@@ -70,11 +72,13 @@ public final class LSPass {
 
     public static Constructor<?> getDeclaredConstructor(Class<?> clazz, Class<?>... parameterTypes) throws NoSuchMethodException {
         List<Constructor<?>> constructors2 = getDeclaredConstructors(clazz);
+        candidates:
         for (Constructor<?> constructor : constructors2) {
             Class<?>[] expectedTypes = constructor.getParameterTypes();
             if (expectedTypes.length == parameterTypes.length) {
                 for (int i = 0; i < parameterTypes.length; i++) {
-                    if (parameterTypes[i] == expectedTypes[i]) {
+                    if (parameterTypes[i] != expectedTypes[i]) {
+                        continue candidates;
                     }
                 }
                 return constructor;

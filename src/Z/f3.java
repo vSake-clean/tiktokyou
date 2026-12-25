@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.R;
 import android.app.Activity;
 import android.app.Application;
@@ -149,9 +150,13 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
                 try {
                     fileOutputStream.write(bytes);
                     fileOutputStream.close();
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(fileOutputStream, error);
+                    throw error;
                 }
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(fileOutputStream, error);
+                throw error;
             }
         }
     }
@@ -186,7 +191,9 @@ public final class f3 implements Thread.UncaughtExceptionHandler {
                 try {
                     fileOutputStream.write(Long.toString(System.currentTimeMillis()).getBytes(StandardCharsets.UTF_8));
                     fileOutputStream.close();
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(fileOutputStream, error);
+                    throw error;
                 }
             }
         } catch (Throwable th) {

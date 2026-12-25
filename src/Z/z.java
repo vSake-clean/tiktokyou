@@ -56,6 +56,7 @@ public abstract class z {
         int i = 0;
         for (int i2 = 2; i < i2; i2 = 2) {
             String str = strArr[i];
+            obj = null;
             Object[] enumConstants = cls.getEnumConstants();
             if (enumConstants != null) {
                 int length = enumConstants.length;
@@ -66,7 +67,6 @@ public abstract class z {
                     }
                 }
             }
-            obj = null;
             if (obj == null) {
                 g7.a(6, g7.a("Target type unavailable: %s", new Object[]{str}), null);
             } else {

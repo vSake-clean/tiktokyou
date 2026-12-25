@@ -81,27 +81,35 @@ public final  class BrowserHooks implements GeneratedSerializer {
                 switch (decodeElementIndex) {
                     case -1:
                         z2 = false;
+                        break;
                     case 0:
                         i |= 1;
                         str = beginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
+                        break;
                     case 1:
                         z3 = beginStructure.decodeBooleanElement(pluginGeneratedSerialDescriptor, 1);
                         i |= 2;
+                        break;
                     case 2:
                         str9 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 2, StringSerializer.INSTANCE, str9);
                         i |= 4;
+                        break;
                     case 3:
                         str10 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 3, StringSerializer.INSTANCE, str10);
                         i |= 8;
+                        break;
                     case 4:
                         bool3 = (Boolean) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 4, BooleanSerializer.INSTANCE, bool3);
                         i |= 16;
+                        break;
                     case 5:
                         str11 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 5, StringSerializer.INSTANCE, str11);
                         i |= 32;
+                        break;
                     case 6:
                         str12 = (String) beginStructure.decodeNullableSerializableElement(pluginGeneratedSerialDescriptor, 6, StringSerializer.INSTANCE, str12);
                         i |= 64;
+                        break;
                     default:
                         throw new UnknownFieldException(decodeElementIndex);
                 }

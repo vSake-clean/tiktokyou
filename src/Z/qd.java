@@ -815,15 +815,15 @@ public final class qd {
                 boolean compress = createBitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
                 CloseableKt.closeFinally(fileOutputStream, (Throwable) null);
                 return compress;
-            } finally {
+            } catch (Throwable error) {
+                CloseableKt.closeFinally(fileOutputStream, error);
+                throw error;
             }
         } catch (Throwable th) {
-            try {
-                g7.a(6, g7.a("Failed to write transparent watermark", new Object[0]), th);
-                return false;
-            } finally {
-                createBitmap.recycle();
-            }
+            g7.a(6, g7.a("Failed to write transparent watermark", new Object[0]), th);
+            return false;
+        } finally {
+            createBitmap.recycle();
         }
     }
 

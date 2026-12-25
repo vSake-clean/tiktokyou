@@ -1,5 +1,6 @@
 package Z;
 
+import ni.shikatu.kotlin.io.CloseableKt;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -66,14 +67,12 @@ public abstract class fl {
             a(context, bitmap, a(comment));
             b(context, k7.a("comment_image_saved", "Комментарий сохранён в галерею"));
         } catch (Throwable th) {
-            try {
-                String decrypt = "Comment image save failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
-            } finally {
-                bitmap.recycle();
-            }
+            String decrypt = "Comment image save failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+        } finally {
+            bitmap.recycle();
         }
     }
 
@@ -256,7 +255,9 @@ public abstract class fl {
                             throw new IllegalStateException("PNG encoding failed");
                         }
                         throw new IllegalStateException("MediaStore output stream unavailable");
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(openOutputStream, error);
+                        throw error;
                     }
                 } catch (Throwable th) {
                     contentResolver.delete(insert, null, null);

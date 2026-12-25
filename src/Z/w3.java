@@ -180,9 +180,11 @@ public final class w3 {
                 }
                 String substringBeforeLast$default = StringsKt.substringBeforeLast$default(str2, '.', (String) null, 2, (Object) null);
                 if (substringBeforeLast$default.length() == 32) {
-                    for (i = 0; i < substringBeforeLast$default.length(); i++) {
-                        char charAt = substringBeforeLast$default.charAt(i);
-                        i = (Character.isDigit(charAt) || ('a' <= charAt && charAt < 'g') || ('A' <= charAt && charAt < 'G')) ? i + 1 : 0;
+                    for (int j = 0; j < substringBeforeLast$default.length(); j++) {
+                        char charAt = substringBeforeLast$default.charAt(j);
+                        if (!Character.isDigit(charAt) && !('a' <= charAt && charAt < 'g') && !('A' <= charAt && charAt < 'G')) {
+                            return false;
+                        }
                     }
                     return true;
                 }

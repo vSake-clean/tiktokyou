@@ -314,10 +314,7 @@ public final class xm {
                 }
                 if (str2 != null) {
                     Object invoke = a4.invoke(obj, 0, null, null, 1, valueOf, str2, 20, null);
-                    if (invoke != null) {
-                        a2 = a(invoke);
-                    }
-                    a2 = null;
+                    a2 = invoke != null ? a(invoke) : null;
                 } else {
                     throw new IllegalStateException("Required value was null.".toString());
                 }
@@ -334,10 +331,7 @@ public final class xm {
                 }
                 if (str3 != null) {
                     Object invoke2 = a5.invoke(obj2, 0, 0, valueOf2, str3, 20);
-                    if (invoke2 != null) {
-                        a2 = a(invoke2);
-                    }
-                    a2 = null;
+                    a2 = invoke2 != null ? a(invoke2) : null;
                 } else {
                     throw new IllegalStateException("Required value was null.".toString());
                 }

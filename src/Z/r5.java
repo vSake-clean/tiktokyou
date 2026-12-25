@@ -9,27 +9,12 @@ import java.util.Map;
 /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class r5 extends HookMethod {
     public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
-        Aweme aweme;
-        Boolean bool;
-        Object[] objArr = hookMethodParam.args;
-        Map map = FontHooks.a;
-        if (objArr.length >= 2) {
-            Object obj = objArr[1];
-            if (obj instanceof Aweme) {
-                aweme = (Aweme) obj;
-                Object obj2 = hookMethodParam.thisObject;
-                boolean z = obj2 == null && (bool = (Boolean) FontHooks.a.get(obj2)) != null && bool.booleanValue();
-                if (aweme == null && m5.a(aweme, z)) {
-                    hookMethodParam.setResult((Object) null);
-                    return;
-                }
-            }
-        }
-        aweme = null;
-        Object obj22 = hookMethodParam.thisObject;
-        if (obj22 == null) {
-        }
-        if (aweme == null) {
+        Object[] args = hookMethodParam.args;
+        Aweme aweme = args.length >= 2 && args[1] instanceof Aweme ? (Aweme) args[1] : null;
+        Object self = hookMethodParam.thisObject;
+        Boolean marked = self != null ? (Boolean) FontHooks.a.get(self) : null;
+        if (aweme != null && m5.a(aweme, marked != null && marked.booleanValue())) {
+            hookMethodParam.setResult((Object) null);
         }
     }
 }

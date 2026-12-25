@@ -173,12 +173,16 @@ public abstract class t {
                             return sVar2;
                         }
                     }
-                } finally {
+                } catch (Throwable error) {
+                    CloseableKt.closeFinally(byteStream, error);
+                    throw error;
                 }
             } else {
                 throw new IOException("Response too large: " + contentLength);
             }
-        } finally {
+        } catch (Throwable error) {
+            CloseableKt.closeFinally(execute, error);
+            throw error;
         }
     }
 

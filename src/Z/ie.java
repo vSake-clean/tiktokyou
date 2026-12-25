@@ -96,30 +96,28 @@ public abstract class ie {
             fgVar.getClass();
             fgVar.a(eg.a, heVar);
         } catch (Throwable th) {
-            try {
-                g7.a(6, g7.a("Direct progressive download failed", new Object[0]), th);
-                AtomicLong atomicLong2 = r4.a;
-                r4.a(Long.valueOf(p4Var.a), th.getClass().getSimpleName(), th.getMessage());
-                if (z) {
-                    Function0 function0 = new Function0() {
-                        public final Object invoke() {
-                            return ie.a(t3Var, th);
-                        }
-                    };
-                    fgVar.getClass();
-                    fgVar.a(eg.c, function0);
-                } else {
-                    Function0 function02 = new Function0() {
-                        public final Object invoke() {
-                            return ie.b(t3Var, th);
-                        }
-                    };
-                    fgVar.getClass();
-                    fgVar.a(eg.b, function02);
-                }
-            } finally {
-                a(file);
+            g7.a(6, g7.a("Direct progressive download failed", new Object[0]), th);
+            AtomicLong atomicLong2 = r4.a;
+            r4.a(Long.valueOf(p4Var.a), th.getClass().getSimpleName(), th.getMessage());
+            if (z) {
+                Function0 function0 = new Function0() {
+                    public final Object invoke() {
+                        return ie.a(t3Var, th);
+                    }
+                };
+                fgVar.getClass();
+                fgVar.a(eg.c, function0);
+            } else {
+                Function0 function02 = new Function0() {
+                    public final Object invoke() {
+                        return ie.b(t3Var, th);
+                    }
+                };
+                fgVar.getClass();
+                fgVar.a(eg.b, function02);
             }
+        } finally {
+            a(file);
         }
     }
 
@@ -237,7 +235,7 @@ public abstract class ie {
                                     long j4 = j2;
                                     j3 += read;
                                     if (longValue > j4) {
-                                        geVar.invoke(Integer.valueOf(RangesKt.coerceIn((int) ((j3 / longValue) * 99.0d), 0, 99)));
+                                        geVar.invoke(Integer.valueOf(RangesKt.coerceIn((int) (((double) j3 / longValue) * 99.0d), 0, 99)));
                                     }
                                     j2 = j4;
                                 } else {
@@ -247,9 +245,13 @@ public abstract class ie {
                                     return contentLengthLong;
                                 }
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(bufferedOutputStream, error);
+                            throw error;
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(bufferedInputStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IllegalStateException(("Unexpected content type: " + lowerCase).toString());
@@ -384,9 +386,13 @@ public abstract class ie {
                                 Unit unit = Unit.INSTANCE;
                                 contentResolver.update(insert, contentValues2, null, null);
                             }
-                        } finally {
+                        } catch (Throwable error) {
+                            CloseableKt.closeFinally(bufferedInputStream, error);
+                            throw error;
                         }
-                    } finally {
+                    } catch (Throwable error) {
+                        CloseableKt.closeFinally(openOutputStream, error);
+                        throw error;
                     }
                 } else {
                     throw new IllegalStateException("MediaStore output stream unavailable".toString());

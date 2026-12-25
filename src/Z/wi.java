@@ -475,16 +475,17 @@ public abstract class wi {
         float y = (imageView.getY() - a2) - linearLayout.getHeight();
         float y2 = imageView.getY() + imageView.getHeight() + a2;
         float c2 = hi.c(activity);
-        if (y < c2) {
+        boolean above = y >= c2;
+        if (!above) {
             y = y2;
         }
         linearLayout.setY(y);
         linearLayout.setPivotX(z ? linearLayout.getWidth() : 0.0f);
-        linearLayout.setPivotY(y >= c2 ? linearLayout.getHeight() : 0.0f);
+        linearLayout.setPivotY(above ? linearLayout.getHeight() : 0.0f);
         linearLayout.setScaleX(0.9f);
         linearLayout.setScaleY(0.9f);
         linearLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(160L).start();
-        boolean z2 = y >= c2;
+        boolean z2 = above;
         int childCount = linearLayout.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = linearLayout.getChildAt(i2);

@@ -180,6 +180,7 @@ public class af extends BaseActivity {
                         lowerCase2 = a2.trim().toLowerCase(Locale.getDefault());
                     }
                     if (!lowerCase2.contains(lowerCase) && !teVar.c.trim().toLowerCase(Locale.getDefault()).contains(lowerCase)) {
+                        continue;
                     }
                 }
                 String a3 = k7.a(teVar.b, teVar.c);

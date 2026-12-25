@@ -147,19 +147,17 @@ public final class SettingsHooks {
                 }
             });
         } catch (Throwable th) {
-            try {
-                String decrypt = "Log archive for sharing failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                this.a.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        SettingsHooks.this.c(th);
-                    }
-                });
-            } finally {
-                c.set(false);
-            }
+            String decrypt = "Log archive for sharing failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            this.a.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.this.c(th);
+                }
+            });
+        } finally {
+            c.set(false);
         }
     }
 
@@ -226,19 +224,17 @@ public final class SettingsHooks {
                 }
             });
         } catch (Throwable th) {
-            try {
-                String decrypt = "Log export failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                this.a.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        SettingsHooks.this.b(th);
-                    }
-                });
-            } finally {
-                c.set(false);
-            }
+            String decrypt = "Log export failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            this.a.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.this.b(th);
+                }
+            });
+        } finally {
+            c.set(false);
         }
     }
 
@@ -252,19 +248,17 @@ public final class SettingsHooks {
                 }
             });
         } catch (Throwable th) {
-            try {
-                String decrypt = "Heap dump export failed";
-                Object obj = g7.a;
-                g7.a(6, String.valueOf(decrypt), th);
-                this.a.runOnUiThread(new Runnable() {
-                    @Override
-                    public final void run() {
-                        SettingsHooks.this.a(th);
-                    }
-                });
-            } finally {
-                b.set(false);
-            }
+            String decrypt = "Heap dump export failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            this.a.runOnUiThread(new Runnable() {
+                @Override
+                public final void run() {
+                    SettingsHooks.this.a(th);
+                }
+            });
+        } finally {
+            b.set(false);
         }
     }
 
