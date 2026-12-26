@@ -1,17 +1,17 @@
 package Z;
+
+import java.io.IOException;
+import android.net.Uri;
 import java.util.concurrent.ConcurrentHashMap;
+import ni.shikatu.kotlin.TuplesKt;
+import ni.shikatu.kotlin.collections.MapsKt;
+import ni.shikatu.kotlin.ranges.RangesKt;
+import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.JsonElement;
 import ni.shikatu.kotlinx.serialization.json.JsonElementKt;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 import ni.shikatu.kotlinx.serialization.json.JsonPrimitive;
 
-import android.net.Uri;
-import ni.shikatu.kotlin.TuplesKt;
-import ni.shikatu.kotlin.collections.MapsKt;
-import ni.shikatu.kotlin.ranges.RangesKt;
-import ni.shikatu.kotlin.text.StringsKt;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class hm {
     public static final hm a;
     public static final ConcurrentHashMap b;
@@ -23,7 +23,7 @@ public final class hm {
         c = new ConcurrentHashMap();
     }
 
-    public static im a(String str) {
+    public static im a(String str) throws IOException {
         String string;
         Integer numValueOf = null;
         Integer numValueOf2;
@@ -43,7 +43,7 @@ public final class hm {
         int iIndexOf$default;
         int iIndexOf;
         String str2 = "aes";
-        String strA = t.a(dm.a("DaGpmJBuKcOigmiQW7KHOqRn+VVMsgwn3bKT1m1DeMG9ar4KJGGfrOiU/Kx2vjTx", "9gKHkGRK39R0Cp3T", "aes", new StringBuilder(), Uri.encode(str)), "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36", null, 4194304, MapsKt.mapOf(TuplesKt.to("Accept-Language", "en-US,en;q=0.9"))).a();
+        String strA = t.a(new StringBuilder().append("https://www.tiktok.com/@").append(Uri.encode(str)).toString(), "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36", null, 4194304, MapsKt.mapOf(TuplesKt.to("Accept-Language", "en-US,en;q=0.9"))).a();
         if (strA == null) {
             return null;
         }

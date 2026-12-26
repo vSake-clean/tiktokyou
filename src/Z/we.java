@@ -19,8 +19,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class we {
     public static Bitmap a(Context context, String str) {
         try {
@@ -51,12 +49,12 @@ public abstract class we {
         }
         String str2 = teVar.d;
         Bitmap bitmap = null;
-        Bitmap a = af$$ExternalSyntheticBackport0.m(str2) ? null : a(baseActivity, "mod_icons/flags_new/ic_flag_" + str2.toLowerCase(Locale.ROOT) + ".png");
+        Bitmap a = StringUtils.isBlank(str2) ? null : a(baseActivity, "mod_icons/flags_new/ic_flag_" + str2.toLowerCase(Locale.ROOT) + ".png");
         if (a != null) {
             bitmap = a;
         } else {
             String str3 = teVar.b;
-            if (!af$$ExternalSyntheticBackport0.m(str3)) {
+            if (!StringUtils.isBlank(str3)) {
                 switch (str3.hashCode()) {
                     case -1990164040:
                         if (str3.equals("region_usa")) {
@@ -112,7 +110,7 @@ public abstract class we {
                         break;
                 }
                 if (str != null) {
-                    bitmap = a(baseActivity, io.a("PHVCVKoNX9WLDPQJkfcUvuuUREK7p7yQLr3PPCoJYFA=", "RLuNsHvIy6xKFxFw", "aes", new StringBuilder(), str).append(".png").toString());
+                    bitmap = a(baseActivity, new StringBuilder().append("mod_icons/").append(str).append(".png").toString());
                 }
             }
         }

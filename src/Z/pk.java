@@ -3,18 +3,27 @@ package Z;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
-import android.widget.Toast;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.ss.android.ugc.aweme.feed.model.CaptionItemModel;
+import com.ss.android.ugc.aweme.feed.model.CaptionModel;
 import com.ss.android.ugc.aweme.feed.model.Video;
 import com.windukk.hook.HookBridge;
-import com.windukk.mod.Main;
+import com.windukk.stable.RemoteConfig;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -22,26 +31,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.function.Supplier;
-import java.util.List;
-import com.ss.android.ugc.aweme.feed.model.CaptionItemModel;
-import com.ss.android.ugc.aweme.feed.model.CaptionModel;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class pk {
-    public static String i;
+    public static volatile String i;
     public static long j;
     public static Method l;
     public static Method m;
     public static Method n;
     public static Field o;
-    public static volatile int q;
     public static final Handler a = new Handler(Looper.getMainLooper());
     public static final ExecutorService b = Executors.newSingleThreadExecutor(new ThreadFactory() {
         @Override
@@ -122,9 +119,55 @@ public abstract class pk {
             Class cls = Long.TYPE;
             HookBridge.hookMethod(v9Var.a(a2, String.class, cls, cls), new kk());
             b();
-            a();
+            if (RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
+                a();
+            }
         } catch (Throwable th) {
             String decrypt = "Caption ad skip hook error";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+        }
+    }
+
+    public static synchronized void d() {
+        synchronized (pk.class) {
+            ac a2 = ac.a();
+            List asList = Arrays.asList(o7.a);
+            pp ppVar = qs.a;
+            List list = qs.a.a().e;
+            if (list != null) {
+                asList = list;
+            }
+            LinkedHashSet linkedHashSet = new LinkedHashSet(asList);
+            if (a2 != null) {
+                bc e2 = ac.e();
+                if (e2.U == null) {
+                    e2.U = new LinkedHashSet();
+                }
+                LinkedHashSet linkedHashSet2 = e2.U;
+                linkedHashSet.addAll(linkedHashSet2);
+            }
+            if (p.length == linkedHashSet.size() && linkedHashSet.containsAll(Arrays.asList(p))) {
+                return;
+            }
+            p = (String[]) linkedHashSet.toArray(new String[0]);
+        }
+    }
+
+    public static void a() {
+        try {
+            Class a2 = com.windukk.mod.h.a.a();
+            n = com.windukk.mod.h.c.a(a2, new Class[0]);
+            o = com.windukk.mod.h.d.a(a2);
+            String str = com.windukk.mod.h.b.c[0];
+            for (Method method : a2.getDeclaredMethods()) {
+                Class<?>[] parameterTypes = method.getParameterTypes();
+                if (str.equals(method.getName()) && parameterTypes.length == 4 && parameterTypes[0] == String.class && parameterTypes[2] == String.class) {
+                    HookBridge.hookMethod(method, new mk());
+                }
+            }
+        } catch (Throwable th) {
+            String decrypt = "Caption overlay hook error";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
         }
@@ -148,22 +191,29 @@ public abstract class pk {
         }
     }
 
-    public static void a() {
+    public static void a(final Object obj, String str) {
+        if (!RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
+            return;
+        }
         try {
-            Class a2 = com.windukk.mod.h.a.a();
-            n = com.windukk.mod.h.c.a(a2, new Class[0]);
-            o = com.windukk.mod.h.d.a(a2);
-            String str = com.windukk.mod.h.b.c[0];
-            for (Method method : a2.getDeclaredMethods()) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (str.equals(method.getName()) && parameterTypes.length == 4 && parameterTypes[0] == String.class && parameterTypes[2] == String.class) {
-                    HookBridge.hookMethod(method, new mk());
-                }
+            if (str != null && !str.isEmpty()) {
+                g.put(obj, str);
+            }
+            if (!o.getBoolean(obj)) {
+                return;
+            }
+            Object invoke = n.invoke(obj, (Object[]) null);
+            if (invoke instanceof View && h.put((View) invoke, Boolean.TRUE) == null) {
+                View view = (View) invoke;
+                view.setOnTouchListener(new sk(view, new Supplier() {
+                    @Override
+                    public final Object get() {
+                        return pk.a(obj);
+                    }
+                }));
             }
         } catch (Throwable th) {
-            String decrypt = "Caption overlay hook error";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(decrypt), th);
+            g7.a(6, "Caption overlay render hook error", th);
         }
     }
 
@@ -264,29 +314,6 @@ public abstract class pk {
         c.put(aid, a(wk.b(body)));
     }
 
-    public static void a(final Object obj, String str) {
-        try {
-            if (str != null && !str.isEmpty()) {
-                g.put(obj, str);
-            }
-            if (!o.getBoolean(obj)) {
-                return;
-            }
-            Object invoke = n.invoke(obj, (Object[]) null);
-            if (invoke instanceof View && h.put((View) invoke, Boolean.TRUE) == null) {
-                View view = (View) invoke;
-                view.setOnTouchListener(new sk(view, new Supplier() {
-                    @Override
-                    public final Object get() {
-                        return pk.a(obj);
-                    }
-                }));
-            }
-        } catch (Throwable th) {
-            g7.a(6, "Caption overlay render hook error", th);
-        }
-    }
-
     public static void b() {
         lk lkVar = new lk();
         for (Method method : com.windukk.mod.t.a.a().getDeclaredMethods()) {
@@ -319,28 +346,38 @@ public abstract class pk {
         return (String) g.get(obj);
     }
 
-    public static void a(Video video) {
+    public static void a(Video video, String str) {
         if (video == null) {
             return;
         }
         try {
             String aid = video.getAid();
-            if (aid != null && !aid.isEmpty()) {
-                d.put(aid, video);
-                if (ac.a() == null || !ac.e().d || c.containsKey(aid)) {
-                    return;
-                }
-                d(aid);
+            if (aid != null && !aid.isEmpty() && !"null_aweme_id".equals(aid)) {
+                str = aid;
+            }
+            if (str == null || str.isEmpty()) {
+                return;
+            }
+            if (RemoteConfig.isFeatureEnabled("audio_banner_skip")) {
+                qo.c.put(str, video);
+            }
+            if (!RemoteConfig.isFeatureEnabled("caption_ad_skip")) {
+                return;
+            }
+            d.put(str, video);
+            if (ac.a() != null && ac.e().d && !c.containsKey(str)) {
+                d(str);
             }
         } catch (Throwable th) {
         }
     }
 
     public static synchronized void a(long j2, final long j3, String str) {
+        final String str2 = str;
         synchronized (pk.class) {
-            if (!str.isEmpty() && j3 > 0) {
-                if (!str.equals(i)) {
-                    i = str;
+            if (!str2.isEmpty() && j3 > 0) {
+                if (!str2.equals(i)) {
+                    i = str2;
                     k.clear();
                 } else {
                     long j4 = j2 + 1500;
@@ -350,13 +387,15 @@ public abstract class pk {
                     }
                 }
                 j = j2;
-                ok okVar = (ok) c.get(str);
+                final ok okVar = (ok) c.get(str2);
                 if (okVar == null) {
-                    d(str);
+                    d(str2);
                     return;
                 }
-                if (okVar.c != q) {
-                    b(str, okVar);
+                if (okVar.c != p) {
+                    k.clear();
+                    b(str2, okVar);
+                    return;
                 }
                 ArrayList arrayList = okVar.b;
                 int i2 = 0;
@@ -372,7 +411,7 @@ public abstract class pk {
                         a.post(new Runnable() {
                             @Override
                             public final void run() {
-                                pk.a(j6, j3);
+                                pk.a(str2, okVar, j6, j3);
                             }
                         });
                         break;
@@ -391,6 +430,31 @@ public abstract class pk {
                     pk.a(str, okVar);
                 }
             });
+        }
+    }
+
+    public static void a(String str, ok okVar, long j2, long j3) {
+        if (RemoteConfig.isFeatureEnabled("caption_ad_skip") && ac.a() != null && ac.e().d) {
+            d();
+            if (p.length > 0 && str.equals(i) && okVar.c == p) {
+                try {
+                    Object invoke = m.invoke(null, null);
+                    if (invoke == null) {
+                        return;
+                    }
+                    Object invoke2 = com.windukk.mod.t.d.a(invoke.getClass(), new Class[0]).invoke(invoke, null);
+                    if (Math.abs((invoke2 instanceof Number ? ((Number) invoke2).longValue() : 0L) - j3) > 1000) {
+                        return;
+                    }
+                    com.windukk.mod.t.c.a(invoke.getClass(), Float.TYPE).invoke(invoke, Float.valueOf(Math.min(100.0f, (((float) j2) * 100.0f) / ((float) j3))));
+                    kt ktVar = kt.l;
+                    jt.b(str);
+                } catch (Throwable th) {
+                    String decrypt = "Caption ad skip seek error";
+                    Object obj = g7.a;
+                    g7.a(6, String.valueOf(decrypt), th);
+                }
+            }
         }
     }
 
@@ -413,36 +477,17 @@ public abstract class pk {
     }
 
     public static ok a(wk wkVar) {
-        int i2 = q;
-        ArrayList a2 = n7.a(wkVar, p);
+        String[] strArr = p;
+        ArrayList a2 = n7.a(wkVar, strArr);
         int size = a2.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = a2.get(i3);
-            i3++;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a2.get(i2);
+            i2++;
             long[] jArr = (long[]) obj;
             long j2 = jArr[0];
             long j3 = jArr[1];
         }
-        return new ok(wkVar, a2, i2);
-    }
-
-    public static void a(long j2, long j3) {
-        try {
-            Object invoke = m.invoke(null, null);
-            if (invoke == null) {
-                return;
-            }
-            Object invoke2 = com.windukk.mod.t.d.a(invoke.getClass(), new Class[0]).invoke(invoke, null);
-            if (Math.abs((invoke2 instanceof Number ? ((Number) invoke2).longValue() : 0L) - j3) > 1000) {
-                return;
-            }
-            com.windukk.mod.t.c.a(invoke.getClass(), Float.TYPE).invoke(invoke, Float.valueOf(Math.min(100.0f, (((float) j2) * 100.0f) / ((float) j3))));
-            Toast.makeText(Main.getApplicationContext(), k7.a("caption_ad_skipped"), 0).show();
-        } catch (Throwable th) {
-            String decrypt = "Caption ad skip seek error";
-            Object obj = g7.a;
-            g7.a(6, String.valueOf(decrypt), th);
-        }
+        return new ok(wkVar, a2, strArr);
     }
 }

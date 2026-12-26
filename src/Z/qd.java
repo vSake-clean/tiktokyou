@@ -8,9 +8,13 @@ import com.ss.android.ugc.aweme.feed.model.PhotoModeImageInfo;
 import com.ss.android.ugc.aweme.feed.model.PhotoModeImageUrlModel;
 import com.windukk.hook.HookBridge;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -23,6 +27,7 @@ import java.util.function.Supplier;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
+import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.io.CloseableKt;
@@ -30,13 +35,6 @@ import ni.shikatu.kotlin.io.FilesKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import java.lang.reflect.InvocationTargetException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import ni.shikatu.kotlin.collections.ArraysKt;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class qd {
     public static final qd a = new qd();
     public static final ThreadLocal b = ThreadLocal.withInitial(new Supplier() {
@@ -111,38 +109,23 @@ public final class qd {
         return null;
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = v8.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.1HeJ");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1Xpa");
         String str = v8.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$after$1());
     }
 
-    public static void c() {
+    public static void c() throws ReflectiveOperationException {
         v9 v9Var = ba.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.18vq");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1IWY");
         String str = ba.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$before$1());
     }
 
-    public static void d() {
+    public static void d() throws ReflectiveOperationException {
         v9 v9Var = ca.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.18pR");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1MX4");
         String str = ca.a.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$after$2());
     }
@@ -156,14 +139,9 @@ public final class qd {
         HookBridge.hookAllMethods(Aweme.class, str3, new qd$after$5());
     }
 
-    public static void f() {
+    public static void f() throws ReflectiveOperationException {
         e9 e9Var = eb.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.1Xep");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1Y3B");
         String str = eb.b.c[0];
         HookBridge.hookAllMethods(cls, str, new qd$before$2());
     }
@@ -327,22 +305,12 @@ public final class qd {
         m = a10;
     }
 
-    public static void m() throws NoSuchFieldException {
+    public static void m() throws ReflectiveOperationException {
         e9 e9Var = eb.a;
-        Field a2;
-        try {
-            a2 = eb.a.a(Class.forName("X.1Xep"));
-        } catch (ReflectiveOperationException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Field a2 = eb.a.a(Class.forName("X.1Y3B"));
         n = a2;
         e9 e9Var2 = tb.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.ss.android.ugc.aweme.services.watermark.WaterMarkBuilder");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("com.ss.android.ugc.aweme.services.watermark.WaterMarkBuilder");
         Field a3 = tb.a.a(cls);
         o = a3;
         Field a4 = tb.b.a(cls);
@@ -654,7 +622,7 @@ public final class qd {
         if (bitmap == null) {
             return false;
         }
-        File temp = new File(file.getParentFile(), d3.a("h6xUvOb//wHlghZyijEPpiUnpxApEne1Czh7JPfQwSw=", "bbgT1DYeJKGSWlrZ", "aes", new StringBuilder().append(file.getName())));
+        File temp = new File(file.getParentFile(), new StringBuilder().append(file.getName()).append(".conv.tmp").toString());
         boolean converted = false;
         try {
             FileOutputStream output = new FileOutputStream(temp);
@@ -796,7 +764,7 @@ public final class qd {
             FilesKt.copyTo$default(file, file2, true, 0, 4, (Object) null);
             return true;
         } catch (Throwable th) {
-            g7.a(6, g7.a(dm.a("vmDsqhxjHVH5SsICxFCjjYgSKoi7LrYBz1Q/eZ5yQyA=", "Eo0Alx0Ijv25vFAb", "aes", io.a("Jssgi2Gi4zx3j++fMUPd0H9FHS8N5aw7qFDOOomqoj8=", "HhLutK6dd6sfEccN", "aes", new StringBuilder(), str), str2), new Object[0]), th);
+            g7.a(6, g7.a(new StringBuilder().append("Failed to copy ").append(str).append(" -> ").append(str2).toString(), new Object[0]), th);
             return false;
         }
     }

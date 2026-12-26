@@ -1,28 +1,30 @@
 #!/usr/bin/env python3
-"""Generate every SakeTok logo and launcher icon file from src/branding/saketok_logo.png.
+"""Generate every SakeTok logo and launcher icon file from src/branding.
 
-The source is the purple-to-pink note on a transparent background. The script traces
-its outline into vector path data (marching squares, then Douglas-Peucker) and writes:
+Sources: saketok_mark.svg / .png (the logo since v1.2: an S that is a music note, white on transparent; the .png
+is the .svg rendered at 2048 px) and saketok_logo.png (the older purple-to-pink note, still offered as an option).
+The script traces their outlines into vector path data (marching squares, then Douglas-Peucker) and writes:
 
   mod UI (src/assets)
-    mod_icons/ic_hub_logo_bg.png, ic_hub_logo_fg.png   settings header, circle style: white disc + note
-    mod_icons/ic_hub_logo_note.png                      settings header: note alone (outline added at runtime)
-    mod_icons/ic_startup_logo.png, ic_mod_logo.png      startup dialog / small logo
-    mod_icons/ic_saketok.png                            default accent chip (white, 96 px)
-    ic_mod_logo_status.png                              notification small icon (white)
+    mod_icons/ic_hub_tile.png, ic_hub_mark.png, ic_hub_neon.png   settings header: app tile, plain mark, neon mark
+    mod_icons/ic_hub_logo_note.png, ic_hub_logo_bg.png, _fg.png   settings header: the older note, two styles
+    mod_icons/ic_startup_logo.png, ic_mod_logo.png                startup dialog / small logo
+    mod_icons/ic_saketok.png                                      default accent chip (white, 96 px)
+    ic_mod_logo_status.png                                        notification small icon (white)
   TikTok settings row (src/res/drawable)
-    ttmod_settings_icon.png                             grey note, 36 px
+    ttmod_settings_icon.png and .xml (src/res_compiled)           grey mark
   launcher icons
-    default application icon  res/a/apn.xml, res/a/apo.xml, res/h/ic_launcher_monochrome.xml
-                              (dark background, gradient note)        -> src/res_compiled
-    "TikTok"   cheese slot    original TikTok icon from the vanilla APK -> src/res_compiled
-    "White"    parody slot    white background, gradient note           -> src/res_compiled
-    "Mono"     nostalgic slot white background, black note              -> src/res_compiled
-    "Purple"   graffiti slot  purple waves, white note (PNG layers)     -> src/res/drawable
+    "SakeTok"  default        res/a/apn.xml, res/a/apo.xml, res/h/ic_launcher_monochrome.xml
+                              (violet-to-pink gradient, white mark)       -> src/res_compiled
+    "TikTok"   cheese slot    original TikTok icon from the vanilla APK   -> src/res_compiled
+    "Neon"     metal slot     black, white mark with violet and pink edge -> src/res/drawable
+    "White"    parody slot    white background, gradient mark             -> src/res_compiled
+    "Black & white" nostalgic slot   white background, black mark         -> src/res_compiled
+    "Old logo" graffiti slot  purple waves, the older note in white       -> src/res/drawable
 
 Compiled XML goes to src/res_compiled/<path inside the APK>; tools/patch_apk.py copies those
-files over the APK entries of the same name. The gradient of the vector note is a clip-path
-filled with narrow colour stripes, because an inline <gradient> would need a new resource id.
+files over the APK entries of the same name. Gradients in vector icons are narrow colour stripes,
+because an inline <gradient> would need a new resource id.
 
 Usage: python3 tools/make_icons.py [--vanilla <vanilla.apk>] [--preview out.png]
 """
@@ -32,27 +34,37 @@ import pathlib
 import sys
 import zipfile
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 PROJECT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT / "tools"))
 import axml  # noqa: E402
 
-SRC = PROJECT / "src" / "branding" / "saketok_logo.png"
+NOTE = PROJECT / "src" / "branding" / "saketok_logo.png"
+MARK = PROJECT / "src" / "branding" / "saketok_mark.png"
 ASSETS = PROJECT / "src" / "assets"
 RES = PROJECT / "src" / "res" / "drawable"
 COMPILED = PROJECT / "src" / "res_compiled"
 
-DARK_BG = 0xFF140F1F
+# violet, magenta, pink: top left to bottom right
+BRAND = [(0.0, (0x5A, 0x1B, 0xFF)), (0.48, (0xB3, 0x1B, 0xF0)), (1.0, (0xFF, 0x4C, 0x86))]
+ON_WHITE = [(0.0, (0x6A, 0x24, 0xFF)), (0.5, (0xC0, 0x20, 0xF0)), (1.0, (0xFF, 0x4F, 0x8B))]
+SHADOW = (0x2A, 0x00, 0x70)
+NEON_BG = (0x0E, 0x0A, 0x17, 255)
+NEON = ((0x7C, 0x2B, 0xFF, 255), (0xFF, 0x3D, 0x92, 255))
+# launcher icons: height of the mark in the 108 dp canvas (72 dp of it are visible)
+MARK_DP = 48
+# the settings row draws it at a fixed size
+ROW_ICON = 36
 WHITE = 0xFFFFFFFF
 BLACK = 0xFF121212
 
 
 # --- source logo ---------------------------------------------------------------------------
 
-def load_logo():
-    """The note (RGBA, transparent background), cropped to its bounding box."""
-    im = Image.open(SRC).convert("RGBA")
+def load_logo(path):
+    """A logo (RGBA, transparent background), cropped to its bounding box."""
+    im = Image.open(path).convert("RGBA")
     return im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
 
 
@@ -158,29 +170,6 @@ def note_loops(logo, height, center):
 
 # --- colours -------------------------------------------------------------------------------
 
-def gradient_stops(logo, bins=24):
-    """Average colour of the logo along its bottom-left -> top-right diagonal."""
-    w, h = logo.size
-    acc = [[0, 0, 0, 0] for _ in range(bins)]
-    px = logo.load()
-    for y in range(0, h, 2):
-        for x in range(0, w, 2):
-            r, g, b, a = px[x, y]
-            if a < 250:
-                continue
-            t = (x / w + (1 - y / h)) / 2
-            i = min(bins - 1, int(t * bins))
-            acc[i][0] += r
-            acc[i][1] += g
-            acc[i][2] += b
-            acc[i][3] += 1
-    stops = []
-    for i, (r, g, b, n) in enumerate(acc):
-        if n:
-            stops.append(((i + 0.5) / bins, (r / n, g / n, b / n)))
-    return stops
-
-
 def color_at(stops, t):
     if t <= stops[0][0]:
         return stops[0][1]
@@ -202,28 +191,41 @@ def solid(color):
     return axml.build(axml.vector(108, 108, [axml.path(color, "M0,0H108V108H0Z")]))
 
 
-def note_vector(loops, color=None, stops=None, stripes=40):
-    d = path_data(loops)
-    if stops is None:
-        return axml.build(axml.vector(108, 108, [axml.path(color, d)]))
-    xs = [x for l in loops for x, _ in l]
-    ys = [y for l in loops for _, y in l]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    # t = position along bottom-left -> top-right, same as gradient_stops
-    children = [axml.clip_path(d)]
-    for i in range(stripes):
-        t0, t1 = i / stripes, min(1.0, (i + 1.6) / stripes)
+def shape(loops, color):
+    return axml.path(color, path_data(loops))
+
+
+def stripes(stops, x0, y0, x1, y1, count):
+    """Colour stripes across a box, from its top left to its bottom right corner; each overlaps the next."""
+    out = []
+    w, h = x1 - x0, y1 - y0
+    for i in range(count):
+        t0, t1 = i / count, min(1.0, (i + 1.6) / count)
         poly = []
         for t in (t0, t1):
-            # line of constant t: (x - x0)/(x1 - x0) + (y1 - y)/(y1 - y0) = 2t
-            pts = []
-            for x in (x0 - 2, x1 + 2):
-                u = 2 * t - (x - x0) / (x1 - x0)
-                pts.append((x, y1 - u * (y1 - y0)))
+            # line of constant t: (x - x0)/w + (y - y0)/h = 2t
+            pts = [(x, y0 + (2 * t - (x - x0) / w) * h) for x in (x0 - 2, x1 + 2)]
             poly += pts if t == t0 else pts[::-1]
-        c = color_at(stops, (t0 + t1) / 2)
-        children.append(axml.path(argb(c), "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in poly) + "Z"))
+        c = color_at(stops, (i + 0.5) / count)
+        out.append(axml.path(argb(c), "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in poly) + "Z"))
+    return out
+
+
+def gradient_background(stops, count=72):
+    """The gradient runs over the visible 72 dp; the first and last colour fill the rest."""
+    edge = [axml.path(argb(stops[0][1]), "M0,0H108V108H0Z"), axml.path(argb(stops[-1][1]), "M108,34V108H34Z")]
+    return axml.build(axml.vector(108, 108, edge + stripes(stops, 18, 18, 90, 90, count)))
+
+
+def gradient_mark(loops, stops, count=48):
+    xs = [x for l in loops for x, _ in l]
+    ys = [y for l in loops for _, y in l]
+    children = [axml.clip_path(path_data(loops))] + stripes(stops, min(xs), min(ys), max(xs), max(ys), count)
     return axml.build(axml.vector(108, 108, [axml.group(children)]))
+
+
+def moved(loops, dx, dy):
+    return [[(x + dx, y + dy) for x, y in loop] for loop in loops]
 
 
 # --- raster --------------------------------------------------------------------------------
@@ -236,9 +238,57 @@ def place(logo, canvas, height_frac, center=(0.5, 0.5), tint=None):
     lg = logo.resize((wid, hgt), Image.LANCZOS)
     if tint is not None:
         solid_img = Image.new("RGBA", lg.size, tint)
-        solid_img.putalpha(lg.getchannel("A"))
+        opacity = tint[3] if len(tint) > 3 else 255
+        solid_img.putalpha(lg.getchannel("A").point(lambda v: v * opacity // 255))
         lg = solid_img
     img.alpha_composite(lg, (round(canvas * center[0] - wid / 2), round(canvas * center[1] - hgt / 2)))
+    return img
+
+
+def gradient(size, stops):
+    """Diagonal gradient, top left to bottom right."""
+    img = Image.new("RGB", (size, size))
+    px = img.load()
+    row = [tuple(round(v) for v in color_at(stops, i / (2 * size - 2))) for i in range(2 * size - 1)]
+    for y in range(size):
+        for x in range(size):
+            px[x, y] = row[x + y]
+    return img.convert("RGBA")
+
+
+def neon(logo, canvas, height_frac):
+    """White mark between a violet copy (up left) and a pink one (down right)."""
+    d = 0.031 * height_frac
+    img = place(logo, canvas, height_frac, (0.5 - d, 0.5 - d * 0.75), NEON[0])
+    img.alpha_composite(place(logo, canvas, height_frac, (0.5 + d, 0.5 + d * 0.75), NEON[1]))
+    img.alpha_composite(place(logo, canvas, height_frac, tint=(255, 255, 255, 255)))
+    return img
+
+
+def tile(logo, canvas):
+    """The app icon as a rounded tile with a light rim and a soft shadow, for the settings header."""
+    pad = round(canvas * 0.07)
+    size = canvas - 2 * pad
+    ss = 4
+    mask = Image.new("L", (size * ss, size * ss), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size * ss - 1, size * ss - 1], radius=size * ss * 0.28, fill=255)
+    mask = mask.resize((size, size), Image.LANCZOS)
+    face = gradient(size, BRAND)
+    glow = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(glow).ellipse([-size * 0.35, -size * 0.45, size * 0.75, size * 0.6], fill=60)
+    face.paste((255, 255, 255, 255), (0, 0), glow.filter(ImageFilter.GaussianBlur(size * 0.12)))
+    face.alpha_composite(place(logo, size, 0.62, (0.512, 0.52), SHADOW + (60,)))
+    face.alpha_composite(place(logo, size, 0.62, tint=(255, 255, 255, 255)))
+    rim = Image.new("RGBA", (size * ss, size * ss), (255, 255, 255, 0))
+    ImageDraw.Draw(rim).rounded_rectangle([0, 0, size * ss - 1, size * ss - 1], radius=size * ss * 0.28,
+                                          outline=(255, 255, 255, 80), width=round(size * ss * 0.012))
+    face.alpha_composite(rim.resize((size, size), Image.LANCZOS))
+    img = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    shade = Image.new("L", (canvas, canvas), 0)
+    shade.paste(mask.point(lambda v: v * 90 // 255), (pad, pad + round(canvas * 0.02)))
+    img.putalpha(shade.filter(ImageFilter.GaussianBlur(canvas * 0.02)))
+    face.putalpha(mask)
+    img.alpha_composite(face, (pad, pad))
     return img
 
 
@@ -292,35 +342,44 @@ def main() -> int:
     ap.add_argument("--preview", type=pathlib.Path)
     args = ap.parse_args()
 
-    logo = load_logo()
+    logo = load_logo(MARK)
+    old = load_logo(NOTE)
     white = (255, 255, 255, 255)
 
     # mod UI
-    write(ASSETS / "mod_icons" / "ic_hub_logo_bg.png", disc(512))
-    write(ASSETS / "mod_icons" / "ic_hub_logo_fg.png", place(logo, 512, 0.52, (0.48, 0.5)))
-    write(ASSETS / "mod_icons" / "ic_hub_logo_note.png", place(logo, 512, 0.80, (0.48, 0.5)))
-    start = disc(256)
-    start.alpha_composite(place(logo, 256, 0.52, (0.48, 0.5)))
-    write(ASSETS / "mod_icons" / "ic_startup_logo.png", start)
-    write(ASSETS / "mod_icons" / "ic_mod_logo.png", place(logo, 36, 0.86, tint=white))
-    write(ASSETS / "mod_icons" / "ic_saketok.png", place(logo, 96, 0.86, tint=white))
-    write(ASSETS / "ic_mod_logo_status.png", place(logo, 96, 0.86, tint=white))
-    write(RES / "ttmod_settings_icon.png", place(logo, 36, 0.80, tint=(168, 168, 168, 255)))
+    icons = ASSETS / "mod_icons"
+    header = tile(logo, 384)
+    write(icons / "ic_hub_tile.png", header)
+    write(icons / "ic_hub_mark.png", place(logo, 384, 0.84, tint=white))
+    write(icons / "ic_hub_neon.png", neon(logo, 384, 0.80))
+    write(icons / "ic_hub_logo_bg.png", disc(512))
+    write(icons / "ic_hub_logo_fg.png", place(old, 512, 0.52, (0.48, 0.5)))
+    write(icons / "ic_hub_logo_note.png", place(old, 512, 0.80, (0.48, 0.5)))
+    write(icons / "ic_startup_logo.png", header.resize((256, 256), Image.LANCZOS))
+    write(icons / "ic_mod_logo.png", place(logo, 36, 0.92, tint=white))
+    write(icons / "ic_saketok.png", place(logo, 96, 0.90, tint=white))
+    write(ASSETS / "ic_mod_logo_status.png", place(logo, 96, 0.92, tint=white))
+    write(RES / "ttmod_settings_icon.png", place(logo, ROW_ICON, 0.86, tint=(168, 168, 168, 255)))
 
-    # launcher icons, vector layers (108 dp viewport, note inside the 66 dp safe zone)
-    loops = note_loops(logo, 44, (53.0, 54.0))
-    stops = gradient_stops(logo)
-    fg_gradient = note_vector(loops, stops=stops)
-    mono = note_vector(loops, color=WHITE)
-    write(COMPILED / "res" / "a" / "apn.xml", solid(DARK_BG))
-    write(COMPILED / "res" / "a" / "apo.xml", fg_gradient)
+    # same size as the .png it replaces, but sharp on every screen (tools/patch_apk.py points the resource at it)
+    write(COMPILED / "res" / "drawable" / "ttmod_settings_icon.xml", axml.build(axml.vector(
+        ROW_ICON, ROW_ICON, [shape(note_loops(logo, 0.86 * ROW_ICON, (ROW_ICON / 2, ROW_ICON / 2)), 0xFFA8A8A8)])))
+
+    # launcher icons, vector layers (108 dp canvas, the mark stays inside the 66 dp safe zone)
+    loops = note_loops(logo, MARK_DP, (54.0, 54.0))
+    on_white = gradient_mark(loops, ON_WHITE)
+    mono = axml.build(axml.vector(108, 108, [shape(loops, WHITE)]))
+    write(COMPILED / "res" / "a" / "apn.xml", gradient_background(BRAND))
+    write(COMPILED / "res" / "a" / "apo.xml", axml.build(axml.vector(108, 108, [
+        shape(moved(loops, 0.9, 1.5), 0x38000000 | (SHADOW[0] << 16) | (SHADOW[1] << 8) | SHADOW[2]),
+        shape(loops, WHITE)])))
     write(COMPILED / "res" / "h" / "ic_launcher_monochrome.xml", mono)
     slot = COMPILED / "res" / "drawable"
     write(slot / "ttmod_launcher_parody_background.xml", solid(WHITE))
-    write(slot / "ttmod_launcher_parody_foreground.xml", fg_gradient)
+    write(slot / "ttmod_launcher_parody_foreground.xml", on_white)
     write(slot / "ttmod_launcher_parody_monochrome.xml", mono)
     write(slot / "ttmod_launcher_nostalgic_background.xml", solid(WHITE))
-    write(slot / "ttmod_launcher_nostalgic_foreground.xml", note_vector(loops, color=BLACK))
+    write(slot / "ttmod_launcher_nostalgic_foreground.xml", axml.build(axml.vector(108, 108, [shape(loops, BLACK)])))
     write(slot / "ttmod_launcher_nostalgic_monochrome.xml", mono)
     if args.vanilla and args.vanilla.is_file():
         with zipfile.ZipFile(args.vanilla) as z:
@@ -330,50 +389,43 @@ def main() -> int:
     else:
         print("WARNING: no vanilla APK, the 'TikTok' icon option was not written")
 
-    # "Purple" option, PNG layers (512 px = 108 dp)
+    # "Neon", PNG layers (432 px = 108 dp); its monochrome layer is a vector in the APK
+    write(RES / "ttmod_launcher_metal_background.png", Image.new("RGBA", (432, 432), NEON_BG))
+    write(RES / "ttmod_launcher_metal_foreground.png", neon(logo, 432, MARK_DP / 108))
+    write(slot / "ttmod_launcher_metal_monochrome.xml", mono)
+
+    # "Old logo", PNG layers (512 px = 108 dp)
     write(RES / "ttmod_launcher_graffiti_background.png", purple_waves(512))
-    write(RES / "ttmod_launcher_graffiti_foreground.png", place(logo, 512, 44 / 108, (53 / 108, 0.5), tint=white))
-    write(RES / "ttmod_launcher_graffiti_monochrome.png", place(logo, 432, 44 / 108, (53 / 108, 0.5), tint=white))
-    print(f"icons written ({sum(len(l) for l in loops)} outline points, {len(stops)} gradient stops)")
+    write(RES / "ttmod_launcher_graffiti_foreground.png", place(old, 512, 44 / 108, (53 / 108, 0.5), tint=white))
+    write(RES / "ttmod_launcher_graffiti_monochrome.png", place(old, 432, 44 / 108, (53 / 108, 0.5), tint=white))
+    print(f"icons written ({sum(len(l) for l in loops)} outline points)")
     if args.preview:
         preview(args.preview, logo)
     return 0
 
 
 def preview(out, logo):
-    """Launcher icons as a launcher shows them (circle mask), rendered from the PNG layers only."""
-    from PIL import ImageFont
-    size = 180
-    tiles = []
-    stops = gradient_stops(logo)
-
-    def grad_note(canvas):
-        n = place(logo, canvas, 44 / 108, (53 / 108, 0.5))
-        return n
-
-    def icon(bg, fg):
-        im = Image.new("RGBA", (size, size), bg) if isinstance(bg, tuple) else bg.resize((size, size))
-        im.alpha_composite(fg)
-        m = Image.new("L", (size, size), 0)
-        ImageDraw.Draw(m).ellipse([0, 0, size - 1, size - 1], fill=255)
-        o = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        o.paste(im, (0, 0), m)
-        return o
-
-    tiles.append(("SakeTok", icon((0x14, 0x0F, 0x1F, 255), grad_note(size))))
-    tiles.append(("Biała", icon((255, 255, 255, 255), grad_note(size))))
-    tiles.append(("Fioletowa", icon(Image.open(RES / "ttmod_launcher_graffiti_background.png"),
-                                    Image.open(RES / "ttmod_launcher_graffiti_foreground.png").resize((size, size)))))
-    tiles.append(("Biało-czarna", icon((255, 255, 255, 255), place(logo, size, 44 / 108, (53 / 108, 0.5), tint=(18, 18, 18, 255)))))
-    sheet = Image.new("RGBA", (len(tiles) * 220 + 20, 260), (28, 28, 32, 255))
-    d = ImageDraw.Draw(sheet)
-    try:
-        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
-    except OSError:
-        f = ImageFont.load_default()
-    for i, (name, im) in enumerate(tiles):
-        sheet.alpha_composite(im, (20 + i * 220, 20))
-        d.text((20 + i * 220 + 90 - d.textlength(name, font=f) / 2, 215), name, font=f, fill="white")
+    """Launcher icons as a launcher shows them (circle mask, 72 of 108 dp), drawn from the same shapes."""
+    size = 270
+    old = Image.open(RES / "ttmod_launcher_graffiti_background.png").resize((size, size))
+    old.alpha_composite(Image.open(RES / "ttmod_launcher_graffiti_foreground.png").resize((size, size)))
+    k = MARK_DP / 108
+    default = gradient(size, [(0.167, BRAND[0][1]), (0.487, BRAND[1][1]), (0.833, BRAND[2][1])])
+    default.alpha_composite(place(logo, size, k, (0.508, 0.514), SHADOW + (56,)))
+    default.alpha_composite(place(logo, size, k, tint=(255, 255, 255, 255)))
+    dark = Image.new("RGBA", (size, size), NEON_BG)
+    dark.alpha_composite(neon(logo, size, k))
+    light = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    colour = gradient(size, [(0.28, ON_WHITE[0][1]), (0.5, ON_WHITE[1][1]), (0.72, ON_WHITE[2][1])])
+    colour.putalpha(place(logo, size, k).getchannel("A"))
+    light.alpha_composite(colour)
+    plain = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    plain.alpha_composite(place(logo, size, k, tint=(18, 18, 18, 255)))
+    sheet = Image.new("RGBA", (5 * 200 + 20, 220), (28, 28, 32, 255))
+    mask = Image.new("L", (720, 720), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, 719, 719], fill=255)
+    for i, im in enumerate((default, dark, light, plain, old)):
+        sheet.paste(im.crop((45, 45, 225, 225)), (20 + i * 200, 20), mask.resize((180, 180), Image.LANCZOS))
     sheet.convert("RGB").save(out)
     print(f"preview: {out}")
 

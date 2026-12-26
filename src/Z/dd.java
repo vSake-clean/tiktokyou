@@ -28,8 +28,6 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class dd {
     public static final dd a;
     public static final ScheduledExecutorService b;
@@ -112,7 +110,7 @@ public final class dd {
         a(true, bdVar);
     }
 
-    public static final cd b(boolean z) {
+    public static final cd b(boolean z) throws IOException {
         a.getClass();
         return a(z);
     }
@@ -180,7 +178,11 @@ public final class dd {
             cdVar2 = (cd) t.a(new Callable() {
                 @Override
                 public final Object call() {
-                    return dd.b(z);
+                    try {
+                        return dd.b(z);
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             });
         } catch (Throwable th) {
@@ -201,7 +203,7 @@ public final class dd {
         }
         String lowerCase = cdVar.name().toLowerCase(Locale.ROOT);
         ao aoVar = ao.a;
-        ao.a.a(ao.d, dm.a("phLtZ9KhPDltQkII28dMSBI1tRJ5ls9O0+MxHrAMf7c=", "U5h4sczKvnvOl21y", "aes", new StringBuilder(), lowerCase), 32);
+        ao.a.a(ao.d, new StringBuilder().append("ota_").append(lowerCase).toString(), 32);
         if (bdVar != null) {
             c.post(new Runnable() {
                 @Override
@@ -216,120 +218,95 @@ public final class dd {
         bdVar.a(cdVar);
     }
 
-    public static cd a(boolean z) {
-        ArrayList a2;
-        boolean z2;
-        boolean z3;
-        final Context a3 = Main.getApplicationContext();
-        SharedPreferences sharedPreferences = a3.getSharedPreferences("tty_ota_catalog", 0);
-        String string = sharedPreferences.getString("body", null);
-        String string2 = sharedPreferences.getString("etag", null);
-        if (string == null) {
-            string2 = null;
-        }
-        s a4 = t.a(e, g, string2, 65536, MapsKt.plus(a(a3), MapsKt.mapOf(TuplesKt.to("Cache-Control", "no-cache"))));
-        if (a4.a == 304 && string != null) {
-            a2 = bo.a(string);
+    public static cd a(boolean manual) throws IOException {
+        final Context context = Main.getApplicationContext();
+        SharedPreferences prefs = context.getSharedPreferences("tty_ota_catalog", 0);
+        String body = prefs.getString("body", null);
+        String savedEtag = prefs.getString("etag", null);
+        s response = t.a(e, g, body != null ? savedEtag : null, 65536, MapsKt.plus(a(context), MapsKt.mapOf(TuplesKt.to("Cache-Control", "no-cache"))));
+        ArrayList catalog;
+        if (response.a == 304 && body != null) {
+            catalog = bo.a(body);
         } else {
-            String a5 = a4.a();
-            if (a5 != null) {
-                String obj = StringsKt.trim(a5).toString();
-                a2 = bo.a(obj);
-                sharedPreferences.edit().putString("body", obj).putString("etag", a4.c).apply();
-            } else {
+            String text = response.a();
+            if (text == null) {
                 throw new IllegalStateException("Required value was null.".toString());
             }
+            String trimmed = StringsKt.trim(text).toString();
+            catalog = bo.a(trimmed);
+            prefs.edit().putString("body", trimmed).putString("etag", response.c).apply();
         }
-        long stableApiVersion = DynamicUpdates.stableApiVersion();
-        long workingDynamicVersion;
-        try {
-            workingDynamicVersion = DynamicUpdates.workingDynamicVersion(a3);
-        } catch (IOException e) {
-            throw SneakyThrow.sneakyThrow(e);
+        long stable = DynamicUpdates.stableApiVersion();
+        long working = DynamicUpdates.workingDynamicVersion(context);
+        long highest = DynamicUpdates.highestAcceptedVersion(context);
+        long floor = DynamicUpdates.otaVersionFloor(context);
+        g7.a(4, g7.a("OTA catalog=%d stable=%d working=%d highest=%d floor=%d manual=%s", new Object[]{Integer.valueOf(catalog.size()), Long.valueOf(stable), Long.valueOf(working), Long.valueOf(highest), Long.valueOf(floor), Boolean.valueOf(manual)}), null);
+        if (highest > floor) {
+            g7.a(4, g7.a("OTA: quarantined dynamic=%d can be installed again", new Object[]{Long.valueOf(highest)}), null);
         }
-        long highestAcceptedVersion = DynamicUpdates.highestAcceptedVersion(a3);
-        long otaVersionFloor = DynamicUpdates.otaVersionFloor(a3);
-        g7.a(4, g7.a("OTA catalog=%d stable=%d working=%d highest=%d floor=%d manual=%s", new Object[]{Integer.valueOf(a2.size()), Long.valueOf(stableApiVersion), Long.valueOf(workingDynamicVersion), Long.valueOf(highestAcceptedVersion), Long.valueOf(otaVersionFloor), Boolean.valueOf(z)}), null);
-        if (highestAcceptedVersion > otaVersionFloor) {
-            g7.a(4, g7.a("OTA: quarantined dynamic=%d can be installed again", new Object[]{Long.valueOf(highestAcceptedVersion)}), null);
+        for (Object item : catalog) {
+            ad entry = (ad) item;
+            g7.a(4, g7.a("OTA entry stable=%d dynamic=%d url=%s", new Object[]{Long.valueOf(entry.a), Long.valueOf(entry.b), entry.c}), null);
         }
-        int size = a2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj2 = a2.get(i);
-            i++;
-            ad adVar = (ad) obj2;
-            g7.a(4, g7.a("OTA entry stable=%d dynamic=%d url=%s", new Object[]{Long.valueOf(adVar.a), Long.valueOf(adVar.b), adVar.c}), null);
-        }
-        int size2 = a2.size();
-        ad adVar4 = null;
-        int i2 = 0;
-        while (i2 < size2) {
-            ad adVar3 = (ad) a2.get(i2);
-            i2++;
-            if (adVar3.a != stableApiVersion || adVar3.b <= otaVersionFloor) {
+        ad best = null;
+        for (Object item : catalog) {
+            ad entry = (ad) item;
+            if (entry.a != stable || entry.b <= floor) {
                 continue;
             }
-            boolean z6;
+            boolean validUrl;
             try {
-                URI uri = new URI(adVar3.c);
-                String host;
-                z6 = StringsKt.equals("https", uri.getScheme(), true) && (host = uri.getHost()) != null && !StringsKt.isBlank(host);
+                URI uri = new URI(entry.c);
+                validUrl = StringsKt.equals("https", uri.getScheme(), true) && uri.getHost() != null && !StringsKt.isBlank(uri.getHost());
             } catch (Throwable th) {
-                z6 = false;
+                validUrl = false;
             }
-            if (z6 && (adVar4 == null || adVar3.b > adVar4.b)) {
-                adVar4 = adVar3;
+            if (validUrl && (best == null || entry.b > best.b)) {
+                best = entry;
             }
         }
-        final ad adVar2 = adVar4;
-        int size3 = a2.size();
-        int i4 = 0;
-        while (true) {
-            if (i4 >= size3) {
-                z2 = false;
-                break;
-            }
-            Object obj3 = a2.get(i4);
-            i4++;
-            if (((ad) obj3).a > stableApiVersion) {
-                z2 = true;
+        boolean newerApp = false;
+        for (Object item : catalog) {
+            if (((ad) item).a > stable) {
+                newerApp = true;
                 break;
             }
         }
-        if (adVar2 != null && z) {
+        if (!newerApp) {
+            newerApp = working < qs.a.a().d;
+        }
+        if (best != null && manual) {
+            final ad update = best;
             ck.a(new Runnable() {
                 @Override
                 public final void run() {
-                    dd.a(a3, adVar2);
+                    dd.a(context, update);
                 }
             });
             return cd.f;
         }
         ac.a.getClass();
-        boolean z4 = ac.e().H && ac.e().F;
-        if (adVar2 != null && z4) {
+        boolean autoInstall = ac.e().H && ac.e().F;
+        boolean failed = false;
+        if (best != null && autoInstall) {
             try {
-                a(a3, adVar2, false);
+                a(context, best, false);
                 return cd.b;
-            } catch (Throwable th2) {
-                f = th2;
-                g7.a(6, g7.a("OTA install failed dynamic=%d", new Object[]{Long.valueOf(adVar2.b)}), th2);
-                z3 = true;
+            } catch (Throwable th) {
+                f = th;
+                g7.a(6, g7.a("OTA install failed dynamic=%d", new Object[]{Long.valueOf(best.b)}), th);
+                failed = true;
             }
-        } else if (adVar2 != null) {
-            g7.a(4, g7.a("OTA: skip download dynamic=%d (consent/auto-update)", new Object[]{Long.valueOf(adVar2.b)}), null);
-            z3 = false;
+        } else if (best != null) {
+            g7.a(4, g7.a("OTA: skip download dynamic=%d (consent/auto-update)", new Object[]{Long.valueOf(best.b)}), null);
         } else {
-            z3 = false;
             g7.a(4, g7.a("OTA: no matching dynamic package", new Object[0]), null);
         }
-        if (!z2) {
-            return z3 ? cd.d : cd.a;
+        if (newerApp) {
+            ck.b(manual);
+            return cd.c;
         }
-        boolean z5 = sf.j;
-        ck.b(z);
-        return cd.c;
+        return failed ? cd.d : cd.a;
     }
 
     public static final void a(final Context context, final ad adVar) {

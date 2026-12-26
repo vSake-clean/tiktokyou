@@ -182,12 +182,12 @@ public final class StickerPacks {
     /**
      * Older versions saved a favourite with the thumbnail as its still image and the full image as its animation, for
      * every sticker type, so a static sticker went out as an animated one and failed to send. This rebuilds it the way
-     * TikTok's own converter (X.0DqR.LJIILLIIL) does: low = thumbnail, mid = image, as the animation only for
+     * TikTok's own converter (X.0Jbd.LJIILL) does: low = thumbnail, mid = image, as the animation only for
      * ANIMATED (2), otherwise as the still image.
      */
     static boolean repairFavourite(JSONObject o) {
         try {
-            if (o.has("src") || o.has("order") || o.has("sub")) {
+            if (o.has("t") || o.has("src") || o.has("order") || o.has("sub")) {
                 return false;
             }
             JSONObject st = o.optJSONObject("static");
@@ -274,6 +274,66 @@ public final class StickerPacks {
         }
     }
 
+    // ---- backup (Z.Backup) ----
+
+    /** The packs and the hidden TikTok packs, as packs.json keeps them. */
+    static synchronized JSONObject exportPacks() throws Exception {
+        ensureLoaded();
+        JSONObject root = new JSONObject();
+        JSONArray list = new JSONArray();
+        for (Pack p : packs) {
+            list.put(new JSONObject().put("name", p.name).put("stickers", new JSONArray(p.stickers)));
+        }
+        root.put("packs", list);
+        root.put("hideAll", hideAll);
+        root.put("hidden", new JSONArray(hidden));
+        // a copy: the pack's own objects keep changing
+        return new JSONObject(root.toString());
+    }
+
+    /** Adds the packs of a backup; one with the same name gets the stickers it lacks. Returns how many were added. */
+    static synchronized int importPacks(JSONObject root) throws Exception {
+        ensureLoaded();
+        int added = 0;
+        // two packs may share a name: each one of the backup goes into a pack of its own
+        ArrayList<Pack> free = new ArrayList<>(packs);
+        JSONArray list = root != null ? root.optJSONArray("packs") : null;
+        for (int i = 0; list != null && i < list.length(); i++) {
+            JSONObject o = list.getJSONObject(i);
+            String name = o.optString("name", "");
+            Pack pack = null;
+            for (Pack p : free) {
+                if (name.equals(p.name)) {
+                    pack = p;
+                    free.remove(p);
+                    break;
+                }
+            }
+            if (pack == null) {
+                pack = new Pack();
+                pack.id = nextId--;
+                pack.name = name;
+                packs.add(pack);
+            }
+            JSONArray stickers = o.optJSONArray("stickers");
+            for (int j = 0; stickers != null && j < stickers.length(); j++) {
+                JSONObject sticker = stickers.optJSONObject(j);
+                if (sticker != null && stickerId(sticker) != 0L && !contains(pack, sticker)) {
+                    sticker.remove("asked");
+                    pack.stickers.add(sticker);
+                    added++;
+                }
+            }
+        }
+        JSONArray h = root != null ? root.optJSONArray("hidden") : null;
+        for (int i = 0; h != null && i < h.length(); i++) {
+            hidden.add(h.getLong(i));
+        }
+        save();
+        debug("restored " + added + " stickers from a backup");
+        return added;
+    }
+
     // ---- packs ----
 
     public static synchronized List<Pack> packs() {
@@ -353,6 +413,7 @@ public final class StickerPacks {
         save();
         debug("added sticker " + stickerId(sticker) + " to pack " + p.id + " (" + p.stickers.size() + ")");
         cleanFavourites();
+        StickerRefresh.run();
         return true;
     }
 
@@ -556,17 +617,17 @@ public final class StickerPacks {
         if (base == null || base.id == null) {
             return null;
         }
-        // what TikTok itself sends for a favourite (X.0DqR.LJIILLIIL: StickerItem -> SetSticker)
+        // what TikTok itself sends for a favourite (X.0Jbd.LJIILL: StickerItem -> SetSticker)
         try {
             if (itemConverter == null) {
-                itemConverter = Class.forName("X.0DqR").getMethod("LJIILLIIL", StickerItem.class);
+                itemConverter = Class.forName("X.0Jbd").getMethod("LJIILL", StickerItem.class);
             }
             Object converted = itemConverter.invoke(null, item);
             if (converted instanceof SetSticker) {
                 JSONObject o = fromSetSticker((SetSticker) converted);
                 if (o != null) {
                     o.put("src", "fav");
-                    return o;
+                    return keepOriginal(o, item);
                 }
             }
         } catch (Throwable th) {
@@ -582,7 +643,21 @@ public final class StickerPacks {
         UrlModel thumb = urlModel(base.thumbnail);
         Integer type = base.stickerType;
         putOpt(o, type != null && type.intValue() == 2 ? "anim" : "static", urlStruct(thumb, image, null, null));
-        return hasImage(o) ? o : null;
+        return hasImage(o) ? keepOriginal(o, item) : null;
+    }
+
+    /**
+     * Adds TikTok's whole StickerItem ("item") and when it was read ("t"). The SetSticker a pack page shows has no
+     * room for the third party id, the video or the AI data, and a message without them is refused ("!").
+     */
+    static JSONObject keepOriginal(JSONObject o, StickerItem item) {
+        try {
+            o.put("item", vj.a(item));
+            o.put("t", System.currentTimeMillis());
+        } catch (Throwable th) {
+            error("cannot keep the original of sticker " + stickerId(o), th);
+        }
+        return o;
     }
 
     static JSONObject fromComment(CommentStickerStruct c) throws Exception {
@@ -604,6 +679,7 @@ public final class StickerPacks {
             o.put("sub", SUB_TYPES[sub.intValue()]);
         }
         putOpt(o, "set", c.setId != null ? c.setId : c.sourceStickerSetId);
+        o.put("src", "comment");
         putOpt(o, "author", c.creatorUid);
         putOpt(o, "tier", c.tierId);
         putOpt(o, "order", c.displayOrder);
@@ -773,10 +849,10 @@ public final class StickerPacks {
     // ---- showing packs in TikTok's sticker repository ----
 
     static Object repo() throws Exception {
-        return Class.forName("X.0DN0").getMethod("LJI").invoke(null);
+        return Class.forName("X.0Jfi").getMethod("LJI").invoke(null);
     }
 
-    /** The data of a host state flow holding a result (X.0E3z), or null while it loads or failed. */
+    /** The data of a host state flow holding a result (X.0JeO), or null while it loads or failed. */
     static List<?> data(Object flow) throws Exception {
         if (flow == null) {
             return null;
@@ -856,6 +932,22 @@ public final class StickerPacks {
         return ids;
     }
 
+    /**
+     * Whether a DM must send this sticker as a StickerItem. TikTok's SetSticker way only works for a sticker opened
+     * from one of its own packs; favourites, stickers taken from a comment and ones without a set go the other way.
+     */
+    static synchronized boolean sendAsItem(JSONObject o) {
+        if (!o.has("set")) {
+            return true;
+        }
+        String src = o.optString("src");
+        if ("fav".equals(src) || "comment".equals(src)) {
+            return true;
+        }
+        // saved before "src" existed for comments: its set was never seen in the panel
+        return o.has("item") && !known.containsKey(o.optLong("set"));
+    }
+
     static synchronized JSONObject packedSticker(long id) {
         for (Pack p : packs) {
             for (JSONObject s : p.stickers) {
@@ -886,6 +978,19 @@ public final class StickerPacks {
 
     /** A pack sticker as the StickerItem TikTok keeps for a favourite (image = mid, thumbnail = low). */
     static StickerItem toStickerItem(JSONObject o) throws Exception {
+        if (o.has("item")) {
+            try {
+                StickerItem item = (StickerItem) vj.a(o.optString("item"), StickerItem.class);
+                if (item != null && item.stickerBase != null && item.stickerBase.id != null) {
+                    if (item.blockedActions == null) {
+                        set(item, "blockedActions", new ArrayList<Object>());
+                    }
+                    return item;
+                }
+            } catch (Throwable th) {
+                error("cannot read the original of sticker " + stickerId(o), th);
+            }
+        }
         Integer type = o.has("type") ? Integer.valueOf(o.optInt("type")) : null;
         JSONObject struct = o.optJSONObject(type != null && type.intValue() == 2 ? "anim" : "static");
         if (struct == null) {
@@ -1036,7 +1141,7 @@ public final class StickerPacks {
     }
 
     /**
-     * TikTok's own removal: BasicStickerStoreHelper.removeFavSticker (LIZLLL), a suspend function that posts
+     * TikTok's own removal: BasicStickerStoreHelper.removeFavSticker (LJ), a suspend function that posts
      * im/sticker/favorites/update with action REMOVE and then drops the sticker from the favourites list.
      */
     static void unfavourite(StickerItem item) throws Exception {
@@ -1044,13 +1149,13 @@ public final class StickerPacks {
             Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.sticker.basic.stickerstore.BasicStickerStoreHelper");
             for (Method m : cls.getDeclaredMethods()) {
                 Class<?>[] t = m.getParameterTypes();
-                if (m.getName().equals("LIZLLL") && t.length == 12 && t[0] == android.view.View.class && t[1] == Long.class) {
+                if (m.getName().equals("LJ") && t.length == 12 && t[0] == android.view.View.class && t[1] == Long.class) {
                     m.setAccessible(true);
                     removeFavourite = m;
                 }
             }
             if (removeFavourite == null) {
-                throw new NoSuchMethodException("BasicStickerStoreHelper.LIZLLL (remove favourite)");
+                throw new NoSuchMethodException("BasicStickerStoreHelper.LJ (remove favourite)");
             }
             storeHelper = cls.getField("LIZLLL").get(null);
         }
@@ -1058,12 +1163,18 @@ public final class StickerPacks {
         Object setId = item.setId;
         removeFavourite.invoke(storeHelper, null, base.id, base.thirdPartyStickerId,
                 base.stickerType != null ? base.stickerType : Integer.valueOf(0), "favourite_tab",
-                setId instanceof Long ? setId : null, null, null, null, null, Boolean.FALSE, continuation(base.id));
+                setId instanceof Long ? setId : null, null, null, null, null, Boolean.FALSE,
+                continuation((result, failed) -> debug("favourite " + base.id
+                        + (failed ? " not removed: " + result : " removed"))));
     }
 
-    /** A Kotlin continuation (X.02wj) with an empty context, which only logs how the call ended. */
-    static Object continuation(final Long id) throws Exception {
-        Class<?> cont = Class.forName("X.02wj");
+    interface Done {
+        void end(Object result, boolean failed);
+    }
+
+    /** A Kotlin continuation (X.03z4) with an empty context, for calling TikTok's suspend functions. */
+    static Object continuation(final Done done) throws Exception {
+        Class<?> cont = Class.forName("X.03z4");
         if (emptyContext == null) {
             Class<?> ctx = Class.forName("kotlin.coroutines.CoroutineContext");
             emptyContext = java.lang.reflect.Proxy.newProxyInstance(ctx.getClassLoader(), new Class[]{ctx},
@@ -1093,18 +1204,14 @@ public final class StickerPacks {
                     return context;
                 case "resumeWith":
                     Object r = a != null ? a[0] : null;
-                    if (r != null && r.getClass().getName().startsWith("X.") && r.toString().contains("Failure")) {
-                        debug("favourite " + id + " not removed: " + r);
-                    } else {
-                        debug("favourite " + id + " removed");
-                    }
+                    done.end(r, r != null && r.getClass().getName().startsWith("X.") && r.toString().contains("Failure"));
                     return null;
                 case "equals":
                     return proxy == a[0];
                 case "hashCode":
                     return System.identityHashCode(proxy);
                 case "toString":
-                    return "SakeTokUnfavourite";
+                    return "SakeTokContinuation";
                 default:
                     return null;
             }
@@ -1113,13 +1220,13 @@ public final class StickerPacks {
 
     static Method flowFactory;
     static java.lang.reflect.Constructor<?> successCtor;
-    /** Pack id -> the state flow a pack page collects (X.03iP holding an X.0E4q success with the stickers). */
+    /** Pack id -> the state flow a pack page collects (X.03gj holding an X.0Jfa success with the stickers). */
     static final Map<Long, Object> flows = new java.util.HashMap<>();
 
     static Object success(Pack p) throws Exception {
         if (flowFactory == null) {
-            flowFactory = Class.forName("X.03Xp").getMethod("LIZ", Object.class);
-            successCtor = Class.forName("X.0E4q").getConstructor(Object.class, boolean.class);
+            flowFactory = Class.forName("X.03gi").getMethod("LIZ", Object.class);
+            successCtor = Class.forName("X.0Jfa").getConstructor(Object.class, boolean.class);
         }
         return successCtor.newInstance(p != null ? toSetStickers(p) : new ArrayList<SetSticker>(), Boolean.FALSE);
     }

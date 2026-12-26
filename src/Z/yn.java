@@ -16,12 +16,14 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 import javax.net.ssl.SSLException;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
@@ -29,11 +31,7 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.sequences.SequencesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
-import java.util.Arrays;
-import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class yn {
 
     public static final String a(Throwable th) {
@@ -189,8 +187,8 @@ public abstract class yn {
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         String format = simpleDateFormat.format(new Date());
         StringBuilder sb = new StringBuilder();
-        io.a("+MpK7xOwo04v3zNfpmgyWPnI+VMjwBjqN19IyoCIsz0=", "dCOOaJpDmPTXOtM3", "aes", sb, str).append('\n');
-        io.a("dckviRx8Mb/5yJwh1p9RJZ4imDR5levQJVl02DxsMKU=", "yZoB8yP2xkBxQd1i", "aes", sb, format).append('\n');
+        sb.append("SakeTok: ").append(str).append('\n');
+        sb.append("time: ").append(format).append('\n');
         sb.append("mod: ").append(Main.MOD_VERSION).append(" (").append(Main.versionCode).append(")\n");
         StringBuilder append = sb.append("tiktok: ");
         int i = 0;

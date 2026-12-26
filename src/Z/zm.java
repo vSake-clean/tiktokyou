@@ -2,6 +2,7 @@ package Z;
 
 import android.content.SharedPreferences;
 import com.windukk.mod.Main;
+import com.windukk.stable.RemoteConfig;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -13,8 +14,6 @@ import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class zm {
     public static final zm a;
     public static final List b;
@@ -43,7 +42,7 @@ public final class zm {
 
     static {
         a = new zm();
-        b = CollectionsKt.listOf(new String[]{"https://api.ttyou.app/", "https://tiktokyou.yzewe.ru/", "https://tiktokyou-fb.yzewe.ru/"});
+        b = RemoteConfig.HOSTS;
         c = new HashMap();
     }
 

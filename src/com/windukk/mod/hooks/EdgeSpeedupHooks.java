@@ -1,6 +1,10 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
+import Z.g7;
+import Z.gc;
+import Z.hc;
+import Z.ic;
+import Z.jc;
 import android.R;
 import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
@@ -16,8 +20,8 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
+import com.windukk.mod.utils.b;
+
 public abstract class EdgeSpeedupHooks {
     public static void a(jc jcVar, LinearLayout linearLayout, int i, float f, View view, com.windukk.mod.utils.a aVar) {
         if (jcVar == null || linearLayout == null) {
@@ -27,7 +31,7 @@ public abstract class EdgeSpeedupHooks {
         try {
             jcVar.a = linearLayout;
             jcVar.c = Math.max(0.0f, f);
-            jcVar.h = new com.windukk.mod.utils.b(jcVar, linearLayout, aVar);
+            jcVar.h = new b(jcVar, linearLayout, aVar);
             linearLayout.getViewTreeObserver().addOnPreDrawListener(new hc(linearLayout, jcVar));
             a(jcVar.getWindow(), i, i2, 0.0f);
             if (view == null) {

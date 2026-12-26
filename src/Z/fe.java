@@ -2,7 +2,13 @@ package Z;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import com.windukk.mod.Main;
 import com.windukk.stable.ResourceOverlay;
@@ -25,14 +31,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.ToLongFunction;
 import ni.shikatu.kotlin.collections.MapsKt;
 
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.view.ViewGroup;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.ViewParent;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class fe {
     public static final char[] a;
     public static final ConcurrentHashMap b;
@@ -219,9 +217,9 @@ public abstract class fe {
         View view3 = weakReference != null ? (View) weakReference.get() : null;
         if ((view3 instanceof ViewGroup) && (view3.getBackground() instanceof de)) {
             ce ceVar = ((de) view3.getBackground()).b;
-            View viewFindViewById = view3.findViewById(2131383804);
+            View viewFindViewById = view3.findViewById(2131383325);
             if (viewFindViewById == null) {
-                viewFindViewById = view3.getRootView().findViewById(2131383804);
+                viewFindViewById = view3.getRootView().findViewById(2131383325);
             }
             if (viewFindViewById != null) {
                 Object parent = viewFindViewById.getParent();
@@ -284,10 +282,10 @@ public abstract class fe {
         return eeVar;
     }
 
-    public static byte[] b(String str) {
+    public static byte[] b(String str) throws IOException {
         String a2 = Main.userAgent("ProfileBanner");
         AtomicBoolean atomicBoolean = t.a;
-        return t.a(str, a2, null, 25165824, MapsKt.emptyMap()).b;
+        return t.a(str, a2, (String) null, 25165824, MapsKt.emptyMap()).b;
     }
 
     public static void b(File file) {
@@ -399,7 +397,11 @@ public abstract class fe {
         return (byte[]) t.a(new Callable() {
             @Override
             public final Object call() {
-                return fe.b(str);
+                try {
+                    return fe.b(str);
+                } catch (IOException sneaky) {
+                    throw SneakyThrow.sneakyThrow(sneaky);
+                }
             }
         });
     }
@@ -470,7 +472,7 @@ public abstract class fe {
                 if (byteArrayOutputStream.size() <= 25165824 - read) {
                     byteArrayOutputStream.write(bArr, 0, read);
                 } else {
-                    throw new IOException(d3.a("lsW8oallhODsQeo4cPI36s+6rDDG3KMXlmp42oPNpFc=", "iu4LEplXp7iJCGWY", "aes", new StringBuilder().append("Banner image exceeds ").append(25165824)));
+                    throw new IOException(new StringBuilder().append("Banner image exceeds ").append(25165824).append(" bytes").toString());
                 }
             } else {
                 return byteArrayOutputStream.toByteArray();

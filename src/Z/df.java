@@ -1,22 +1,21 @@
 package Z;
-import com.windukk.hook.HookBridge;
-import java.lang.reflect.Field;
+
 import android.app.Activity;
 import android.content.ContentResolver;
-import android.graphics.Bitmap;
 import android.content.ContentValues;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
+import com.windukk.hook.HookBridge;
 import java.io.OutputStream;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class df {
     public static void a() {
         try {
             v9 v9Var = sa.a;
-            HookBridge.hookAllMethods(Class.forName("X.0gy1"), sa.a.c[0], new cf());
+            HookBridge.hookAllMethods(Class.forName("X.10aE"), sa.a.c[0], new cf());
         } catch (Exception e) {
             String decrypt = "Exception during init";
             Object obj = g7.a;

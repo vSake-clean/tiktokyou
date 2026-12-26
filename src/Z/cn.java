@@ -1,26 +1,27 @@
 package Z;
 
+import java.io.IOException;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import com.windukk.mod.Main;
+import com.windukk.stable.RemoteConfig;
+import java.io.File;
+import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.MapsKt;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.concurrent.Callable;
-import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class cn {
     public static final cn a;
     public static final ScheduledExecutorService b;
@@ -129,92 +130,117 @@ public final class cn {
     }
 
     public static void b(boolean z) {
-        Object contextResult;
+        Object obj;
+        Object obj2;
         try {
-            contextResult = ResultCompat.constructor(Main.getApplicationContext());
+            Result.Companion companion = Result.Companion;
+            obj = ResultCompat.constructor(Main.getApplicationContext());
         } catch (Throwable th) {
-            contextResult = ResultCompat.constructor(ResultKt.createFailure(th));
+            Result.Companion companion2 = Result.Companion;
+            obj = ResultCompat.constructor(ResultKt.createFailure(th));
         }
-        final Context context = (Context) (ResultCompat.isFailure(contextResult) ? null : contextResult);
+        if (ResultCompat.isFailure(obj)) {
+            obj = null;
+        }
+        final Context context = (Context) obj;
         if (context == null) {
             return;
         }
-        SharedPreferences prefs = context.getSharedPreferences("tty_api_sync", 0);
-        String state = prefs.getString("state", null);
-        String storedEtag = prefs.getString("etag", null);
-        final String etag = state != null ? storedEtag : null;
+        SharedPreferences sharedPreferences = context.getSharedPreferences("tty_api_sync", 0);
+        String string = sharedPreferences.getString("state", null);
+        final String string2 = string == null ? null : sharedPreferences.getString("etag", null);
         try {
             Callable callable = new Callable() {
                 @Override
                 public final Object call() {
-                    return cn.a(etag, context);
+                    try {
+                        return cn.a(string2, context);
+                    } catch (IOException sneaky) {
+                        throw SneakyThrow.sneakyThrow(sneaky);
+                    }
                 }
             };
-            s response = (s) (z ? t.a(callable) : callable.call());
-            if (response.a != 304) {
-                state = response.a();
+            s sVar = (s) (z ? t.a(callable) : callable.call());
+            if (sVar.a != 304) {
+                string = sVar.a();
             }
-            SharedPreferences.Editor editor = prefs.edit();
-            if (response.a != 304 && state != null) {
-                editor.putString("state", state);
-                editor.putString("etag", response.c);
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            if (sVar.a != 304 && string != null) {
+                edit.putString("state", string);
+                edit.putString("etag", sVar.c);
             }
-            editor.putLong("synced_at", System.currentTimeMillis());
-            editor.remove("failed_at");
-            editor.apply();
-        } catch (Throwable th) {
-            prefs.edit().putLong("failed_at", System.currentTimeMillis()).apply();
-            g7.a(4, g7.a("API sync failed: %s", new Object[]{th}), null);
-            return;
-        }
-        if (state == null) {
-            return;
-        }
-        Object jsonResult;
-        try {
-            jsonResult = ResultCompat.constructor(new JSONObject(state));
-        } catch (Throwable th) {
-            jsonResult = ResultCompat.constructor(ResultKt.createFailure(th));
-        }
-        JSONObject json = (JSONObject) (ResultCompat.isFailure(jsonResult) ? null : jsonResult);
-        if (json == null) {
-            return;
-        }
-        if (e) {
-            String badges = json.optString("badges");
-            if (badges.length() > 0) {
-                String supportersInit = v1.b;
-                String cachedEtag = null;
-                if (x0.b(context).exists()) {
-                    String raw = x0.a(new File(x0.a(context), "supporters_cache.etag"));
-                    cachedEtag = TextUtils.isEmpty(raw) ? null : raw.trim();
-                }
-                if (!Intrinsics.areEqual(badges, cachedEtag)) {
-                    v1.a(context, true, (u1) null);
-                }
-            }
-        }
-        String updates = json.optString("updates");
-        if (updates.length() > 0) {
-            dd.a.getClass();
-            if (!Intrinsics.areEqual(updates, context.getSharedPreferences("tty_ota_catalog", 0).getString("etag", null))) {
-                dd.a();
+            edit.putLong("synced_at", System.currentTimeMillis());
+            edit.remove("failed_at");
+            edit.apply();
+            if (string == null) {
                 return;
             }
+            try {
+                Result.Companion companion3 = Result.Companion;
+                obj2 = ResultCompat.constructor(new JSONObject(string));
+            } catch (Throwable th2) {
+                Result.Companion companion4 = Result.Companion;
+                obj2 = ResultCompat.constructor(ResultKt.createFailure(th2));
+            }
+            JSONObject jSONObject = (JSONObject) (ResultCompat.isFailure(obj2) ? null : obj2);
+            if (jSONObject == null) {
+                return;
+            }
+            a(context, jSONObject, z);
+        } catch (Throwable th3) {
+            sharedPreferences.edit().putLong("failed_at", System.currentTimeMillis()).apply();
+            g7.a(4, g7.a("API sync failed: %s", new Object[]{th3}), null);
         }
-        dd.a.getClass();
-        long checkedAt = context.getSharedPreferences("tty_ota_catalog", 0).getLong("checked_at", 0L);
-        long now = System.currentTimeMillis();
-        if (checkedAt > 0 && checkedAt <= now && now - checkedAt < 21600000L) {
-            return;
-        }
-        dd.a();
     }
 
-    public static final s a(String str, Context context) {
+    public static final s a(String str, Context context) throws IOException {
         String b2 = zm.b("api/v1/sync");
         String a2 = Main.userAgent("Sync");
         dd.a.getClass();
         return t.a(b2, a2, str, 4096, MapsKt.plus(dd.a(context), MapsKt.mapOf(TuplesKt.to("Cache-Control", "no-cache"))));
+    }
+
+    public static void a(Context context, JSONObject jSONObject, boolean z) {
+        RemoteConfig.refresh(jSONObject.optString("config"), false);
+        if (e && RemoteConfig.isFeatureEnabled("badges")) {
+            String badges = jSONObject.optString("badges");
+            if (badges.length() > 0) {
+                String etag = null;
+                if (x0.b(context).exists()) {
+                    etag = x0.a(new File(x0.a(context), "supporters_cache.etag"));
+                    etag = TextUtils.isEmpty(etag) ? null : etag.trim();
+                }
+                if (!Intrinsics.areEqual(badges, etag)) {
+                    v1.a(context, true, (u1) null);
+                }
+            }
+        }
+        if (e) {
+            final String banners = jSONObject.optString("banners");
+            if (z) {
+                Unit unit = (Unit) t.a(new Callable() {
+                    @Override
+                    public final Object call() {
+                        return cn.a(banners);
+                    }
+                });
+            } else {
+                os.a(banners);
+            }
+        }
+        String updates = jSONObject.optString("updates");
+        if (updates.length() <= 0 || Intrinsics.areEqual(updates, context.getSharedPreferences("tty_ota_catalog", 0).getString("etag", null))) {
+            long checkedAt = context.getSharedPreferences("tty_ota_catalog", 0).getLong("checked_at", 0L);
+            long now = System.currentTimeMillis();
+            if (checkedAt > 0 && checkedAt <= now && now - checkedAt < 21600000) {
+                return;
+            }
+        }
+        dd.a();
+    }
+
+    public static final Unit a(String str) {
+        os.a(str);
+        return Unit.INSTANCE;
     }
 }

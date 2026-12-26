@@ -11,7 +11,12 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+import com.ss.android.ugc.aweme.comment.model.CommentStickerStruct;
 import com.ss.android.ugc.aweme.im.common.model.StickerItem;
 import com.ss.android.ugc.aweme.im.message.template.card.StickerTemplate;
 import com.ss.android.ugc.aweme.im.message.template.component.AttachmentComponent;
@@ -27,6 +32,7 @@ import com.ss.android.ugc.aweme.im.message.template.component.StickerCardFallbac
 import com.ss.android.ugc.aweme.im.message.template.component.UserInfoComponent;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
+import com.windukk.mod.hooks.commentsticker.b;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -40,14 +46,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import com.ss.android.ugc.aweme.comment.model.CommentStickerStruct;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class z2 {
     public static final ThreadLocal a = new ThreadLocal();
     public static final Set b = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
@@ -55,10 +54,10 @@ public abstract class z2 {
     public static void a() {
         try {
             v9 v9Var = c8.a;
-            Class<?> cls = Class.forName("X.0kMj");
+            Class<?> cls = Class.forName("X.12nS");
             HookBridge.hookAllMethods(cls, c8.a.c[0], new v2(c8.b.a(cls)));
             v9 v9Var2 = d8.a;
-            HookBridge.hookAllMethods(Class.forName("X.0kLp"), d8.a.c[0], new w2());
+            HookBridge.hookAllMethods(Class.forName("X.12mT"), d8.a.c[0], new w2());
             v9 v9Var3 = com.windukk.mod.n.a;
             HookBridge.hookMethod(v9Var3.a(Class.forName(v9Var3.a.b), new Class[0]), new com.windukk.mod.hooks.commentsticker.a());
             String decrypt = "Initialised";
@@ -74,9 +73,10 @@ public abstract class z2 {
 
     public static void b() {
         try {
-            Class cls = Integer.TYPE;
-            Class cls2 = Long.TYPE;
-            com.windukk.mod.hooks.commentsticker.b bVar = new com.windukk.mod.hooks.commentsticker.b(StickerTemplate.class.getConstructor(ImageComponent.class, StickerCardFallbackInfoComponent.class, UserInfoComponent.class, String.class, cls, cls, MixStudioComponent.class, AvatarDuoInfoComponent.class, List.class, cls2, cls2, AttachmentComponent.class, PreviewHintComponent.class, BaseRequestComponent.class, BaseResponseComponent.class, BaseHeaderComponent.class, BaseFooterComponent.class, AttachmentComponent.class));
+            Class<?> cls = Class.forName("com.ss.android.ugc.aweme.im.message.template.component.SAOutfitInfoComponent");
+            Class cls2 = Integer.TYPE;
+            Class cls3 = Long.TYPE;
+            b bVar = new b(StickerTemplate.class.getConstructor(ImageComponent.class, StickerCardFallbackInfoComponent.class, UserInfoComponent.class, String.class, cls2, cls2, MixStudioComponent.class, AvatarDuoInfoComponent.class, cls, List.class, cls3, cls3, AttachmentComponent.class, PreviewHintComponent.class, BaseRequestComponent.class, BaseResponseComponent.class, BaseHeaderComponent.class, BaseFooterComponent.class, AttachmentComponent.class));
             w7[] w7VarArr = {com.windukk.mod.o.a, com.windukk.mod.o.b, com.windukk.mod.o.c};
             for (int i = 0; i < 3; i++) {
                 w7 w7Var = w7VarArr[i];
@@ -115,7 +115,7 @@ public abstract class z2 {
         List list;
         try {
             e9 e9Var = com.windukk.mod.g.a;
-            Class<?> cls = Class.forName("X.1EUf");
+            Class<?> cls = Class.forName("X.0wFr");
             boolean z = false;
             StickerTemplate stickerTemplate = (StickerTemplate) com.windukk.mod.g.b.a(cls, StickerItem.class, Context.class, AttachmentComponent.class, String.class, BaseHeaderComponent.class).invoke(com.windukk.mod.g.a.a(cls).get(null), stickerItem, context, null, null, null);
             if (stickerTemplate != null && (imageComponent = stickerTemplate.imageComponent) != null && (list = imageComponent.urls) != null && !list.isEmpty()) {
@@ -186,7 +186,7 @@ public abstract class z2 {
         }
         Context context = anchor.getContext();
         v9 buttonVariant = qb.a;
-        TextView button = (TextView) Class.forName("X.0AoG").getConstructor(Context.class).newInstance(context);
+        TextView button = (TextView) Class.forName("X.031L").getConstructor(Context.class).newInstance(context);
         button.setText(k7.a("sticker_download"));
         String styleField = sibling != null ? b8.c.c[0] : b8.b.c[0];
         try {
@@ -194,7 +194,7 @@ public abstract class z2 {
             if (style != null) {
                 Object variant = a(style, a8.a.c[0]);
                 if (variant instanceof Integer) {
-                    qb.a.a(Class.forName("X.0AoG"), Integer.TYPE).invoke(button, (Integer) variant);
+                    qb.a.a(Class.forName("X.031L"), Integer.TYPE).invoke(button, (Integer) variant);
                 }
             }
         } catch (Throwable th) {
@@ -400,13 +400,13 @@ public abstract class z2 {
             w3 w3Var = w3.a;
             String decrypt2 = "Videos";
             w3Var.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("803KlC0Zs675e3nceKa1xVsKN8hNcPD/438HIIROe+Q=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt2));
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), new StringBuilder().append("SakeTok/").append(decrypt2).toString());
             file.mkdirs();
         } else {
             w3 w3Var2 = w3.a;
             String decrypt3 = "Photos";
             w3Var2.getClass();
-            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), dm.a("iCsvJRTSFVxuFLQX5f792NLUehdGiTTwfdU0MZifUh0=", "S1gnLtWjSYGKAfWv", "aes", new StringBuilder(), decrypt3));
+            file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), new StringBuilder().append("SakeTok/").append(decrypt3).toString());
             file.mkdirs();
         }
         file.mkdirs();

@@ -28,6 +28,7 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
@@ -35,8 +36,6 @@ import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.jvm.internal.StringCompanionObject;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class m4 {
     public static final m4 a = new m4();
 
@@ -85,7 +84,7 @@ public final class m4 {
                 list = CollectionsKt.emptyList();
             }
             final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            final fc b = new fc(activity).b((CharSequence) k7.a("download_quality_title", "Качество загрузки"));
+            final fc b = new fc(activity).b(k7.a("download_quality_title", "Качество загрузки"));
             jc jcVar = b.b;
             final LinearLayout a2 = b.a(4);
             b.a().addView(b.a((View) a2, 0.58f));
@@ -173,6 +172,7 @@ public final class m4 {
         String decrypt;
         String str;
         String str2;
+        boolean z;
         LinearLayout linearLayout2;
         linearLayout.removeAllViews();
         for (final e4 e4Var : (Iterable<e4>) objectRef.element) {
@@ -208,8 +208,7 @@ public final class m4 {
                 }
                 String joinToString$default = CollectionsKt.joinToString$default(CollectionsKt.distinct(arrayList2), "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
                 int size2 = e4Var.b.size();
-                boolean z = true;
-                if (Intrinsics.areEqual(Locale.getDefault().getLanguage(), "ru")) {
+                if (SetsKt.setOf(new String[]{"ru", "uk", "be"}).contains(Locale.getDefault().getLanguage())) {
                     int i2 = size2 % 100;
                     int i3 = size2 % 10;
                     if (11 <= i2 && i2 < 15) {
@@ -234,10 +233,7 @@ public final class m4 {
                 z = true;
                 if (!(list2 instanceof Collection) || !list2.isEmpty()) {
                     Iterator it2 = list2.iterator();
-                    while (true) {
-                        if (!it2.hasNext()) {
-                            break;
-                        }
+                    while (it2.hasNext()) {
                         if (!((o3) it2.next()).b()) {
                             z = false;
                             break;
@@ -269,32 +265,39 @@ public final class m4 {
         }
     }
 
-    public static final void b(e4 e4Var, m4 m4Var, Activity activity, final AtomicBoolean atomicBoolean, final fc fcVar, final p3 p3Var) {
+    public static final void b(e4 e4Var, m4 m4Var, Activity activity, AtomicBoolean atomicBoolean, fc fcVar, p3 p3Var) {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
-            final fc b = new fc(activity).b((CharSequence) k7.a("download_quality_variants_title", "Варианты загрузки"));
-            b.u = 0.0f;
-            LinearLayout a2 = b.a(4);
-            for (final o3 o3Var : (Iterable<o3>) e4Var.b) {
+            final fc fcVar2 = new fc(activity).b(k7.a("download_quality_variants_title", "Варианты загрузки"));
+            fcVar2.u = 0.0f;
+            LinearLayout a2 = fcVar2.a(4);
+            for (final o3 o3Var : (List<o3>) e4Var.b) {
                 m4Var.getClass();
-                LinearLayout a3 = a(b, c(o3Var), a(o3Var), b(o3Var), false, Intrinsics.areEqual(o3Var, CollectionsKt.firstOrNull(e4Var.b)), o3Var.b());
-                b.a(a3, new Runnable() {
+                LinearLayout a3 = a(fcVar2, c(o3Var), a(o3Var), b(o3Var), false, Intrinsics.areEqual(o3Var, CollectionsKt.firstOrNull(e4Var.b)), o3Var.b());
+                final AtomicBoolean atomicBoolean2 = atomicBoolean;
+                final fc fcVar3 = fcVar;
+                final p3 p3Var2 = p3Var;
+                fcVar2.a(a3, new Runnable() {
                     @Override
                     public final void run() {
-                        m4.a(atomicBoolean, b, fcVar, p3Var, o3Var);
+                        m4.a(atomicBoolean2, fcVar2, fcVar3, p3Var2, o3Var);
                     }
                 });
                 a2.addView(a3);
+                atomicBoolean = atomicBoolean2;
+                fcVar = fcVar3;
+                p3Var = p3Var2;
             }
-            b.a().addView(b.a((View) a2, 0.58f));
-            b.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
+            final fc fcVar4 = fcVar;
+            fcVar2.a().addView(fcVar2.a((View) a2, 0.58f));
+            fcVar2.c(k7.a("download_quality_cancel", "Отмена"), new Runnable() {
                 @Override
                 public final void run() {
-                    m4.a(b, fcVar);
+                    m4.a(fcVar2, fcVar4);
                 }
             });
-            obj = ResultCompat.constructor(Boolean.valueOf(b.g()));
+            obj = ResultCompat.constructor(Boolean.valueOf(fcVar2.g()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -326,7 +329,7 @@ public final class m4 {
                 StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
                 a2 = String.format(Locale.US, "%.1f Mbps", Arrays.copyOf(new Object[]{Float.valueOf(i / 1000000.0f)}, 1));
             } else {
-                a2 = d3.a("hAVru/vItvWNCJosAJ44j0BvDhilxzqWzPOiYZ1+b+Q=", "rvLLejkQbpS9V5c4", "aes", new StringBuilder().append(Math.max(1, i / 1000)));
+                a2 = new StringBuilder().append(Math.max(1, i / 1000)).append(" Kbps").toString();
             }
             arrayList.add(a2);
         }
@@ -460,7 +463,7 @@ public final class m4 {
             } else {
                 a2 = k7.a("download_quality_unknown", "Неизвестно");
             }
-            arrayList.add(new e4(a2, list2));
+            arrayList.add(new e4(list2, a2));
         }
         ArrayList arrayList3 = new ArrayList();
         for (Object obj4 : list) {
@@ -469,7 +472,7 @@ public final class m4 {
             }
         }
         if (!arrayList3.isEmpty()) {
-            arrayList.add(new e4(k7.a("download_quality_audio_only", "Только звук"), arrayList3));
+            arrayList.add(new e4(arrayList3, k7.a("download_quality_audio_only", "Только звук")));
         }
         return arrayList;
     }
@@ -496,57 +499,56 @@ public final class m4 {
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        TextView a2 = fcVar.a(14.0f, true, fcVar.h);
-        a2.setText(str);
+        TextView c = fcVar.c(str);
         if (z2) {
-            a2.setTextColor(fcVar.e);
+            c.setTextColor(fcVar.e);
         }
-        a2.setMaxLines(1);
-        linearLayout2.addView(a2);
+        c.setMaxLines(1);
+        linearLayout2.addView(c);
         if (!StringsKt.isBlank(str2)) {
-            TextView a3 = fcVar.a(14.0f, false, fcVar.i);
-            a3.setText(str2);
-            a3.setMaxLines(1);
+            TextView a2 = fcVar.a(14.0f, false, fcVar.i);
+            a2.setText(str2);
+            a2.setMaxLines(1);
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
             layoutParams.setMarginStart(Main.dp(8.0f));
             Unit unit = Unit.INSTANCE;
-            linearLayout2.addView(a3, layoutParams);
+            linearLayout2.addView(a2, layoutParams);
         }
         linearLayout.addView(linearLayout2);
         if (!StringsKt.isBlank(str3)) {
-            TextView a4 = fcVar.a(14.0f, false, fcVar.i);
-            a4.setText(str3);
-            a4.setMaxLines(1);
+            TextView a3 = fcVar.a(14.0f, false, fcVar.i);
+            a3.setText(str3);
+            a3.setMaxLines(1);
             LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
             layoutParams2.topMargin = Main.dp(5.0f);
             Unit unit2 = Unit.INSTANCE;
-            linearLayout.addView(a4, layoutParams2);
+            linearLayout.addView(a3, layoutParams2);
         }
         if (!StringsKt.isBlank("")) {
-            TextView a5 = fcVar.a(11.0f, false, fcVar.i);
-            a5.setText("");
-            a5.setMaxLines(1);
-            a5.setEllipsize(TextUtils.TruncateAt.END);
+            TextView a4 = fcVar.a(11.0f, false, fcVar.i);
+            a4.setText("");
+            a4.setMaxLines(1);
+            a4.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
             layoutParams3.topMargin = Main.dp(3.0f);
             Unit unit3 = Unit.INSTANCE;
-            linearLayout.addView(a5, layoutParams3);
+            linearLayout.addView(a4, layoutParams3);
         }
         e.addView(linearLayout, fc.h());
         if (z2) {
-            String a6 = k7.a("download_quality_best", "Лучшее");
-            TextView a7 = fcVar.a(12.0f, false, -1);
-            a7.setText(a6);
-            a7.setGravity(17);
-            a7.setSingleLine(true);
-            a7.setPadding(Main.dp(12.0f), Main.dp(8.0f), Main.dp(12.0f), Main.dp(8.0f));
+            String a5 = k7.a("download_quality_best", "Лучшее");
+            TextView a6 = fcVar.a(12.0f, false, -1);
+            a6.setText(a5);
+            a6.setGravity(17);
+            a6.setSingleLine(true);
+            a6.setPadding(Main.dp(12.0f), Main.dp(8.0f), Main.dp(12.0f), Main.dp(8.0f));
             int i = fcVar.e;
-            float a8 = Main.dp(60.0f);
+            float a7 = Main.dp(60.0f);
             GradientDrawable gradientDrawable = new GradientDrawable();
             gradientDrawable.setColor(i);
-            gradientDrawable.setCornerRadius(a8);
-            a7.setBackground(gradientDrawable);
-            e.addView(a7);
+            gradientDrawable.setCornerRadius(a7);
+            a6.setBackground(gradientDrawable);
+            e.addView(a6);
         }
         if (z) {
             e.addView(fcVar.i());

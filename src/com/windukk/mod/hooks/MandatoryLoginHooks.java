@@ -1,18 +1,22 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
+import Z.g7;
+import Z.h6;
+import Z.i6;
+import Z.j6;
+import Z.k6;
+import Z.l6;
+import Z.m6;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.widget.TextView;
 import com.windukk.hook.HookBridge;
+import com.windukk.mod.Main;
+import java.io.File;
 import java.util.HashMap;
 import java.util.function.Supplier;
 
-import com.windukk.mod.Main;
-import java.io.File;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class MandatoryLoginHooks {
     public static volatile Typeface a;
     public static volatile String b;

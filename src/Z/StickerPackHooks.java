@@ -26,13 +26,13 @@ import org.json.JSONObject;
 /**
  * SakeTok: the user's sticker packs inside TikTok's sticker panel (comments and DMs share it).
  *
- * Tabs: StickerPanelAssemViewModel.z93() flattens its per-section map (LLJJIJIL, X.0NKZ -> tabs) into the tab
+ * Tabs: StickerPanelAssemViewModel.Ma3() flattens its per-section map (LL, X.0LDr -> tabs) into the tab
  * row. Around that call the CURATED_SETS / SET_STICKERS lists are swapped for copies with the user's packs in
- * front (X.0hT0 tabs over a synthetic StickerSetInfo) and hidden TikTok packs left out, then put back. A pack's
+ * front (X.12p9 tabs over a synthetic StickerSetInfo) and hidden TikTok packs left out, then put back. A pack's
  * page loads from the sticker repository cache, which Z.StickerPacks.publish fills.
  *
- * "Add to pack": a long-press on a sticker in the panel builds a MenuRow list for X.0kMd.LIZ, which gets one
- * more row; a long-press on a sticker in a comment (X.0kMq) builds a tooltip whose content gets one more line.
+ * "Add to pack": a long-press on a sticker in the panel builds a MenuRow list for X.12mm.LIZ, which gets one
+ * more row; a long-press on a sticker in a comment (X.12np) builds a tooltip whose content gets one more line.
  */
 public final class StickerPackHooks {
     static final WeakHashMap<Object, Boolean> panels = new WeakHashMap<>();
@@ -45,7 +45,7 @@ public final class StickerPackHooks {
     static Class<?> itemClass;
     static Object keyCurated;
     static Object keySets;
-    static Method z93;
+    static Method rebuildTabs;
     static Method config;
     static Constructor<?> rowCtor;
     static Method lineFactory;
@@ -77,8 +77,9 @@ public final class StickerPackHooks {
             StickerPacks.error("long-press trace failed", th);
         }
         try {
-            hookSend(load("X.1EUg"));
-            pin(load("X.0YUz"), "emit", null);
+            hookSend(load("X.0wFj"));
+            pin(load("X.0w8q"), "emit", null);
+            pin(load("X.0wFt"), "emit", null);
         } catch (Throwable th) {
             StickerPacks.error("DM send hook failed", th);
         }
@@ -111,9 +112,9 @@ public final class StickerPackHooks {
     }
 
     /**
-     * In a DM a sticker from a TikTok set goes out as a SetSticker (LJ), a favourite as a StickerItem (LIZJ); the
-     * server refuses a favourite sent the SetSticker way (no set id), which leaves the message with a "!". A pack
-     * sticker that was a favourite, or has no set, is sent the favourite way.
+     * In a DM a sticker from a TikTok set goes out as a SetSticker (LJIILLIIL), a favourite as a StickerItem (LJIIIZ); the
+     * server refuses a favourite sent the SetSticker way (no set id), which leaves the message with a "!".
+     * StickerPacks.sendAsItem says which way a pack sticker goes.
      */
     static void hookSend(Class<?> cls) {
         synchronized (sendClasses) {
@@ -125,9 +126,9 @@ public final class StickerPackHooks {
         Method favSend = null;
         for (Method m : cls.getDeclaredMethods()) {
             Class<?>[] t = m.getParameterTypes();
-            if (m.getName().equals("LJ") && t.length == 12 && t[4] == SetSticker.class) {
+            if (m.getName().equals("LJIILLIIL") && t.length == 12 && t[4] == SetSticker.class) {
                 setSend = m;
-            } else if (m.getName().equals("LIZJ") && t.length == 13 && t[4] == StickerItem.class) {
+            } else if (m.getName().equals("LJIIIZ") && t.length == 13 && t[4] == StickerItem.class) {
                 favSend = m;
             }
         }
@@ -149,7 +150,7 @@ public final class StickerPackHooks {
                     }
                     long id = ((SetSticker) s).stickerId.longValue();
                     JSONObject o = StickerPacks.packedSticker(id);
-                    if (o == null || (o.has("set") && !"fav".equals(o.optString("src")))) {
+                    if (o == null || !StickerPacks.sendAsItem(o)) {
                         return;
                     }
                     try {
@@ -302,22 +303,23 @@ public final class StickerPackHooks {
 
     static void hookTabs() throws Exception {
         Class<?> vm = load("com.ss.android.ugc.aweme.viewmodel.StickerPanelAssemViewModel");
-        Class<?> sections = load("X.0NKZ");
+        Class<?> sections = load("X.0LDr");
         keyCurated = sections.getDeclaredField("CURATED_SETS").get(null);
         keySets = sections.getDeclaredField("SET_STICKERS").get(null);
-        tabClass = load("X.0hT0");
-        z93 = vm.getDeclaredMethod("z93");
-        config = vm.getDeclaredMethod("A93");
-        z93.setAccessible(true);
+        tabClass = load("X.12p9");
+        rebuildTabs = vm.getDeclaredMethod("Ma3");
+        config = vm.getDeclaredMethod("Na3");
+        rebuildTabs.setAccessible(true);
         config.setAccessible(true);
-        HookBridge.hookMethod(z93, new TabsHook());
-        pin(vm, "N93", null);
-        pin(load("Y.AgS280S0100000_19_I1"), "emit$24", null);
+        HookBridge.hookMethod(rebuildTabs, new TabsHook());
+        pin(vm, "ab3", null);
+        pin(load("Y.AgS266S0100000_28_I1"), "emit$23", null);
+        pin(load("Y.AgS264S0100000_26_I1"), "emit$45", null);
         // pack pages ask the sticker repository for a set; the classes known in the base APK get the hook now,
         // the one TikTok really uses (from a dynamic feature module) when the panel first builds its tabs
-        hookRepo(load("X.0DNP"));
-        hookRepo(load("X.0kKx"));
-        pin(load("X.0kNt"), "invokeSuspend", null);
+        hookRepo(load("X.0Jbs"));
+        hookRepo(load("X.12ly"));
+        pin(load("X.12oN"), "invokeSuspend", null);
         StickerPacks.debug("tab hook installed");
     }
 
@@ -331,7 +333,7 @@ public final class StickerPackHooks {
                     panels.put(vm, Boolean.TRUE);
                 }
                 @SuppressWarnings("unchecked")
-                Map<Object, List<Object>> map = (Map<Object, List<Object>>) StickerPacks.get(vm, "LLJJIJIL");
+                Map<Object, List<Object>> map = (Map<Object, List<Object>>) StickerPacks.get(vm, "LL");
                 List<?> order = (List<?>) StickerPacks.get(config.invoke(vm), "LL");
                 Object target = order.contains(keyCurated) ? keyCurated : order.contains(keySets) ? keySets : null;
                 if (map == null || target == null) {
@@ -382,6 +384,7 @@ public final class StickerPackHooks {
                 StickerPacks.remember(seen);
                 StickerPacks.publish(packs);
                 StickerPacks.cleanFavourites();
+                StickerRefresh.run();
                 String line = "tabs: section " + target + ", " + mine.size() + " own, " + seen.size() + " TikTok";
                 if (!line.equals(lastTabs)) {
                     lastTabs = line;
@@ -428,7 +431,7 @@ public final class StickerPackHooks {
     static void refresh() {
         main.post(() -> {
             StickerPacks.publish(StickerPacks.packs());
-            if (z93 == null) {
+            if (rebuildTabs == null) {
                 return;
             }
             ArrayList<Object> list;
@@ -437,7 +440,7 @@ public final class StickerPackHooks {
             }
             for (Object vm : list) {
                 try {
-                    z93.invoke(vm);
+                    rebuildTabs.invoke(vm);
                 } catch (Throwable th) {
                     StickerPacks.error("panel refresh failed", th);
                 }
@@ -465,7 +468,7 @@ public final class StickerPackHooks {
             try {
                 Object p = popup;
                 if (p == null && owner != null) {
-                    p = StickerPacks.get(owner, "LJJIII");
+                    p = StickerPacks.get(owner, "LJJII");
                 }
                 dismiss(p);
             } catch (Throwable th) {
@@ -494,7 +497,7 @@ public final class StickerPackHooks {
             id = context.getResources().getIdentifier("icon_bookmark_collection", "raw", context.getPackageName());
         } catch (Throwable th) {
         }
-        return id != 0 ? id : 0x7f010319;
+        return id != 0 ? id : 0x7f01031c;
     }
 
     static Object unit() throws Exception {
@@ -532,7 +535,7 @@ public final class StickerPackHooks {
     }
 
     static void hookPanelMenu() throws Exception {
-        Class<?> helper = load("X.0kMd");
+        Class<?> helper = load("X.12mm");
         Method show = null;
         for (Method m : helper.getDeclaredMethods()) {
             Class<?>[] types = m.getParameterTypes();
@@ -542,14 +545,14 @@ public final class StickerPackHooks {
             }
         }
         if (show == null) {
-            throw new NoSuchMethodException("X.0kMd.LIZ(Context, View, ViewGroup, List, ...)");
+            throw new NoSuchMethodException("X.12mm.LIZ(Context, View, ViewGroup, List, ...)");
         }
-        itemClass = load("X.0kN2");
-        rowCtor = load("X.0kMc").getConstructor(CharSequence.class, Integer.class,
+        itemClass = load("X.12pE");
+        rowCtor = load("X.12ml").getConstructor(CharSequence.class, Integer.class,
                 load("kotlin.jvm.functions.Function1"), boolean.class, load("kotlin.jvm.functions.Function0"));
         HookBridge.hookMethod(show, new PanelMenuHook());
-        pin(load("X.0kR9"), "LJIILIIL", null);
-        pin(load("X.0kMb"), "LIZ", "sticker long-press menu (0kMb)");
+        pin(load("X.12qj"), "LJIILIIL", null);
+        pin(load("X.12mk"), "LIZ", "sticker long-press menu (0kMb)");
         StickerPacks.debug("panel menu hook installed");
     }
 
@@ -670,9 +673,9 @@ public final class StickerPackHooks {
     }
 
     static void hookCommentMenu() throws Exception {
-        Method press = load("X.0kMq").getDeclaredMethod("invokeSuspend", Object.class);
-        Method build = load("X.0Jws").getDeclaredMethod("LIZIZ");
-        lineFactory = load("X.0HQ9").getDeclaredMethod("LIZJ", View.class, CharSequence.class, int.class);
+        Method press = load("X.12np").getDeclaredMethod("invokeSuspend", Object.class);
+        Method build = load("X.0NWd").getDeclaredMethod("LIZIZ");
+        lineFactory = load("X.0O3g").getDeclaredMethod("LIZJ", View.class, CharSequence.class, int.class);
         lineFactory.setAccessible(true);
         HookBridge.hookMethod(press, new HookMethod() {
             @Override
@@ -686,12 +689,12 @@ public final class StickerPackHooks {
             }
         });
         HookBridge.hookMethod(build, new TooltipHook());
-        pin(load("X.0kMp"), "onLongClick", "comment sticker long-press (0kMp)");
+        pin(load("X.12nq"), "onLongClick", "comment sticker long-press (0kMp)");
         HookBridge.deoptimizeMethod(press);
         StickerPacks.debug("comment menu hook installed");
     }
 
-    /** Adds the line to the tooltip X.0kMq is building (its content is one line, or a vertical LinearLayout). */
+    /** Adds the line to the tooltip X.12np is building (its content is one line, or a vertical LinearLayout). */
     static final class TooltipHook extends HookMethod {
         @Override
         public void beforeHookedMethod(HookMethod.HookMethodParam p) {
@@ -734,7 +737,7 @@ public final class StickerPackHooks {
                     content.setOnClickListener(v -> {
                         whole.onClick(v);
                         try {
-                            dismiss(StickerPacks.get(owner, "LJJIII"));
+                            dismiss(StickerPacks.get(owner, "LJJII"));
                         } catch (Throwable th) {
                         }
                     });

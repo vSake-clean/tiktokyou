@@ -7,9 +7,6 @@
                (the stub is excluded from the dex).
   payload.dex  the bundled payload (Gradle build/classes/java/main) -> d8.
 
-The a/a.class helper is stripped from mod-lib.jar on the fly: it shadows
-the package name `a` for javac (same-package class a.b/a.c collisions).
-
 Usage:
   python3 tools/build_dex.py [--out build/mod-dex]
       [--javac <path>] [--d8 <path>] [--android-jar <path>]
@@ -22,7 +19,6 @@ import pathlib
 import shutil
 import subprocess
 import sys
-import zipfile
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
@@ -58,12 +54,9 @@ def run(cmd):
 def filtered_support_jar(support_jar: pathlib.Path, dest: pathlib.Path) -> pathlib.Path:
     with zipfile.ZipFile(support_jar) as zin, \
             zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as zout:
-        removed = lsposed = 0
+        lsposed = 0
         for item in zin.infolist():
             n = item.filename
-            if n == "a/a.class" or n.startswith("a/a$"):
-                removed += 1
-                continue
             # HiddenApiBypass ships with the runtime shim (reference stable dex,
             # carried over by patch_apk.py). The partial copy compiled from
             # src/org lacks HiddenApiBypass/LSPass and would shadow the shim's
@@ -73,7 +66,7 @@ def filtered_support_jar(support_jar: pathlib.Path, dest: pathlib.Path) -> pathl
                 continue
             zout.writestr(item, zin.read(n))
     print(f"support jar: {support_jar.name} -> {dest.name} "
-          f"(removed {removed} a/a entries, {lsposed} org/lsposed entries)")
+          f"(skipped {lsposed} org/lsposed entries)")
     return dest
 
 
@@ -159,7 +152,7 @@ def main() -> int:
                   "(set ANDROID_HOME/ANDROID_JAR/JAVA_HOME or pass flags)")
             return 1
     args.out.mkdir(parents=True, exist_ok=True)
-    lib_jar = filtered_support_jar(args.support_jar, args.out / "hook.jar")
+    lib_jar = args.support_jar
     ni_jar = args.ni_shikatu_jar
     hap_jar = args.hiddenapibypass_jar
 

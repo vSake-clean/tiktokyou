@@ -1,12 +1,18 @@
 package Z;
 
+import java.io.IOException;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import com.ss.android.ugc.aweme.base.model.UrlModel;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.Video;
+import com.windukk.mod.hooks.download.DownloadMediaStoreHooks;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -17,15 +23,10 @@ import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
-import ni.shikatu.kotlin.jvm.functions.Function1;
-import ni.shikatu.kotlin.text.StringsKt;
-import com.ss.android.ugc.aweme.base.model.UrlModel;
-import com.windukk.mod.hooks.download.DownloadMediaStoreHooks;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Map;
 import ni.shikatu.kotlin.collections.MapsKt;
+import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
+import ni.shikatu.kotlin.text.StringsKt;
 import ni.shikatu.kotlinx.serialization.json.JsonArray;
 import ni.shikatu.kotlinx.serialization.json.JsonElement;
 import ni.shikatu.kotlinx.serialization.json.JsonElementKt;
@@ -33,8 +34,6 @@ import ni.shikatu.kotlinx.serialization.json.JsonNull;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 import ni.shikatu.kotlinx.serialization.json.JsonPrimitive;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class o4 {
     public static final o4 a;
     public static final ExecutorService b;
@@ -138,7 +137,7 @@ public final class o4 {
         try {
             Result.Companion companion = Result.Companion;
             o4Var.getClass();
-            obj = ResultCompat.constructor(a(str, video));
+            obj = ResultCompat.constructor(a(video, str));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -175,17 +174,17 @@ public final class o4 {
         function1.invoke(list);
     }
 
-// Web enrichment: downloads https://www.tiktok.com/@_/video/<id> with a desktop Chrome user agent, reads the
+    // Web enrichment: downloads https://www.tiktok.com/@_/video/<id> with a desktop Chrome user agent, reads the
     // __UNIVERSAL_DATA_FOR_REHYDRATION__ JSON (webapp.video-detail or webapp.reflow.video.detail ->
     // itemInfo.itemStruct.video) and turns its bitrateInfo/bitrateAudioInfo into o3 choices. Requests for the
     // returned URLs carry the page's cookies, User-Agent and Referer. DASH entries are paired with an audio track.
-    public static List a(String awemeId, Video video) {
+    public static List a(Video video, String awemeId) throws IOException {
         for (int i = 0; i < awemeId.length(); i++) {
             if (!Character.isDigit(awemeId.charAt(i))) {
                 throw new IllegalArgumentException("Unexpected aweme id".toString());
             }
         }
-        String pageUrl = dm.a("Fh3Uu+phCPMXzvGuM0ZUYoVirVGdqbkKij0hyx9Bt1WYFl8ws6s8sucBdVZhyUXw2BvyOuyXjr9bp3O9zvnmJw==", "Qey8l42EuETjA3as", "aes", new StringBuilder(), awemeId);
+        String pageUrl = new StringBuilder().append("https://www.tiktok.com/@_/video/").append(awemeId).toString();
         s response = t.a(pageUrl, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36", (String) null, 2097152, MapsKt.emptyMap());
         String html = response.a();
         if (html == null) {
@@ -344,7 +343,7 @@ public final class o4 {
                             }
                         }
                         String fileId = v4.b(new String[]{v4.c(audio, "FileId"), v4.c(audio, "fileId"), v4.c(audio, "file_id")});
-                        UrlModel audioUrl = v4.b(fileId, urls);
+                        UrlModel audioUrl = v4.b(urls, fileId);
                         if (audioUrl != null) {
                             audioUrl.size = v4.a(new long[]{v4.b(audio, "AudioDataSize"), v4.b(audio, "audioDataSize"), v4.b(audio, "audio_data_size")});
                             String codec = null;
@@ -406,7 +405,7 @@ public final class o4 {
             }
             v4.a(urlList, (List) urls);
             String urlKey = v4.b(new String[]{v4.c(playAddr, "UrlKey"), v4.c(playAddr, "urlKey"), v4.c(playAddr, "url_key")});
-            UrlModel url = v4.b(urlKey, urls);
+            UrlModel url = v4.b(urls, urlKey);
             if (url == null) {
                 continue;
             }
@@ -419,7 +418,7 @@ public final class o4 {
             if (codec == null) {
                 codec = v4.b(new String[]{v4.c(entry, "CodecType"), v4.c(entry, "codecType"), v4.c(entry, "codec_type")});
             }
-            String label = io.a("vHyvkL8uSdfNIcoE6/cCopnctQp+Y4v7cW08H0d0j72pLILziAFueIFQY2uyKNRa", "zn34dbfyVHauodZO", "aes", new StringBuilder(), gearName).append("]").toString();
+            String label = new StringBuilder().append("web.bitrateInfo[").append(gearName).append("]").toString();
             String extraJson = v4.c(entry, "VideoExtra");
             JsonElement extraElement = extraJson != null ? e7.b(extraJson) : null;
             JsonObject extra = extraElement instanceof JsonObject ? (JsonObject) extraElement : null;

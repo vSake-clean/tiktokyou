@@ -17,8 +17,6 @@ import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class d4 {
     public static final AtomicBoolean a = new AtomicBoolean(false);
     public static final ThreadLocal b = new ThreadLocal();
@@ -44,14 +42,9 @@ public final class d4 {
         w3.a(contentValues, uri, q4Var.c);
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = t9.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.01Dc");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.015Q");
         String str = t9.a.c[0];
         HookBridge.hookAllMethods(cls, str, new d4$before$1());
         String str2 = t9.b.c[0];
@@ -121,20 +114,10 @@ public final class d4 {
         hookMethodParam.args[3] = a2;
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         e9 e9Var = da.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.14b0");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
-        Field a2;
-        try {
-            a2 = da.a.a(cls);
-        } catch (NoSuchFieldException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1Rcv");
+        Field a2 = da.a.a(cls);
         a2.setAccessible(true);
         HookBridge.hookAllConstructors(cls, new d4$hookPhotoGalleryTempDir$1(new File(Main.getApplicationContext().getCacheDir(), "saketok_photo_save"), a2));
     }

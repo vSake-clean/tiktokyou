@@ -15,8 +15,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class h2 {
     public static final ConcurrentHashMap a;
     public static final String[] b;
@@ -39,7 +37,7 @@ public abstract class h2 {
     public static void b() {
         try {
             v9 v9Var = gb.a;
-            HookBridge.hookAllMethods(Class.forName("X.03uD"), gb.a.c[0], new g2());
+            HookBridge.hookAllMethods(Class.forName("X.04TW"), gb.a.c[0], new g2());
         } catch (Throwable th) {
             String decrypt = "Failed to hook SparkThird bio routes";
             Object obj = g7.a;

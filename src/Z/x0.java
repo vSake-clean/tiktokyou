@@ -14,8 +14,6 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class x0 {
     public static final char[] a;
     public static final char[] b;
@@ -101,7 +99,7 @@ public abstract class x0 {
         return linkedHashMap;
     }
 
-    public static w0 a(String str, String str2) {
+    public static w0 a(String str, String str2) throws IOException {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         linkedHashMap.put("Cache-Control", "no-cache, no-store");
         if (!TextUtils.isEmpty(str2)) {

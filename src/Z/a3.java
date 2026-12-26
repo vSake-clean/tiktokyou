@@ -1,35 +1,41 @@
 package Z;
 
 import com.windukk.hook.HookMethod;
-import java.lang.reflect.Method;
+import com.windukk.stable.RemoteConfig;
 import java.lang.reflect.Field;
-import java.util.HashMap;
-import java.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.Method;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class a3 extends HookMethod {
     final  int a;
     final  Method b;
-    final  String c;
 
-    public a3(int i, Method method, String str) {
+    public a3(int i, Method method) {
         this.a = i;
         this.b = method;
-        this.c = str;
     }
 
 // Original debug logs (">>> JSON/FORCE/DISABLE/OVERRIDE (", ">>> FIELDS ") were stripped by R8.
-    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) {
+    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
         Object[] args = hookMethodParam.args;
         if (args.length <= this.a || !(args[this.a] instanceof String)) {
             return;
         }
         String key = (String) args[this.a];
         Class returnType = this.b.getReturnType();
-        HashMap overrides = b3.a;
-        if (overrides.containsKey(key)) {
+        if (!RemoteConfig.isFeatureEnabled("config_hooks")) {
+            return;
+        }
+        Map overrides = b3.a;
+        if (!overrides.containsKey(key)) {
+            overrides = b3.b();
+        }
+        if (overrides.containsKey(key) && overrides.get(key) == null) {
+            if (!returnType.isPrimitive() && !hookMethodParam.hasThrowable()) {
+                hookMethodParam.setResult((Object) null);
+            }
+        } else if (overrides.containsKey(key)) {
             Object value = overrides.get(key);
             Object original = hookMethodParam.getResult();
             boolean jsonHandled = false;
@@ -53,7 +59,7 @@ public class a3 extends HookMethod {
                                 }
                             } catch (Throwable th) {
                                 Object obj = g7.a;
-                                g7.a(6, String.valueOf(dm.a("07iXf8yMM0KqlEyudpMF3iXlAx21MPzScAf/N/5nEa3X4sY4EN33m9mR/BYN6H0wkzbo2VDK1wtGVudKPSmJbg==", "DTKhokwRxHkABN6L", "aes", new StringBuilder(), key)), th);
+                                g7.a(6, String.valueOf(new StringBuilder().append("Failed to parse JSON override for ").append(key).toString()), th);
                                 parsed = null;
                             }
                         }
@@ -92,58 +98,54 @@ public class a3 extends HookMethod {
                     hookMethodParam.setResult(forced);
                 } else {
                     boolean valueType = returnType == Void.TYPE || returnType == Void.class || returnType.isPrimitive() || returnType == Boolean.class || returnType == Integer.class || returnType == Long.class || returnType == Float.class || returnType == Double.class || returnType == String.class;
-                    if (!valueType && (value == null || disabled)) {
+                    if (!valueType && disabled) {
                         hookMethodParam.setResult(b3.a(hookMethodParam.args, returnType));
                     } else {
                         Object converted = value;
-                        if (value != null) {
-                            try {
-                                if (returnType == Boolean.TYPE || returnType == Boolean.class) {
-                                    if (!(value instanceof Boolean)) {
-                                        if (value instanceof Number) {
-                                            converted = Boolean.valueOf(((Number) value).intValue() != 0);
-                                        } else if (value instanceof String) {
-                                            converted = Boolean.valueOf(Boolean.parseBoolean((String) value));
-                                        }
-                                    }
-                                } else if (returnType == Integer.TYPE || returnType == Integer.class) {
+                        try {
+                            if (returnType == Boolean.TYPE || returnType == Boolean.class) {
+                                if (!(value instanceof Boolean)) {
                                     if (value instanceof Number) {
-                                        converted = Integer.valueOf(((Number) value).intValue());
-                                    } else if (value instanceof Boolean) {
-                                        converted = Integer.valueOf(((Boolean) value).booleanValue() ? 1 : 0);
+                                        converted = Boolean.valueOf(((Number) value).intValue() != 0);
                                     } else if (value instanceof String) {
-                                        converted = Integer.valueOf(Integer.parseInt((String) value));
+                                        converted = Boolean.valueOf(Boolean.parseBoolean((String) value));
                                     }
-                                } else if (returnType == Long.TYPE || returnType == Long.class) {
-                                    if (value instanceof Number) {
-                                        converted = Long.valueOf(((Number) value).longValue());
-                                    } else if (value instanceof String) {
-                                        converted = Long.valueOf(Long.parseLong((String) value));
-                                    }
-                                } else if (returnType == Float.TYPE || returnType == Float.class) {
-                                    if (value instanceof Number) {
-                                        converted = Float.valueOf(((Number) value).floatValue());
-                                    } else if (value instanceof String) {
-                                        converted = Float.valueOf(Float.parseFloat((String) value));
-                                    }
-                                } else if (returnType == Double.TYPE || returnType == Double.class) {
-                                    if (value instanceof Number) {
-                                        converted = Double.valueOf(((Number) value).doubleValue());
-                                    } else if (value instanceof String) {
-                                        converted = Double.valueOf(Double.parseDouble((String) value));
-                                    }
-                                } else if (returnType == String.class) {
-                                    converted = String.valueOf(value);
                                 }
-                            } catch (Exception e) {
-                                // The raw value is still applied below, as in the bytecode.
-                                Object obj = g7.a;
-                                g7.a(6, String.valueOf("Failed to convert value " + value + " to " + returnType.getName()), e);
+                            } else if (returnType == Integer.TYPE || returnType == Integer.class) {
+                                if (value instanceof Number) {
+                                    converted = Integer.valueOf(((Number) value).intValue());
+                                } else if (value instanceof Boolean) {
+                                    converted = Integer.valueOf(((Boolean) value).booleanValue() ? 1 : 0);
+                                } else if (value instanceof String) {
+                                    converted = Integer.valueOf(Integer.parseInt((String) value));
+                                }
+                            } else if (returnType == Long.TYPE || returnType == Long.class) {
+                                if (value instanceof Number) {
+                                    converted = Long.valueOf(((Number) value).longValue());
+                                } else if (value instanceof String) {
+                                    converted = Long.valueOf(Long.parseLong((String) value));
+                                }
+                            } else if (returnType == Float.TYPE || returnType == Float.class) {
+                                if (value instanceof Number) {
+                                    converted = Float.valueOf(((Number) value).floatValue());
+                                } else if (value instanceof String) {
+                                    converted = Float.valueOf(Float.parseFloat((String) value));
+                                }
+                            } else if (returnType == Double.TYPE || returnType == Double.class) {
+                                if (value instanceof Number) {
+                                    converted = Double.valueOf(((Number) value).doubleValue());
+                                } else if (value instanceof String) {
+                                    converted = Double.valueOf(Double.parseDouble((String) value));
+                                }
+                            } else if (returnType == String.class) {
+                                converted = String.valueOf(value);
                             }
+                        } catch (Exception e) {
+                            // The raw value is still applied below, as in the bytecode.
+                            Object obj = g7.a;
+                            g7.a(6, String.valueOf("Failed to convert value " + value + " to " + returnType.getName()), e);
                         }
-                        if (converted != null) {
-                            hookMethodParam.setResult(converted);
-                        }
+                        hookMethodParam.setResult(converted);
                     }
                 }
             }
@@ -170,7 +172,7 @@ public class a3 extends HookMethod {
                             usable = base != null;
                         } catch (Throwable th) {
                             Object obj = g7.a;
-                            g7.a(6, String.valueOf(dm.a("jsZ8CedUN+vZCjsViiAmce73nm947O2w2IGmETOWSnc=", "hWgzFSJHyH0HjMB8", "aes", new StringBuilder().append("Failed to create ").append(target.getName()), key)), th);
+                            g7.a(6, String.valueOf(new StringBuilder().append("Failed to create ").append(target.getName()).append(" for ").append(key).toString()), th);
                         }
                     }
                 }
@@ -179,13 +181,13 @@ public class a3 extends HookMethod {
                     if (!vj.a(baseClass) && !baseClass.isArray() && !(base instanceof Iterable) && !(base instanceof Map)) {
                         Object instance = null;
                         boolean copied = true;
-                        if (base == b3.h.get(key)) {
+                        if (base == b3.b().get(key)) {
                             try {
                                 instance = vj.a(vj.a(base), base.getClass());
                             } catch (Throwable th) {
                                 copied = false;
                                 Object obj = g7.a;
-                                g7.a(6, String.valueOf(dm.a("ZeqZnhrqyJ8i93C3KHW9fy2H5JJ9haztcG2s00+5mhQlbhpw6VzVZNJVkZ1M6Mh9ycV9y1QQKFg7v/u2lWr24A==", "PYIJEk4caZqe5wc1", "aes", new StringBuilder(), key)), th);
+                                g7.a(6, String.valueOf(new StringBuilder().append("Failed to copy auto override for ").append(key).toString()), th);
                             }
                         } else {
                             instance = base;
@@ -198,7 +200,7 @@ public class a3 extends HookMethod {
                                     field.set(instance, vj.a((String) entry.getValue(), field.getGenericType()));
                                 } catch (Throwable th) {
                                     Object obj = g7.a;
-                                    g7.a(6, String.valueOf(io.a("WbnV+lYiAXBxwRd8YFsg82+CUdOOON3p5XaCZxIcO3WwD63a3SzeAY/MkG9PdELp", "k6eWCTmBIKRqIoLP", "aes", new StringBuilder(), key).append(".").append((String) entry.getKey()).toString()), th);
+                                    g7.a(6, String.valueOf(new StringBuilder().append("Failed to patch ").append(key).append(".").append((String) entry.getKey()).toString()), th);
                                 }
                             }
                             b3.g.put(key, new com.windukk.mod.hooks.b(current, instance));

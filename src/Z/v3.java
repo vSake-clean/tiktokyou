@@ -15,8 +15,10 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -29,21 +31,15 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.jvm.internal.Ref;
 import ni.shikatu.kotlin.text.StringsKt;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import ni.shikatu.kotlin.Triple;
-import ni.shikatu.kotlin.collections.SetsKt;
-import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlinx.serialization.json.JsonElement;
 import ni.shikatu.kotlinx.serialization.json.JsonObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class v3 {
     public static final ThreadLocal a = ThreadLocal.withInitial(new Supplier() {
         @Override
@@ -174,15 +170,15 @@ public abstract class v3 {
     public static void g() throws ReflectiveOperationException {
         Object obj;
         e9 e9Var = r8.a;
-        Class<?> cls = Class.forName("X.18pZ");
+        Class<?> cls = Class.forName("X.1Mss");
         c = cls;
         e9 e9Var2 = q7.a;
         Class<?> cls2 = Class.forName("com.ss.android.ugc.trill.download.protocol.download.AwemeVideoDownloadAbilityProtocol");
         d = cls2;
         e9 e9Var3 = u8.a;
-        Class<?> cls3 = Class.forName("X.14YW");
+        Class<?> cls3 = Class.forName("X.1Msp");
         e9 e9Var4 = q8.a;
-        Class<?> cls4 = Class.forName("X.18vW");
+        Class<?> cls4 = Class.forName("X.1Uko");
         e9 e9Var5 = r8.a;
         Class cls5 = c;
         if (cls5 == null) {
@@ -383,77 +379,9 @@ public abstract class v3 {
             miscChoices = (List) parsed;
         }
         CollectionsKt.addAll(candidates, miscChoices);
+        CollectionsKt.addAll(candidates, picker.c(video));
         CollectionsKt.addAll(candidates, picker.b(video));
-        ArrayList playChoices = new ArrayList();
-        List playSources = CollectionsKt.listOf(new Triple[]{
-                new Triple("getPlayAddrH264", "video.playAddrH264", Integer.valueOf(360)),
-                new Triple("getPlayAddr", "video.playAddr", Integer.valueOf(340)),
-                new Triple("getH264PlayAddr", "video.h264PlayAddrLegacy", Integer.valueOf(320)),
-                new Triple("getPlayAddrBytevc1", "video.playAddrBytevc1", Integer.valueOf(300))});
-        Iterator sourceIterator = playSources.iterator();
-        while (sourceIterator.hasNext()) {
-            Triple source = (Triple) sourceIterator.next();
-            String getter = (String) source.component1();
-            String identity = (String) source.component2();
-            int order = ((Number) source.component3()).intValue();
-            o3 choice = picker.a(video, v4.d(video, getter), identity, s4.h, dk.c, zc.c, order, (String) null);
-            if (choice != null) {
-                playChoices.add(choice);
-            }
-        }
-        CollectionsKt.addAll(candidates, playChoices);
-        ArrayList audioChoices = new ArrayList();
-        List audioBitrates = (List) se.a(List.class, video, "bitRateAudio");
-        String audioIdentity = "video.bitRateAudio";
-        if (audioBitrates == null) {
-            audioBitrates = CollectionsKt.emptyList();
-        }
-        Iterator audioIterator = audioBitrates.iterator();
-        while (audioIterator.hasNext()) {
-            Object meta = se.b(audioIterator.next(), "getAudioMeta");
-            if (meta == null) {
-                continue;
-            }
-            UrlModel audioUrl = v4.a(meta);
-            if (audioUrl == null) {
-                continue;
-            }
-            int bitrate = (int) RangesKt.coerceAtMost(v4.b(meta, "getBitrate"), 2147483647L);
-            o3 choice = v4.a(picker, video, audioUrl, audioIdentity, s4.j, dk.a, zc.d, ci.b, bitrate, 0, 0, 0, v4.c(meta, "getQuality"), v4.c(meta, "getCodecType"), v4.c(meta, "getFormat"), 150, null, null, null, null, 753664);
-            if (choice != null) {
-                audioChoices.add(choice);
-            }
-        }
-        List playUrls = CollectionsKt.listOf(new UrlModel[]{v4.d(video, "getPlayAddr"), v4.d(video, "getPlayAddrH264"), v4.d(video, "getPlayAddrBytevc1")});
-        Iterator playUrlIterator = playUrls.iterator();
-        while (playUrlIterator.hasNext()) {
-            List bitrates = se.a((Object) playUrlIterator.next(), "getAudioBitrate");
-            if (bitrates == null) {
-                continue;
-            }
-            Iterator bitrateIterator = bitrates.iterator();
-            while (bitrateIterator.hasNext()) {
-                Object meta = se.b(bitrateIterator.next(), "getAudioMeta");
-                if (meta == null) {
-                    continue;
-                }
-                UrlModel audioUrl = v4.a(meta);
-                if (audioUrl == null) {
-                    continue;
-                }
-                int bitrate = (int) RangesKt.coerceAtMost(v4.b(meta, "getBitrate"), 2147483647L);
-                o3 choice = v4.a(picker, video, audioUrl, "video.audioBitrate", s4.j, dk.a, zc.d, ci.b, bitrate, 0, 0, 0, v4.c(meta, "getQuality"), v4.c(meta, "getCodecType"), v4.c(meta, "getFormat"), 100, null, null, null, null, 753664);
-                if (choice != null) {
-                    audioChoices.add(choice);
-                }
-            }
-        }
-        UrlModel musicUrl = v4.d(se.b(aweme, "getMusic"), "getPlayUrl");
-        o3 musicChoice = v4.a(picker, video, musicUrl, "aweme.music.playUrl", s4.j, dk.a, zc.d, ci.b, 0, 0, 0, 0, "music", v4.c(musicUrl), null, 20, null, null, null, null, 753664);
-        if (musicChoice != null) {
-            audioChoices.add(musicChoice);
-        }
-        CollectionsKt.addAll(candidates, audioChoices);
+        CollectionsKt.addAll(candidates, picker.a(aweme, video));
         CollectionsKt.addAll(candidates, picker.a(video));
         final List choices = picker.a(candidates);
         Object withoutWatermark = se.b(aweme, "getDownloadWithoutWatermark");
@@ -471,7 +399,7 @@ public abstract class v3 {
             finalAid = null;
         }
         r4.a(new Object[]{finalAid, scene, withoutWatermark, Integer.valueOf(choices.size())});
-        v4.a("final", choices);
+        v4.a(choices, "final");
         if (!choices.isEmpty()) {
             Iterator choiceIterator = choices.iterator();
             while (choiceIterator.hasNext()) {
@@ -494,14 +422,9 @@ public abstract class v3 {
         return true;
     }
 
-    public static void b() {
+    public static void b() throws ReflectiveOperationException {
         v9 v9Var = p8.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.1QZ7");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1V4n");
         String str = p8.a.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$2());
         g7.a(4, g7.a("Hooked download factory quality picker (session scoped)", new Object[0]), null);
@@ -555,7 +478,7 @@ public abstract class v3 {
             try {
                 Result.Companion companion = Result.Companion;
                 v9 v9Var = s8.a;
-                Object invoke = s8.a.a(Class.forName("X.0D7D", false, v3.class.getClassLoader()), String.class).invoke(null, str);
+                Object invoke = s8.a.a(Class.forName("X.0FCP", false, v3.class.getClassLoader()), String.class).invoke(null, str);
                 String str8 = invoke instanceof String ? (String) invoke : null;
                 if (str8 == null || StringsKt.isBlank(str8)) {
                     str8 = null;
@@ -674,7 +597,7 @@ public abstract class v3 {
             CollectionsKt.addAll(arrayList, listArr[i2]);
         }
         List a2 = v4Var.a(arrayList);
-        v4.a("merged", a2);
+        v4.a(a2, "merged");
         a(p4Var, a2, member, objArr);
         return Unit.INSTANCE;
     }
@@ -742,7 +665,7 @@ public abstract class v3 {
             CollectionsKt.addAll(arrayList, listArr[i2]);
         }
         List a2 = v4Var.a(arrayList);
-        v4.a("merged", a2);
+        v4.a(a2, "merged");
         objectRef.element = a2;
         f4Var.a(a2);
         return Unit.INSTANCE;
@@ -805,31 +728,16 @@ public abstract class v3 {
         }
     }
 
-    public static void a() {
+    public static void a() throws ReflectiveOperationException {
         e9 e9Var = o8.a;
-        Class<?> cls;
-        try {
-            cls = Class.forName("X.1QZB");
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
-        Field a2;
-        try {
-            a2 = o8.a.a(cls);
-        } catch (NoSuchFieldException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls = Class.forName("X.1V4p");
+        Field a2 = o8.a.a(cls);
         e9 e9Var2 = q7.a;
         Class cls2 = d;
         if (cls2 == null) {
             cls2 = null;
         }
-        Field a3;
-        try {
-            a3 = e9Var2.a(cls2);
-        } catch (NoSuchFieldException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Field a3 = e9Var2.a(cls2);
         String str = o8.b.c[0];
         HookBridge.hookAllMethods(cls, str, new v3$before$3(a2, a3));
     }

@@ -4,8 +4,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ScrollView;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class vf extends ScrollView {
     public float a;
     public float b;
@@ -75,7 +73,7 @@ public final class vf extends ScrollView {
         if (motionEvent.getActionMasked() == 0) {
             this.a = motionEvent.getY();
             this.c = false;
-        } else if (motionEvent.getActionMasked() == 2 && getScrollY() <= 0 && motionEvent.getY() - this.a > this.d.b.a(12.0f)) {
+        } else if (motionEvent.getActionMasked() == 2 && getScrollY() <= 0 && motionEvent.getY() - this.a > hi.a(this.d.b.a, 12.0f)) {
             this.c = true;
             return true;
         }
@@ -116,7 +114,7 @@ public final class vf extends ScrollView {
         if (actionMasked == 1) {
             if (this.c) {
                 this.c = false;
-                if (this.b >= this.d.b.a(72.0f)) {
+                if (this.b >= hi.a(this.d.b.a, 72.0f)) {
                     this.d.b();
                 } else if (!this.d.g.get()) {
                     this.b = 0.0f;
@@ -126,11 +124,11 @@ public final class vf extends ScrollView {
                 return true;
             }
         } else if (actionMasked == 2) {
-            if (!this.c && getScrollY() <= 0 && motionEvent.getY() - this.a > this.d.b.a(12.0f)) {
+            if (!this.c && getScrollY() <= 0 && motionEvent.getY() - this.a > hi.a(this.d.b.a, 12.0f)) {
                 this.c = true;
             }
             if (this.c) {
-                float fMin = Math.min(Math.max(0.0f, (motionEvent.getY() - this.a) * 0.45f), this.d.b.a(120.0f));
+                float fMin = Math.min(Math.max(0.0f, (motionEvent.getY() - this.a) * 0.45f), hi.a(this.d.b.a, 120.0f));
                 this.b = fMin;
                 this.d.a(fMin);
                 return true;
@@ -138,7 +136,7 @@ public final class vf extends ScrollView {
         } else if (actionMasked == 3) {
             if (this.c) {
                 this.c = false;
-                if (this.b >= this.d.b.a(72.0f)) {
+                if (this.b >= hi.a(this.d.b.a, 72.0f)) {
                     this.d.b();
                 } else if (!this.d.g.get()) {
                     this.b = 0.0f;

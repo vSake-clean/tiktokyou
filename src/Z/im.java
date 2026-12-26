@@ -1,8 +1,6 @@
 package Z;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class im {
     public final String a;
     public final String b;
@@ -102,6 +100,6 @@ public final class im {
         Integer num = this.m;
         Integer num2 = this.n;
         Integer num3 = this.o;
-        return io.a("ay5QKtUiSfPPS5LHc2wGBPEMCxsGXnloJL1+BIeJe24=", "6jLkw25xBaLV9j57", "aes", io.a("z+4P+bBUgJhYB6DsAdU6ki/igI4WKrvXt+5JJnZgDU8=", "Y53yaBq2DUWNzvAH", "aes", io.a("eRm9/PqdcaWbERAJZlYIMGlLqNsWPdQanLAocSGhcpc=", "q4VDpSRxrcgLymc2", "aes", io.a("8rD9eZJMGpXRG9+bxUkLOXPE7d70DhzrvhgmEZPEpJI=", "jEsvG2R3qND2vhT4", "aes", io.a("I5/1FXzrWiR8ILg6wZ0lQSl/f2taqZJ1ccO/hyIZ6+0=", "BAk3I2viH2eLHZPp", "aes", io.a("v46NSgfEEK1KkwnOxdXOISjcaxCzuXaFNiOKROXqUaw=", "gkOAFzDZM94zzulj", "aes", io.a("XNyqAyVKJgR8u+wPt//RNeu1W/nLKijaNUK0tJWsAdI=", "ZL55PVaKkPDQimMc", "aes", io.a("BzOlUFtgE+y+bP+DDTMDdsfsnSOjHWfsLCw0Tnpqhh4=", "iqueq7JeHhOc1mRK", "aes", io.a("wHdcMeiGdbolAY4Iazt5BfQQBYMMHUkmrvIvZdQGgPc=", "rgOekW1769fl9C0B", "aes", io.a("v7GvTtaYS1xmdP0prSlyd1Q2hGsAkCnTp8Kok/6CwaO/0fAebLPcwYjeSFOLaQWR", "3o2LIoaOo1QGsuGL", "aes", new StringBuilder(), str), str2), str3), str4), str5), str6), str7), str8), str9), str10).append(", privateAccount=").append(bool).append(", secret=").append(bool2).append(", followerCount=").append(num).append(", followingCount=").append(num2).append(", awemeCount=").append(num3).append(", totalFavorited=").append(this.p).append(")").toString();
+        return new StringBuilder().append("WebProfile(uniqueId=").append(str).append(", nickname=").append(str2).append(", signature=").append(str3).append(", uid=").append(str4).append(", secUid=").append(str5).append(", shortId=").append(str6).append(", region=").append(str7).append(", avatarThumb=").append(str8).append(", avatarMedium=").append(str9).append(", avatarLarger=").append(str10).append(", privateAccount=").append(bool).append(", secret=").append(bool2).append(", followerCount=").append(num).append(", followingCount=").append(num2).append(", awemeCount=").append(num3).append(", totalFavorited=").append(this.p).append(")").toString();
     }
 }

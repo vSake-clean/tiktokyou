@@ -1,6 +1,18 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
+import Z.b9;
+import Z.c9;
+import Z.d9;
+import Z.g7;
+import Z.n5;
+import Z.o5;
+import Z.p5;
+import Z.q5;
+import Z.r5;
+import Z.v9;
+import Z.w7;
+import Z.y8;
+import Z.z8;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.BaseFeedPageParams;
 import com.windukk.hook.HookBridge;
@@ -10,8 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class FontHooks {
     public static final Map a;
     public static Field b;
@@ -24,7 +34,7 @@ public abstract class FontHooks {
     public static void a() {
         try {
             w7 w7Var = y8.a;
-            Class<?> cls = Class.forName("X.06w5");
+            Class<?> cls = Class.forName("X.07ZH");
             b = y8.c.a(cls);
             c = y8.d.a(cls);
         } catch (Throwable th) {
@@ -119,7 +129,7 @@ public abstract class FontHooks {
             return false;
         }
         w7 w7Var = z8.a;
-        if ("X.077s".equals(obj.getClass().getName())) {
+        if ("X.07hw".equals(obj.getClass().getName())) {
             return true;
         }
         Field field = b;

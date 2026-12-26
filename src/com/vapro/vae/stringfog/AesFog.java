@@ -51,10 +51,10 @@ public final class AesFog implements IStringFog {
             SECURE_RANDOM.nextBytes(bArr3);
             Cipher cipher = Cipher.getInstance(TRANSFORMATION);
             cipher.init(1, secretKey(bArr2), new IvParameterSpec(bArr3));
-            byte[] bArrDoFinal = cipher.doFinal(bArr);
-            byte[] bArr4 = new byte[bArrDoFinal.length + 16];
+            byte[] doFinal = cipher.doFinal(bArr);
+            byte[] bArr4 = new byte[doFinal.length + 16];
             System.arraycopy(bArr3, 0, bArr4, 0, 16);
-            System.arraycopy(bArrDoFinal, 0, bArr4, 16, bArrDoFinal.length);
+            System.arraycopy(doFinal, 0, bArr4, 16, doFinal.length);
             return bArr4;
         } catch (Exception e) {
             throw new IllegalStateException("AesFog encrypt failed", e);

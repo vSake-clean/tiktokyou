@@ -4,15 +4,13 @@ import android.content.ContentValues;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.provider.MediaStore;
 import java.util.Locale;
+import ni.shikatu.kotlin.Result;
+import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import android.provider.MediaStore;
-import ni.shikatu.kotlin.Result;
-import ni.shikatu.kotlin.ResultKt;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class w3 {
     public static final w3 a;
 
@@ -95,7 +93,7 @@ public final class w3 {
     }
 
     public static String b(String str) {
-        return d3.a("IlL2tcnj7Dw6202DIurX4FRtamzM/8up3QMQqvmLLKc=", "zwwZsGrrzmWUkH7E", "aes", new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS)) + "/" + str + "/";
+        return new StringBuilder().append(Environment.DIRECTORY_DOWNLOADS).append("/SakeTok").toString() + "/" + str + "/";
     }
 
     public static final void a(ContentValues contentValues, Uri uri, boolean z) {

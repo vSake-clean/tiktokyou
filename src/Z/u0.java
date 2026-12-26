@@ -1,39 +1,37 @@
 package Z;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
+import ni.shikatu.kotlin.Pair;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.collections.ArraysKt;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.MapsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Proxy;
-import java.util.concurrent.TimeUnit;
-import android.content.SharedPreferences;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
-import java.util.Map;
-import ni.shikatu.kotlin.Pair;
-import ni.shikatu.kotlin.TuplesKt;
-import ni.shikatu.kotlin.collections.MapsKt;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class u0 {
     public static final u0 a;
     public static final ExecutorService b;
@@ -198,7 +196,7 @@ public final class u0 {
         Object obj;
         try {
             Result.Companion companion = Result.Companion;
-            Constructor<?> declaredConstructor = Class.forName("X.0DNP").getDeclaredConstructor(null);
+            Constructor<?> declaredConstructor = Class.forName("X.0Jbs").getDeclaredConstructor(null);
             declaredConstructor.setAccessible(true);
             obj = ResultCompat.constructor(declaredConstructor.newInstance(null));
         } catch (Throwable th) {
@@ -268,7 +266,7 @@ public final class u0 {
         }
         try {
             Result.Companion companion = Result.Companion;
-            Method[] declaredMethods = Class.forName("X.0DqR").getDeclaredMethods();
+            Method[] declaredMethods = Class.forName("X.0Jbd").getDeclaredMethods();
             int length = declaredMethods.length;
             int i = 0;
             while (true) {
@@ -404,7 +402,7 @@ public final class u0 {
                 g7.a(6, g7.a("Favorite send skipped for conv=%s: message service is null", new Object[]{conversationId}), (Throwable) null);
                 return false;
             }
-            Class<?> sourceClass = Class.forName("X.0YwO");
+            Class<?> sourceClass = Class.forName("X.0w88");
             Object source = null;
             Object[] constants = sourceClass.getEnumConstants();
             if (constants != null) {
@@ -450,7 +448,7 @@ public final class u0 {
         try {
             Result.Companion companion = Result.Companion;
             e9 e9Var = n8.a;
-            Class<?> cls = Class.forName("X.02q9");
+            Class<?> cls = Class.forName("X.030C");
             Object obj3 = n8.a.a(cls).get(null);
             Context context = obj3 instanceof Context ? (Context) obj3 : null;
             if (context == null) {
@@ -612,30 +610,20 @@ public final class u0 {
         }
     }
 
-    public static Object a(Class cls) {
+    public static Object a(Class cls) throws ReflectiveOperationException {
         Object obj = f;
         if (obj != null) {
             return obj;
         }
         ClassLoader classLoader = cls.getClassLoader();
         e9 e9Var = w8.a;
-        Class<?> cls2;
-        try {
-            cls2 = Class.forName("X.04Vx", false, classLoader);
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
-        Object obj2;
-        try {
-            obj2 = w8.a.a(cls2).get(null);
-        } catch (ReflectiveOperationException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        Class<?> cls2 = Class.forName("X.03SP", false, classLoader);
+        Object obj2 = w8.a.a(cls2).get(null);
         if (obj2 != null) {
             f = obj2;
             return obj2;
         }
-        throw new IllegalStateException(d3.a("eCsP8BWhuWs57Lj670n9jEulzYyZHUe4QjdbfolVvhOpKsI2YlIErDjoZb4Gn7fO", "yIIuv0Xpd5R3txmG", "aes", new StringBuilder().append(cls2.getName())));
+        throw new IllegalStateException(new StringBuilder().append(cls2.getName()).append(".INSTANCE is null").toString());
     }
 
     public static List a() {
@@ -647,11 +635,11 @@ public final class u0 {
         try {
             Result.Companion companion = Result.Companion;
             v9 v9Var = hb.a;
-            Object objInvoke = hb.a.a(Class.forName("X.0Cae"), new Class[0]).invoke(null, null);
+            Object objInvoke = hb.a.a(Class.forName("X.0Fah"), new Class[0]).invoke(null, null);
             if (objInvoke == null) {
                 listEmptyList2 = CollectionsKt.emptyList();
             } else {
-                Class<?> cls = Class.forName("X.02wj");
+                Class<?> cls = Class.forName("X.03z4");
                 final CountDownLatch countDownLatch = new CountDownLatch(1);
                 final Object[] objArr = new Object[1];
                 final Object objA = a((Class) cls);

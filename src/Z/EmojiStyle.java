@@ -61,8 +61,8 @@ public final class EmojiStyle {
         RadioButton noto = null;
         for (int i = 0; i < LABEL_KEYS.length; i++) {
             RadioButton button = hiVar.a(i, k7.a(LABEL_KEYS[i]), ICONS[i]);
-            button.setMinHeight(hiVar.a(52.0f));
-            button.setPadding(hiVar.a(20.0f), 0, hiVar.a(20.0f), 0);
+            button.setMinHeight(hi.a(context, 52.0f));
+            button.setPadding(hi.a(context, 20.0f), 0, hi.a(context, 20.0f), 0);
             group.addView(button);
             if (i == NOTO) {
                 noto = button;
@@ -122,7 +122,7 @@ public final class EmojiStyle {
 
     /** The Noto row shows a download icon until the font is here, then a face drawn with the font itself. */
     static void showNotoIcon(Context context, hi hiVar, RadioButton button) {
-        int size = hiVar.a(20.0f);
+        int size = hi.a(context, 20.0f);
         Bitmap face = EmojiFont.preview(context, size * 2);
         Drawable icon = face != null ? new BitmapDrawable(context.getResources(), face) : hiVar.b("ic_download");
         if (icon != null) {

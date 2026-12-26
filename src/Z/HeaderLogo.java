@@ -13,24 +13,22 @@ import android.widget.RadioGroup;
 import java.lang.ref.WeakReference;
 
 /**
- * SakeTok: the logo in the mod settings header. By default the note is drawn on its own with a thin white
- * outline; Appearance can switch to a thicker or dark outline, no outline, or the white circle.
+ * SakeTok: the logo in the mod settings header. By default it is the app icon as a rounded tile; Appearance can
+ * switch to the mark alone, the neon mark, or the older note (with a thin outline, or in a white circle).
  *
- * Assets (tools/make_icons.py): mod_icons/ic_hub_logo_note.png is the note alone (80% of the canvas), the
- * circle style uses ic_hub_logo_bg (white disc) and ic_hub_logo_fg (smaller note).
+ * Assets (tools/make_icons.py), in mod_icons/: ic_hub_tile, ic_hub_mark, ic_hub_neon, ic_hub_logo_note (the note
+ * alone), ic_hub_logo_bg (white disc) and ic_hub_logo_fg (smaller note).
  */
 public final class HeaderLogo {
-    public static final int WHITE_THIN = 0;
-    public static final int WHITE_MEDIUM = 1;
-    public static final int DARK_THIN = 2;
-    public static final int NONE = 3;
+    public static final int TILE = 0;
+    public static final int MARK = 1;
+    public static final int NEON = 2;
+    public static final int NOTE = 3;
     public static final int CIRCLE = 4;
     public static final String[] LABEL_KEYS = {
-            "header_logo_white_thin", "header_logo_white_medium", "header_logo_dark_thin", "header_logo_none",
-            "header_logo_circle"};
-    /** Outline width as a fraction of the bitmap size, per style. */
-    public static final float[] WIDTH = {0.021f, 0.036f, 0.021f, 0.0f, 0.0f};
-    public static final int[] COLOR = {-1, -1, 0xFF140F1F, 0, 0};
+            "header_logo_tile", "header_logo_mark", "header_logo_neon", "header_logo_note", "header_logo_circle"};
+    /** Outline of the older note, as a fraction of the bitmap size. */
+    public static final float OUTLINE = 0.021f;
 
     /** The header ImageView currently on screen, refreshed when the style changes. */
     public static WeakReference<ImageView> current = new WeakReference<>(null);
@@ -40,33 +38,41 @@ public final class HeaderLogo {
 
     public static int style() {
         int s = y5.a().headerLogoStyle;
-        return (s < 0 || s >= LABEL_KEYS.length) ? WHITE_THIN : s;
+        return (s < 0 || s >= LABEL_KEYS.length) ? TILE : s;
     }
 
     public static Bitmap render(Context context, int style) {
-        if (style == CIRCLE) {
-            Bitmap bg = hi.a(context, "ic_hub_logo_bg");
-            Bitmap fg = hi.a(context, "ic_hub_logo_fg");
-            if (bg == null || fg == null) {
-                return bg != null ? bg : fg;
-            }
-            Bitmap out = bg.copy(Bitmap.Config.ARGB_8888, true);
-            new Canvas(out).drawBitmap(fg, null, new Rect(0, 0, out.getWidth(), out.getHeight()), new Paint(Paint.FILTER_BITMAP_FLAG));
-            return out;
+        switch (style) {
+            case MARK:
+                return hi.a(context, "ic_hub_mark");
+            case NEON:
+                return hi.a(context, "ic_hub_neon");
+            case NOTE:
+                return outlined(hi.a(context, "ic_hub_logo_note"));
+            case CIRCLE:
+                Bitmap bg = hi.a(context, "ic_hub_logo_bg");
+                Bitmap fg = hi.a(context, "ic_hub_logo_fg");
+                if (bg == null || fg == null) {
+                    return bg != null ? bg : fg;
+                }
+                Bitmap out = bg.copy(Bitmap.Config.ARGB_8888, true);
+                new Canvas(out).drawBitmap(fg, null, new Rect(0, 0, out.getWidth(), out.getHeight()), new Paint(Paint.FILTER_BITMAP_FLAG));
+                return out;
+            default:
+                return hi.a(context, "ic_hub_tile");
         }
-        Bitmap note = hi.a(context, "ic_hub_logo_note");
+    }
+
+    static Bitmap outlined(Bitmap note) {
         if (note == null) {
             return null;
         }
-        float width = WIDTH[style] * note.getWidth();
-        if (width <= 0.0f) {
-            return note;
-        }
+        float width = OUTLINE * note.getWidth();
         Bitmap out = Bitmap.createBitmap(note.getWidth(), note.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(out);
         Bitmap alpha = note.extractAlpha();
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        paint.setColor(COLOR[style]);
+        paint.setColor(-1);
         // round dilation: the silhouette stamped around a circle of radius `width`
         int steps = Math.max(16, Math.round(width * 3.0f));
         for (int k = 0; k < steps; k++) {
@@ -98,12 +104,15 @@ public final class HeaderLogo {
         LinearLayout card = hiVar.c();
         RadioGroup group = new RadioGroup(context);
         group.setOrientation(1);
-        int size = hiVar.a(24.0f);
+        int size = hi.a(context, 24.0f);
         for (int i = 0; i < LABEL_KEYS.length; i++) {
             RadioButton button = hiVar.a(i, k7.a(LABEL_KEYS[i]), (String) null);
-            button.setMinHeight(hiVar.a(52.0f));
-            button.setPadding(hiVar.a(20.0f), 0, hiVar.a(20.0f), 0);
+            button.setMinHeight(hi.a(context, 52.0f));
+            button.setPadding(hi.a(context, 20.0f), 0, hi.a(context, 20.0f), 0);
             Bitmap preview = render(context, i);
+            if (preview != null && (i == MARK || i == NEON)) {
+                preview = plate(preview);
+            }
             if (preview != null) {
                 BitmapDrawable icon = new BitmapDrawable(context.getResources(), preview);
                 icon.setBounds(0, 0, size, size);
@@ -115,5 +124,18 @@ public final class HeaderLogo {
         group.setOnCheckedChangeListener((radioGroup, id) -> set(id));
         card.addView(group);
         return card;
+    }
+
+    /** The mark on a dark rounded plate, so the white shape shows on a light settings card too. */
+    static Bitmap plate(Bitmap mark) {
+        int size = mark.getWidth();
+        Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(out);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        paint.setColor(0xFF1E0E3F);
+        canvas.drawRoundRect(0.0f, 0.0f, size, size, size * 0.28f, size * 0.28f, paint);
+        int pad = size / 8;
+        canvas.drawBitmap(mark, null, new Rect(pad, pad, size - pad, size - pad), paint);
+        return out;
     }
 }

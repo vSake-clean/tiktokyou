@@ -36,8 +36,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ao {
     public static final ao a;
     public static final Set b;
@@ -123,7 +121,7 @@ public final class ao {
     }
 
     public static final void a(String str) {
-        a.a(d, dm.a("x3Rv2FfPcWOKjaonjG5i1Tb3uOUcRqnS+v8vEkvNhDw=", "t8MEw7JG7qthI4WX", "aes", new StringBuilder(), str), 32);
+        a.a(d, new StringBuilder().append("badge_").append(str).toString(), 32);
     }
 
     public static String c(String str) {
@@ -274,7 +272,7 @@ public final class ao {
                 String decrypt6 = "ping";
                 wn.a.getClass();
                 SharedPreferences b2 = wn.b();
-                if (b2 != null && (edit2 = b2.edit()) != null && (putLong = edit2.putLong(dm.a("Tw2PCJF1peRaFK4NJzpgv/VIKvTMEdMZ0HaiAjEBeYc=", "JLN3S6aRSlz3BNJM", "aes", new StringBuilder(), decrypt6), wn.c())) != null) {
+                if (b2 != null && (edit2 = b2.edit()) != null && (putLong = edit2.putLong(new StringBuilder().append("day_").append(decrypt6).toString(), wn.c())) != null) {
                     putLong.apply();
                 }
                 synchronized (aoVar) {

@@ -2,6 +2,7 @@ package Z;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.AdaptiveIconDrawable;
@@ -9,6 +10,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
@@ -23,18 +25,14 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import com.windukk.mod.Main;
 import com.windukk.mod.hooks.MandatoryLoginHooks;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.IntConsumer;
-import android.database.Cursor;
-import android.net.Uri;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class x {
     public static final int[] k = {-12165909, -1424314, -12726936, -5616918, -1142217, -1226807, -12342807, -7763575};
     public final u a;
@@ -82,7 +80,7 @@ public final class x {
             ac.a().getClass();
             bc e = ac.e();
             e.k = z;
-            cm.a("PulPrulbyH4yGf0S8jkw6gtAYEfeU+ccYJxAd/4wiys=", "iuOCZSgsUp1Iud1i", "aes", e.a.edit(), z);
+            e.a.edit().putBoolean("simple_mode", z).apply();
             pj.i();
         }
         if (y5.a().l != z2) {
@@ -90,7 +88,7 @@ public final class x {
             ac.a().getClass();
             bc e2 = ac.e();
             e2.l = z2;
-            cm.a("Qvdci3bxF5yYBTpB3Cv2DP9YUvTJoQIygamcgchuDnU=", "ADQhy5Ai8mSh42Ph", "aes", e2.a.edit(), z2);
+            e2.a.edit().putBoolean("ui_hide_enabled", z2).apply();
             pj.i();
         }
         if (!z2 && y5.a().m) {
@@ -101,11 +99,11 @@ public final class x {
     }
 
     public final FrameLayout c() {
-        int a = this.b.a(44.0f);
+        int a = hi.a(this.b.a, 44.0f);
         FrameLayout frameLayout = new FrameLayout(this.a);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(a, a);
-        layoutParams.leftMargin = this.b.a(2.0f);
-        layoutParams.rightMargin = this.b.a(2.0f);
+        layoutParams.leftMargin = hi.a(this.b.a, 2.0f);
+        layoutParams.rightMargin = hi.a(this.b.a, 2.0f);
         frameLayout.setLayoutParams(layoutParams);
         View view = new View(this.a);
         view.setVisibility(4);
@@ -113,11 +111,11 @@ public final class x {
         ImageView imageView = new ImageView(this.a);
         imageView.setImageDrawable(this.b.b("ic_color_picker"));
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(this.b.a(36.0f), this.b.a(36.0f));
+        FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(hi.a(this.b.a, 36.0f), hi.a(this.b.a, 36.0f));
         layoutParams2.gravity = 17;
         frameLayout.addView(imageView, layoutParams2);
-        frameLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda12
-            @Override // android.view.View.OnClickListener
+        frameLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view2) {
                 x.this.c(view2);
             }
@@ -139,8 +137,8 @@ public final class x {
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             String[] strArr = (String[]) arrayList.get(i2);
             RadioButton a = this.b.a(i2, strArr[1], strArr[2]);
-            a.setMinHeight(this.b.a(52.0f));
-            a.setPadding(this.b.a(20.0f), 0, this.b.a(20.0f), 0);
+            a.setMinHeight(hi.a(this.b.a, 52.0f));
+            a.setPadding(hi.a(this.b.a, 20.0f), 0, hi.a(this.b.a, 20.0f), 0);
             radioGroup.addView(a);
             if (strArr[0].equals(f)) {
                 i = i2;
@@ -153,8 +151,8 @@ public final class x {
         } else if (i >= 0) {
             radioGroup.check(i);
         }
-        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() { // from class: Z.x$$ExternalSyntheticLambda9
-            @Override // android.widget.RadioGroup.OnCheckedChangeListener
+        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
             public final void onCheckedChanged(RadioGroup radioGroup2, int i3) {
                 x.this.a(arrayList, radioGroup2, i3);
             }
@@ -164,14 +162,14 @@ public final class x {
 
     public final LinearLayout e() {
         this.f = new TextView(this.a);
-        LinearLayout a = this.b.a("ic_font_file", k7.a("font_pick_file"), this.f, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        LinearLayout a = this.b.a("ic_font_file", k7.a("font_pick_file"), this.f, new Runnable() {
+            @Override
             public final void run() {
                 x.this.i();
             }
         });
-        a.setMinimumHeight(this.b.a(52.0f));
-        a.setPadding(this.b.a(20.0f), 0, this.b.a(20.0f), 0);
+        a.setMinimumHeight(hi.a(this.b.a, 52.0f));
+        a.setPadding(hi.a(this.b.a, 20.0f), 0, hi.a(this.b.a, 20.0f), 0);
         k();
         return a;
     }
@@ -184,8 +182,10 @@ public final class x {
     }
 
     public final LinearLayout h() {
+        int i;
         LinearLayout c = this.b.c();
-        c.setPadding(0, this.b.a(16.0f), 0, this.b.a(16.0f));
+        int i2 = 0;
+        c.setPadding(0, hi.a(this.b.a, 16.0f), 0, hi.a(this.b.a, 16.0f));
         c.setClipToPadding(false);
         c.setClipChildren(false);
         final GridLayout gridLayout = new GridLayout(this.a);
@@ -197,10 +197,10 @@ public final class x {
         ArrayList a = j7.visible((Context) this.a);
         int size = a.size();
         i7 i7Var = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = a.get(i);
-            i++;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = a.get(i3);
+            i3++;
             i7 i7Var2 = (i7) obj;
             if ("md".equals(i7Var2.a)) {
                 i7Var = i7Var2;
@@ -211,7 +211,12 @@ public final class x {
                 layoutParams.height = -2;
                 layoutParams.columnSpec = GridLayout.spec(Integer.MIN_VALUE, 1.0f);
                 layoutParams.setGravity(55);
-                layoutParams.topMargin = gridLayout.getChildCount() >= gridLayout.getColumnCount() ? this.b.a(12.0f) : 0;
+                if (gridLayout.getChildCount() < gridLayout.getColumnCount()) {
+                    i = 0;
+                } else {
+                    i = hi.a(this.b.a, 12.0f);
+                }
+                layoutParams.topMargin = i;
                 gridLayout.addView(a2, layoutParams);
             }
         }
@@ -222,21 +227,24 @@ public final class x {
             layoutParams2.height = -2;
             layoutParams2.columnSpec = GridLayout.spec(Integer.MIN_VALUE, 1.0f);
             layoutParams2.setGravity(55);
-            layoutParams2.topMargin = gridLayout.getChildCount() >= gridLayout.getColumnCount() ? this.b.a(12.0f) : 0;
+            if (gridLayout.getChildCount() >= gridLayout.getColumnCount()) {
+                i2 = hi.a(this.b.a, 12.0f);
+            }
+            layoutParams2.topMargin = i2;
             gridLayout.addView(a3, layoutParams2);
         }
         final LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-1, -2);
         c.addView(gridLayout, layoutParams3);
-        c.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: Z.x$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnLayoutChangeListener
-            public final void onLayoutChange(View view, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-                x.this.a(gridLayout, layoutParams3, view, i2, i3, i4, i5, i6, i7, i8, i9);
+        c.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public final void onLayoutChange(View view, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
+                x.this.a(gridLayout, layoutParams3, view, i4, i5, i6, i7, i8, i9, i10, i11);
             }
         });
         return c;
     }
 
-    public final /* synthetic */ void i() {
+    public final  void i() {
         Intent intent = new Intent("android.intent.action.OPEN_DOCUMENT");
         intent.addCategory("android.intent.category.OPENABLE");
         intent.setType("*/*");
@@ -263,7 +271,7 @@ public final class x {
             hiVar.getClass();
             a = hi.a();
         }
-        float a2 = this.b.a(26.0f);
+        float a2 = hi.a(this.b.a, 26.0f);
         hiVar.getClass();
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(a);
@@ -321,8 +329,8 @@ public final class x {
         } else {
             i = 0xFF8A12FB;
         }
-        cl.a(this.a, this.b, i, new IntConsumer() { // from class: Z.x$$ExternalSyntheticLambda0
-            @Override // java.util.function.IntConsumer
+        cl.a(this.a, this.b, i, new IntConsumer() {
+            @Override
             public final void accept(int i2) {
                 x.this.c(i2);
             }
@@ -332,7 +340,7 @@ public final class x {
     public final LinearLayout n() {
         int i;
         LinearLayout c = this.b.c();
-        c.setPadding(this.b.a(20.0f), this.b.a(16.0f), this.b.a(20.0f), this.b.a(16.0f));
+        c.setPadding(hi.a(this.b.a, 20.0f), hi.a(this.b.a, 16.0f), hi.a(this.b.a, 20.0f), hi.a(this.b.a, 16.0f));
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(0);
         this.g = a(0, "ui_hide_mode_default");
@@ -345,7 +353,7 @@ public final class x {
             if (i2 <= 0) {
                 i = 0;
             } else {
-                i = this.b.a(16.0f);
+                i = hi.a(this.b.a, 16.0f);
             }
             layoutParams.leftMargin = i;
             linearLayout.addView(linearLayoutArr[i2], layoutParams);
@@ -356,7 +364,7 @@ public final class x {
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams2.topMargin = this.b.a(16.0f);
+        layoutParams2.topMargin = hi.a(this.b.a, 16.0f);
         c.addView(linearLayout2, layoutParams2);
         TextView textView = new TextView(this.a);
         this.j = textView;
@@ -365,49 +373,37 @@ public final class x {
         this.j.setTypeface(hi.f());
         this.j.setSingleLine(true);
         this.j.setEllipsize(TextUtils.TruncateAt.END);
-        this.j.setPadding(this.b.a(16.0f), 0, this.b.a(16.0f), 0);
-        this.j.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        this.j.setPadding(hi.a(this.b.a, 16.0f), 0, hi.a(this.b.a, 16.0f), 0);
+        this.j.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 x.this.a(view);
             }
         });
-        linearLayout2.addView(this.j, new LinearLayout.LayoutParams(0, this.b.a(52.0f), 1.0f));
+        linearLayout2.addView(this.j, new LinearLayout.LayoutParams(0, hi.a(this.b.a, 52.0f), 1.0f));
         j();
         ImageView imageView = new ImageView(this.a);
-        imageView.setImageDrawable(new w(this.b.e(), this.b.a(1.0f)));
+        imageView.setImageDrawable(new w(this.b.e(), hi.a(this.b.a, 1.0f)));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         int parseColor = this.b.b ? -13882322 : Color.parseColor("#F1F1F2");
-        float a2 = this.b.a(26.0f);
+        float a2 = hi.a(this.b.a, 26.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(parseColor);
         gradientDrawable.setCornerRadius(a2);
         imageView.setBackground(gradientDrawable);
         imageView.setContentDescription(k7.a("ui_hide_section"));
-        imageView.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        imageView.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 x.this.b(view);
             }
         });
-        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(this.b.a(52.0f), this.b.a(52.0f));
-        layoutParams3.leftMargin = this.b.a(12.0f);
+        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(hi.a(this.b.a, 52.0f), hi.a(this.b.a, 52.0f));
+        layoutParams3.leftMargin = hi.a(this.b.a, 12.0f);
         linearLayout2.addView(imageView, layoutParams3);
         return c;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002f, code lost:
-    
-        if (r1 == r6.b) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x004d, code lost:
-    
-        if (r1 == 0) goto L27;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
     public final void o() {
         boolean enabled = ac.a().g();
         int color = y5.a().r;
@@ -444,14 +440,14 @@ public final class x {
                 View swatch = item.a.getChildAt(0);
                 GradientDrawable ring = new GradientDrawable();
                 ring.setColor(0);
-                ring.setCornerRadius(this.b.a(13.0f));
-                ring.setStroke(this.b.a(2.0f), color);
+                ring.setCornerRadius(hi.a(this.b.a, 13.0f));
+                ring.setStroke(hi.a(this.b.a, 2.0f), color);
                 swatch.setBackground(ring);
                 swatch.setVisibility(selected ? 0 : 4);
             } else {
                 FrameLayout frame = item.a;
                 View check = frame.getChildAt(0);
-                ((GradientDrawable) frame.getChildAt(1).getBackground()).setCornerRadius(selected ? this.b.a(10.0f) : this.b.a(36.0f) / 2.0f);
+                ((GradientDrawable) frame.getChildAt(1).getBackground()).setCornerRadius(selected ? hi.a(this.b.a, 10.0f) : hi.a(this.b.a, 36.0f) / 2.0f);
                 check.setVisibility(selected ? 0 : 4);
             }
         }
@@ -466,24 +462,6 @@ public final class x {
         }
         if (i2 != i) {
             b(i);
-        }
-    }
-
-    public final /* synthetic */ void c(View view) {
-        m();
-    }
-
-    public final void c(int i) {
-        ac.a().getClass();
-        ac.e().f(true);
-        ac.a().getClass();
-        ac.e().a(i);
-        zh.a = 0;
-        zh.b = 0;
-        o();
-        Runnable runnable = this.b.c;
-        if (runnable != null) {
-            runnable.run();
         }
     }
 
@@ -531,7 +509,25 @@ public final class x {
         }
     }
 
-    public final /* synthetic */ void b(View view) {
+    public final  void c(View view) {
+        m();
+    }
+
+    public final void c(int i) {
+        ac.a().getClass();
+        ac.e().f(true);
+        ac.a().getClass();
+        ac.e().a(i);
+        zh.a = 0;
+        zh.b = 0;
+        o();
+        Runnable runnable = this.b.c;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final  void b(View view) {
         this.a.startActivity(new Intent((Context) this.a, (Class<?>) qj.class));
     }
 
@@ -539,19 +535,20 @@ public final class x {
         View view = new View(this.a);
         hi hiVar = this.b;
         int i = hiVar.b ? -12961220 : -3289651;
-        float a = hiVar.a(1.0f);
+        float a = hi.a(hiVar.a, 1.0f);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(i);
         gradientDrawable.setCornerRadius(a);
         view.setBackground(gradientDrawable);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(this.b.a(2.0f), this.b.a(12.0f));
-        layoutParams.leftMargin = this.b.a(6.0f);
-        layoutParams.rightMargin = this.b.a(6.0f);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(hi.a(this.b.a, 2.0f), hi.a(this.b.a, 12.0f));
+        layoutParams.leftMargin = hi.a(this.b.a, 6.0f);
+        layoutParams.rightMargin = hi.a(this.b.a, 6.0f);
         view.setLayoutParams(layoutParams);
         return view;
     }
 
     public final void a(LinearLayout linearLayout) {
+        gs.a(linearLayout, this.b, ss.j);
         linearLayout.addView(n());
         linearLayout.addView(a(k7.a("app_icon")));
         linearLayout.addView(h());
@@ -573,7 +570,7 @@ public final class x {
         textView.setTextSize(2, 12.0f);
         textView.setTextColor(hi.f);
         textView.setTypeface(hi.f());
-        textView.setPadding(this.b.a(20.0f), this.b.a(20.0f), this.b.a(20.0f), this.b.a(12.0f));
+        textView.setPadding(hi.a(this.b.a, 20.0f), hi.a(this.b.a, 20.0f), hi.a(this.b.a, 20.0f), hi.a(this.b.a, 12.0f));
         return textView;
     }
 
@@ -594,10 +591,10 @@ public final class x {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
-        layoutParams.topMargin = this.b.a(8.0f);
+        layoutParams.topMargin = hi.a(this.b.a, 8.0f);
         linearLayout.addView(textView, layoutParams);
-        linearLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        linearLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 x.this.a(i, view);
             }
@@ -626,15 +623,6 @@ public final class x {
         textView.setTextColor(i);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x009b  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00b4 A[Catch: all -> 0x0118, TRY_LEAVE, TryCatch #4 {all -> 0x0118, blocks: (B:29:0x00ad, B:31:0x00b4, B:43:0x00ce, B:60:0x0117, B:59:0x0114, B:54:0x010e, B:38:0x00c1, B:39:0x00c3, B:41:0x00c9), top: B:28:0x00ad, outer: #3, inners: #1, #5 }] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00be  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x004e A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
     public final void a(int requestCode, int resultCode, Intent intent) {
         if (requestCode != 1001 || resultCode != -1 || intent == null) {
             return;
@@ -698,7 +686,7 @@ public final class x {
             return;
         }
         ac settings = ac.a();
-        String value = dm.a("F7HGdq/ApP0FZNF9OPcZXENraJrOyvJAE6scpts9wbs=", "R0eHmQaQTTKfB2RN", "aes", new StringBuilder(), name);
+        String value = new StringBuilder().append("file:").append(name).toString();
         settings.getClass();
         ac.e().c(value);
         MandatoryLoginHooks.a = null;
@@ -711,26 +699,26 @@ public final class x {
         }
     }
 
-    public final /* synthetic */ void a(final GridLayout gridLayout, final LinearLayout.LayoutParams layoutParams, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    public final void a(final GridLayout gridLayout, final LinearLayout.LayoutParams layoutParams, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         final int i9 = i3 - i;
         if (i9 == i7 - i5) {
             return;
         }
         final int columnCount = gridLayout.getColumnCount();
-        final int a = this.b.a(20.0f);
+        final int a = hi.a(this.b.a, 20.0f);
         float f = i9;
         float f2 = columnCount;
-        final int round = Math.round(((((this.b.a(48.0f) / 2.0f) + a) - (f / (f2 * 2.0f))) * f2) / (f2 - 1.0f));
+        final int round = Math.round(((((hi.a(this.b.a, 48.0f) / 2.0f) + a) - (f / (f2 * 2.0f))) * f2) / (f2 - 1.0f));
         final float f3 = (f - (round * 2.0f)) / f2;
-        gridLayout.post(new Runnable() { // from class: Z.x$$ExternalSyntheticLambda11
-            @Override // java.lang.Runnable
+        gridLayout.post(new Runnable() {
+            @Override
             public final void run() {
                 x.a(layoutParams, round, gridLayout, f3, columnCount, a, i9);
             }
         });
     }
 
-    public static /* synthetic */ void a(LinearLayout.LayoutParams layoutParams, int i, GridLayout gridLayout, float f, int i2, int i3, int i4) {
+    public static  void a(LinearLayout.LayoutParams layoutParams, int i, GridLayout gridLayout, float f, int i2, int i3, int i4) {
         layoutParams.leftMargin = i;
         layoutParams.rightMargin = i;
         for (int i5 = 0; i5 < gridLayout.getChildCount(); i5++) {
@@ -748,10 +736,9 @@ public final class x {
 
     public final LinearLayout a(final i7 i7Var, boolean z) {
         int i;
-        int a = this.b.a(48.0f);
-        int a5 = this.b.a(4.0f);
-        int a2 = (a5 * 2) + a;
-        int a3 = this.b.a(12.0f);
+        int a = hi.a(this.b.a, 48.0f);
+        int a2 = (hi.a(this.b.a, 4.0f) * 2) + a;
+        int a3 = hi.a(this.b.a, 12.0f);
         LinearLayout linearLayout = new LinearLayout(this.a);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
@@ -761,8 +748,8 @@ public final class x {
         frameLayout.setLayoutParams(new LinearLayout.LayoutParams(a2, a2));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(0);
-        gradientDrawable.setCornerRadius(a5 + a3);
-        int a4 = this.b.a(2.0f);
+        gradientDrawable.setCornerRadius(hi.a(this.b.a, 4.0f) + a3);
+        int a4 = hi.a(this.b.a, 2.0f);
         this.b.getClass();
         gradientDrawable.setStroke(a4, hi.a());
         View view = new View(this.a);
@@ -808,10 +795,10 @@ public final class x {
         }
         textView.setTextColor(i);
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams2.topMargin = this.b.a(8.0f);
+        layoutParams2.topMargin = hi.a(this.b.a, 8.0f);
         linearLayout.addView(textView, layoutParams2);
-        linearLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        linearLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view2) {
                 x.this.a(i7Var, view2);
             }
@@ -821,7 +808,7 @@ public final class x {
 
     public final LinearLayout a() {
         LinearLayout c = this.b.c();
-        c.setPadding(0, this.b.a(16.0f), 0, this.b.a(16.0f));
+        c.setPadding(0, hi.a(this.b.a, 16.0f), 0, hi.a(this.b.a, 16.0f));
         c.setClipToPadding(false);
         c.setClipChildren(false);
         HorizontalScrollView horizontalScrollView = new HorizontalScrollView(this.a);
@@ -829,7 +816,7 @@ public final class x {
         horizontalScrollView.setClipToPadding(false);
         horizontalScrollView.setClipChildren(false);
         horizontalScrollView.setOverScrollMode(2);
-        horizontalScrollView.setPadding(this.b.a(14.0f), 0, this.b.a(14.0f), 0);
+        horizontalScrollView.setPadding(hi.a(this.b.a, 14.0f), 0, hi.a(this.b.a, 14.0f), 0);
         LinearLayout linearLayout = new LinearLayout(this.a);
         this.c = linearLayout;
         linearLayout.setOrientation(0);
@@ -838,9 +825,9 @@ public final class x {
         boolean g = ac.a().g();
         int i = y5.a().r;
         zh.d = false;
-        // SakeTok: the default accent is purple with the SakeTok note (was TikTok red with the TikTok note)
-        this.c.addView(a(0xFF8A12FB, "ic_saketok", 1, !g, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        // SakeTok: the default accent is purple with the SakeTok note
+        this.c.addView(a(0xFF8A12FB, "ic_saketok", 1, !g, new Runnable() {
+            @Override
             public final void run() {
                 x.f();
             }
@@ -849,8 +836,8 @@ public final class x {
         if (Build.VERSION.SDK_INT >= 31) {
             LinearLayout linearLayout2 = this.c;
             Context a = Main.getApplicationContext();
-            linearLayout2.addView(a(a == null ? -16524603 : zh.a(a), "ic_android", 2, g && i == 0, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            linearLayout2.addView(a(a == null ? -16524603 : zh.a(a), "ic_android", 2, g && i == 0, new Runnable() {
+                @Override
                 public final void run() {
                     x.this.g();
                 }
@@ -860,8 +847,8 @@ public final class x {
         int[] iArr = k;
         for (int i2 = 0; i2 < 8; i2++) {
             final int i3 = iArr[i2];
-            this.c.addView(a(i3, null, 0, g && i3 == i, new Runnable() { // from class: Z.x$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            this.c.addView(a(i3, null, 0, g && i3 == i, new Runnable() {
+                @Override
                 public final void run() {
                     x.this.a(i3);
                 }
@@ -883,24 +870,30 @@ public final class x {
     }
 
     public final FrameLayout a(int i, String str, int i2, boolean z, final Runnable runnable) {
-        int a = this.b.a(36.0f);
-        int a2 = this.b.a(44.0f);
+        float f;
+        int a = hi.a(this.b.a, 36.0f);
+        int a2 = hi.a(this.b.a, 44.0f);
         FrameLayout frameLayout = new FrameLayout(this.a);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(a2, a2);
-        layoutParams.leftMargin = this.b.a(2.0f);
-        layoutParams.rightMargin = this.b.a(2.0f);
+        layoutParams.leftMargin = hi.a(this.b.a, 2.0f);
+        layoutParams.rightMargin = hi.a(this.b.a, 2.0f);
         frameLayout.setLayoutParams(layoutParams);
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(0);
-        gradientDrawable.setCornerRadius(this.b.a(13.0f));
-        gradientDrawable.setStroke(this.b.a(2.0f), i);
+        gradientDrawable.setCornerRadius(hi.a(this.b.a, 13.0f));
+        gradientDrawable.setStroke(hi.a(this.b.a, 2.0f), i);
         View view = new View(this.a);
         view.setBackground(gradientDrawable);
         view.setVisibility(z ? 0 : 4);
         frameLayout.addView(view, new FrameLayout.LayoutParams(a2, a2));
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         gradientDrawable2.setColor(i);
-        gradientDrawable2.setCornerRadius(z ? this.b.a(10.0f) : a / 2.0f);
+        if (!z) {
+            f = a / 2.0f;
+        } else {
+            f = hi.a(this.b.a, 10.0f);
+        }
+        gradientDrawable2.setCornerRadius(f);
         View view2 = new View(this.a);
         view2.setBackground(gradientDrawable2);
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(a, a);
@@ -909,12 +902,12 @@ public final class x {
         if (str != null) {
             ImageView imageView = new ImageView(this.a);
             imageView.setImageDrawable(this.b.a(-1, str));
-            FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(this.b.a(20.0f), this.b.a(20.0f));
+            FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(hi.a(this.b.a, 20.0f), hi.a(this.b.a, 20.0f));
             layoutParams3.gravity = 17;
             frameLayout.addView(imageView, layoutParams3);
         }
-        frameLayout.setOnClickListener(new View.OnClickListener() { // from class: Z.x$$ExternalSyntheticLambda13
-            @Override // android.view.View.OnClickListener
+        frameLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view3) {
                 x.this.a(runnable, view3);
             }

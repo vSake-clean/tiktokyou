@@ -9,17 +9,15 @@ import android.os.Parcelable;
 import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Proxy;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public class bg {
     private static volatile Parcelable.Creator<PackageInfo> c;
     private static volatile boolean d;
@@ -44,8 +42,6 @@ public class bg {
         }
     });
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class a extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
@@ -54,8 +50,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class b extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
@@ -64,8 +58,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class c extends HookMethod {
         public void beforeHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.TRUE.equals(bg.h.get())) {
@@ -74,8 +66,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class d extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             PackageInfo a;
@@ -90,8 +80,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class e extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (!Boolean.FALSE.equals(bg.h.get()) && hookMethodParam.args.length > 0 && "com.zhiliaoapp.musically".equals(hookMethodParam.args[0])) {
@@ -100,8 +88,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class f extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (!Boolean.FALSE.equals(bg.h.get()) && hookMethodParam.args.length > 0 && "com.zhiliaoapp.musically".equals(hookMethodParam.args[0])) {
@@ -110,8 +96,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class g extends HookMethod {
         public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
             if (Boolean.FALSE.equals(bg.h.get())) {
@@ -125,8 +109,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static final class i implements InvocationHandler {
         private final Object a;
 
@@ -358,8 +340,6 @@ public class bg {
         }
     }
 
-    /* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-    /* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
     public static class h implements Parcelable.Creator<PackageInfo> {
         @Override
         /* renamed from: a, reason: merged with bridge method [inline-methods] */

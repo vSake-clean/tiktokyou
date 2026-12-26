@@ -3,66 +3,82 @@ package Z;
 import ni.shikatu.kotlin.io.CloseableKt;
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Typeface;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.windukk.mod.Main;
+import com.windukk.mod.hooks.PhotoHooks;
 import com.windukk.stable.NativeCrashGuard;
+import com.windukk.stable.RemoteConfig;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-import android.graphics.Typeface;
-import android.widget.TextView;
-import com.windukk.mod.hooks.PhotoHooks;
-import java.util.HashMap;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class fm {
     public static final AtomicBoolean a = new AtomicBoolean(false);
+    public static boolean b;
 
     public static boolean a(Activity activity, Runnable runnable) {
-        String str;
-        String str2;
-        String str3;
-        String str4;
+        String a2;
         final List pendingReports = NativeCrashGuard.pendingReports(activity.getApplicationContext());
-        if (pendingReports.isEmpty()) {
+        boolean isRecovering = RemoteConfig.isRecovering();
+        if (pendingReports.isEmpty() && (!isRecovering || b)) {
             return false;
         }
         try {
-            File file = (File) pendingReports.get(0);
-            boolean z = NativeCrashGuard.areHooksDisabled() && NativeCrashGuard.disabledHooks(file);
-            String a2 = a(file);
-            fc fcVar = new fc(activity);
-            fc b = fcVar.b((CharSequence) k7.a((z ? "native_crash_title_safe" : "native_crash_title")));
-            fc a3 = b.a((CharSequence) k7.a((z ? "native_crash_subtitle_safe" : "native_crash_subtitle")));
+            File file = pendingReports.isEmpty() ? null : (File) pendingReports.get(0);
+            if (file == null) {
+                a2 = "";
+            } else {
+                a2 = a(file);
+            }
+            boolean startsWith = a2.startsWith("kind=java\n");
+            String decrypt = isRecovering ? "native_crash_title_safe" : startsWith ? "java_crash_title" : "native_crash_title";
+            String decrypt2 = isRecovering ? "native_crash_subtitle_safe" : startsWith ? "java_crash_subtitle" : "native_crash_subtitle";
+            fc a3 = new fc(activity).b(k7.a(decrypt)).a((CharSequence) k7.a(decrypt2));
             a3.x = runnable;
-            a3.a().addView(a(a3, file, a2));
-            a3.a().addView(a(a3, activity, pendingReports, a2));
+            if (file != null) {
+                a3.a().addView(a(a3, file, a2));
+                a3.a().addView(a(a3, activity, pendingReports, a2));
+            }
+            if (isRecovering) {
+                a3.b(k7.a("crash_retry"), new Runnable() {
+                    @Override
+                    public final void run() {
+                        fm.a(pendingReports);
+                    }
+                });
+            }
             a3.d(k7.a("ui_hide_close"), new Runnable() {
                 @Override
                 public final void run() {
-                    fm.a(pendingReports);
+                    fm.b(pendingReports);
                 }
             });
-            return a3.g();
+            boolean g = a3.g();
+            if (g && isRecovering) {
+                b = true;
+            }
+            return g;
         } catch (Throwable th) {
-            String decrypt = "Failed to show native crash dialog";
+            String decrypt2 = "Failed to show crash dialog";
             Object obj = g7.a;
-            g7.a(6, String.valueOf(decrypt), th);
+            g7.a(6, String.valueOf(decrypt2), th);
             return false;
         }
     }
@@ -100,6 +116,41 @@ public abstract class fm {
         }, activity);
     }
 
+    public static void b(final Activity activity, final fc fcVar, final List list) {
+        b(new em() {
+            @Override
+            public final void run() {
+                fm.a(activity, list, fcVar);
+            }
+        }, activity);
+    }
+
+    public static void b(final em emVar, final Activity activity) {
+        if (a.compareAndSet(false, true)) {
+            new Thread(new Runnable() {
+                @Override
+                public final void run() {
+                    fm.a(emVar, activity);
+                }
+            }, "TTModCrashArchive").start();
+        }
+    }
+
+    public static void b(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            NativeCrashGuard.markSeen((File) it.next());
+        }
+    }
+
+    public static void a(List list) {
+        RemoteConfig.retryNextLaunch();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            NativeCrashGuard.markSeen((File) it.next());
+        }
+    }
+
     public static LinearLayout a(fc fcVar, File directory, String report) {
         File reportFile = new File(directory, NativeCrashGuard.REPORT_FILE);
         HashMap header = new HashMap();
@@ -115,15 +166,15 @@ public abstract class fm {
             }
         } catch (Throwable th) {
             Object obj = g7.a;
-            g7.a(6, String.valueOf("Failed to read native crash header"), th);
+            g7.a(6, String.valueOf("Failed to read crash header"), th);
         }
         LinearLayout card = fcVar.a(4);
         String signal = (String) header.get("signal_name");
         String code = (String) header.get("code_name");
         if (signal == null || "?".equals(signal)) {
-            signal = "Native crash";
+            signal = (String) header.getOrDefault("exception", "Native crash");
         }
-        String title = (code == null || "?".equals(code)) ? signal : dm.a("cVWFRiFo4Epi6gKogKdWcO0co58TraYCUCfLJbRoeGg=", "zaalsya0a6N0RNi9", "aes", new StringBuilder().append(signal), code);
+        String title = (code == null || "?".equals(code)) ? signal : new StringBuilder().append(signal).append(" · ").append(code).toString();
         StringBuilder meta = new StringBuilder();
         String thread = (String) header.get("thread");
         if (thread != null && !thread.isEmpty()) {
@@ -148,6 +199,10 @@ public abstract class fm {
         String where = null;
         for (String rawLine : report.split("\n")) {
             String line = rawLine.trim();
+            if (line.startsWith("at ")) {
+                where = line.substring(3);
+                break;
+            }
             if (line.startsWith("#00 pc ")) {
                 String[] parts = line.split("\\s+");
                 if (parts.length >= 4) {
@@ -190,26 +245,6 @@ public abstract class fm {
         return card;
     }
 
-    public static void b(final Activity activity, final fc fcVar, final List list) {
-        b(new em() {
-            @Override
-            public final void run() {
-                fm.a(activity, list, fcVar);
-            }
-        }, activity);
-    }
-
-    public static void b(final em emVar, final Activity activity) {
-        if (a.compareAndSet(false, true)) {
-            new Thread(new Runnable() {
-                @Override
-                public final void run() {
-                    fm.a(emVar, activity);
-                }
-            }, "TTModNativeCrashArchive").start();
-        }
-    }
-
     public static  void a(ScrollView scrollView, ImageView imageView) {
         boolean z = scrollView.getVisibility() != 0;
         scrollView.setVisibility(z ? 0 : 8);
@@ -248,7 +283,7 @@ public abstract class fm {
             }
             fcVar.c((Runnable) null);
         } catch (Throwable th) {
-            String decrypt = "Native crash report share failed";
+            String decrypt = "Crash report share failed";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
             Toast.makeText(activity, String.format(k7.a("native_crash_failed"), th.getMessage()), 1).show();
@@ -259,7 +294,7 @@ public abstract class fm {
         try {
             emVar.run();
         } catch (Throwable th) {
-            String decrypt = "Native crash archive failed";
+            String decrypt = "Crash archive failed";
             Object obj = g7.a;
             g7.a(6, String.valueOf(decrypt), th);
             activity.runOnUiThread(new Runnable() {
@@ -354,14 +389,7 @@ public abstract class fm {
     }
 
     public static String a() {
-        return d3.a("yyCYo5m9p106BB/E5tB98aMHONB1o0g8E/mf+VML+DU=", "F6nDnxIAJhElQq78", "aes", new StringBuilder().append("ttmod_native_crash_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date())).append("_").append(Main.MOD_VERSION));
-    }
-
-    public static void a(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            NativeCrashGuard.markSeen((File) it.next());
-        }
+        return new StringBuilder().append("ttmod_crash_").append(new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date())).append("_").append(Main.MOD_VERSION).append(".zip").toString();
     }
 
     public static LinearLayout a(final fc fcVar, final Activity activity, final List list, final String str) {

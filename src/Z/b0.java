@@ -10,26 +10,26 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import com.windukk.mod.Main;
+import com.windukk.stable.NativeCrashGuard;
+import com.windukk.stable.RemoteConfig;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicBoolean;
+import ni.shikatu.kotlin.NoWhenBranchMatchedException;
 import ni.shikatu.kotlin.Result;
 import ni.shikatu.kotlin.ResultKt;
+import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-import java.util.ArrayList;
-import java.util.List;
-import ni.shikatu.kotlin.NoWhenBranchMatchedException;
-import ni.shikatu.kotlin.Unit;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class b0 {
     public static final b0 a;
     public static final Handler b;
@@ -97,6 +97,14 @@ public final class b0 {
         String decrypt = "settings";
         b0Var.getClass();
         a(context, decrypt, 20000L);
+    }
+
+    public static boolean c() {
+        if (NativeCrashGuard.areHooksDisabled() || !RemoteConfig.isFeatureEnabled("auto_streak")) {
+            return false;
+        }
+        ac.a.getClass();
+        return ac.e().t;
     }
 
     public static final void b(Context context, String str) {
@@ -194,7 +202,7 @@ public final class b0 {
                 i++;
                 d0 d0Var = (d0) obj;
                 g0.a.getClass();
-                g0.a(d0Var.c, d0Var.a, false);
+                g0.a(d0Var, false);
             }
             g0 g0Var = g0.a;
             ArrayList arrayList2 = ((j0) l0VarC).a;
@@ -230,7 +238,7 @@ public final class b0 {
                 if (z && hashSet.add(d0Var2.b)) {
                     eligible++;
                     u0 u0Var = u0.a;
-                    String str3 = d0Var2.a;
+                    String str3 = d0Var2.e;
                     String str4 = d0Var2.b;
                     u0Var.getClass();
                     if (u0.a(str3, str4)) {
@@ -300,8 +308,7 @@ public final class b0 {
             Context applicationContext = context.getApplicationContext();
             ac.a(applicationContext);
         }
-        ac.a.getClass();
-        if (!ac.e().t) {
+        if (!c()) {
             a(context);
             c.set(false);
             b.removeCallbacks(g);
@@ -323,13 +330,12 @@ public final class b0 {
             Context applicationContext = context.getApplicationContext();
             ac.a(applicationContext);
         }
-        ac acVar = ac.a;
-        acVar.getClass();
-        if (ac.e().t) {
+        if (c()) {
             ZonedDateTime now = ZonedDateTime.now();
+            ac acVar = ac.a;
             acVar.getClass();
             ZonedDateTime withNano = now.withHour(ac.e().u).withMinute(ac.e().v).withSecond(0).withNano(0);
-            LocalDate localDate4 = null;
+            LocalDate pending = null;
             if (!now.isBefore(withNano) && now.isBefore(withNano.plusHours(12L))) {
                 localDate = withNano.toLocalDate();
             } else {
@@ -338,15 +344,16 @@ public final class b0 {
             }
             if (localDate != null) {
                 String localDate3 = localDate.toString();
+                acVar.getClass();
                 String str2 = ac.e().w;
                 if (str2 == null) {
                     str2 = "";
                 }
                 if (!Intrinsics.areEqual(localDate3, str2)) {
-                    localDate4 = localDate;
+                    pending = localDate;
                 }
             }
-            final LocalDate localDate2 = localDate4;
+            final LocalDate localDate2 = pending;
             if (localDate2 != null && e.compareAndSet(false, true)) {
                 f.execute(new Runnable() {
                     @Override

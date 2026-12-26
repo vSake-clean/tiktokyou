@@ -1,9 +1,13 @@
 package Z;
 
+import android.app.Activity;
 import android.app.Notification;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.drawable.Icon;
 import com.windukk.hook.HookBridge;
 import com.windukk.hook.HookMethod;
+import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -22,12 +26,6 @@ import ni.shikatu.kotlin.collections.CollectionsKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import com.windukk.mod.Main;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class mi {
     public static final mi a;
     public static volatile Object b;
@@ -63,13 +61,13 @@ public final class mi {
     public static void b() throws ClassNotFoundException {
         Object obj;
         v9 v9Var = xa.a;
-        Class<?> cls2 = Class.forName("X.1Cji");
+        Class<?> cls2 = Class.forName("X.14nY");
         ClassLoader classLoader = cls2.getClassLoader();
         if (classLoader != null) {
-            Class<?> cls3 = Class.forName("X.1Cj5", false, classLoader);
-            Class<?> cls4 = Class.forName("X.1CdG", false, classLoader);
+            Class<?> cls3 = Class.forName("X.14mG", false, classLoader);
+            Class<?> cls4 = Class.forName("X.14le", false, classLoader);
             v9 v9Var2 = bb.a;
-            Class<?> cls5 = Class.forName("X.1CjB", false, classLoader);
+            Class<?> cls5 = Class.forName("X.14nB", false, classLoader);
             v9 v9Var3 = ab.a;
             Class<?> cls6 = Class.forName("com.ss.android.ugc.aweme.setting.ui.rvmpcompose.group.privacy.cell.PrivacyItemVM", false, classLoader);
             v9 v9Var4 = xa.a;
@@ -181,10 +179,9 @@ public final class mi {
                 contextA = (Context) objFirstOrNull;
             } else {
                 try {
-                    Result.Companion companion = Result.Companion;
-                    // The click handler's first argument may hold the Activity in a field (X.0mik).
+                    // The click handler's first argument may hold the Activity in a field (X.0PkP).
                     Context context = null;
-                    if (Class.forName("X.0mik", false, objFirstOrNull.getClass().getClassLoader()).isInstance(objFirstOrNull)) {
+                    if (Class.forName("X.0PkP", false, objFirstOrNull.getClass().getClassLoader()).isInstance(objFirstOrNull)) {
                         Object obj2 = va.a.a(objFirstOrNull.getClass()).get(objFirstOrNull);
                         if (obj2 instanceof Context) {
                             context = (Context) obj2;
@@ -432,8 +429,8 @@ public final class mi {
 
     public static Object a(ClassLoader classLoader) throws ReflectiveOperationException {
         Object obj;
-        Class<?> cls = Class.forName("X.0BMm", false, classLoader);
-        Class<?> cls2 = Class.forName("X.1CdZ", false, classLoader);
+        Class<?> cls = Class.forName("X.0Bxv", false, classLoader);
+        Class<?> cls2 = Class.forName("X.14lv", false, classLoader);
         Class<?> cls3 = Class.forName("kotlin.jvm.functions.Function1", false, classLoader);
         Class<?> cls4 = Class.forName("kotlin.jvm.functions.Function2", false, classLoader);
         Constructor<?> declaredConstructor = cls2.getDeclaredConstructor(cls, cls, String.class, String.class, String.class, cls3, cls4);
@@ -451,12 +448,12 @@ public final class mi {
         try {
             Constructor<?> declaredConstructor2 = cls.getDeclaredConstructor(Integer.TYPE);
             declaredConstructor2.setAccessible(true);
-            obj = declaredConstructor2.newInstance(2130976933);
+            obj = declaredConstructor2.newInstance(2130976761);
         } catch (Throwable th) {
             a(th);
             obj = null;
         }
-        Object newInstance = declaredConstructor.newInstance(obj, null, "", "ttmod_settings", k7.a("settings_title", "Mod Settings"), a2, a3);
+        Object newInstance = declaredConstructor.newInstance(obj, null, "", "ttmod_settings", "SakeTok", a2, a3);
         return newInstance;
     }
 

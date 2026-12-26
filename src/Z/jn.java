@@ -10,8 +10,6 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class jn {
     static {
     }
@@ -56,7 +54,7 @@ public abstract class jn {
             g7.a(6, String.valueOf(decrypt), th);
         }
         if (a == null) {
-            a = d3.a("xPOE/FkUQaMbThohAaTPQB2QNlG1Mq1O9HQEp3PpIjc=", "o0ja7wuF9QsEKPiG", "aes", new StringBuilder().append(activity.getPackageName()));
+            a = activity.getPackageName() + ".fileprovider";
         }
         Uri uriForFile = FileProvider.getUriForFile(activity, a, file);
         Intent intent = new Intent("android.intent.action.SEND");

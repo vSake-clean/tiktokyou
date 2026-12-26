@@ -9,10 +9,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import com.windukk.mod.hooks.EdgeSpeedupHooks;
+import com.windukk.mod.utils.b;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class jc extends Dialog {
     public View a;
     public ColorDrawable b;
@@ -21,7 +20,7 @@ public final class jc extends Dialog {
     public boolean e;
     public boolean f;
     public ValueAnimator g;
-    public com.windukk.mod.utils.b h;
+    public b h;
     public final ArrayList i;
 
     public jc(Activity activity) {
@@ -56,7 +55,7 @@ public final class jc extends Dialog {
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        com.windukk.mod.utils.b bVar = this.h;
+        b bVar = this.h;
         return bVar != null ? bVar.a(motionEvent) : super.dispatchTouchEvent(motionEvent);
     }
 
@@ -67,7 +66,7 @@ public final class jc extends Dialog {
     }
 
     public final void a() {
-        com.windukk.mod.utils.b bVar = this.h;
+        b bVar = this.h;
         if (bVar != null) {
             bVar.a();
         }

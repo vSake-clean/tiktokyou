@@ -2,6 +2,8 @@ package Z;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -9,6 +11,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -18,11 +21,16 @@ import android.widget.Toast;
 import com.bytedance.router.SmartRouter;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
 import com.ss.android.ugc.aweme.feed.model.RecReasonEntry;
+import com.ss.android.ugc.aweme.feed.model.Video;
+import com.ss.android.ugc.aweme.music.model.Music;
 import com.windukk.mod.Main;
+import java.text.DateFormat;
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -33,6 +41,7 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.collections.SetsKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
@@ -41,16 +50,6 @@ import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 import org.json.JSONException;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.WindowInsets;
-import com.ss.android.ugc.aweme.music.model.Music;
-import com.ss.android.ugc.aweme.feed.model.Video;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class ik {
     public final Activity a;
     public final Aweme b;
@@ -81,7 +80,7 @@ public final class ik {
         Locale locale = Locale.getDefault();
         this.d = locale;
         this.e = NumberFormat.getIntegerInstance(locale);
-        this.f = new fc(activity).b((CharSequence) a("title", new Object[0]));
+        this.f = new fc(activity).b(a("title", new Object[0]));
         gk gkVar2 = jk.a;
         if (gkVar2 == null) {
             Typeface b = fc.b();
@@ -137,20 +136,9 @@ public final class ik {
         return Unit.INSTANCE;
     }
 
-    public static String c(String str) {
-        te teVar;
-        String a;
-        if (str != null) {
-            te[] teVarArr = ue.a;
-            for (int i = 0; i < 191; i++) {
-                teVar = teVarArr[i];
-                if (teVar.d.equalsIgnoreCase(str)) {
-                    break;
-                }
-            }
-        }
-        teVar = null;
-        return (teVar == null || (a = k7.a(teVar.b, teVar.c)) == null) ? str : a;
+    public static final CharSequence c(ik ikVar, String str) {
+        ikVar.getClass();
+        return c(str);
     }
 
     public final void d() {
@@ -170,7 +158,7 @@ public final class ik {
                     }
                 }
                 if (letters) {
-                    BitmapDrawable flag = this.f.a(dm.a("p5aGTFFC6Z7Le7sQB9dk1UIgHmoXeqgWeIrX4nZfSSKdyN+5blg70OrVwVjOot4k", "zGtMuknm5c4oR8ph", "aes", new StringBuilder(), code.toLowerCase(Locale.ROOT)));
+                    BitmapDrawable flag = this.f.a(new StringBuilder().append("flags_new/ic_flag_").append(code.toLowerCase(Locale.ROOT)).toString());
                     if (flag != null) {
                         icon = new ImageView(this.a);
                         icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -185,7 +173,7 @@ public final class ik {
             section.addView(a(this, icon, a("region", new Object[0]), c(code), null, false, null, 56));
         }
         if (this.b.createTime > 0) {
-            DateFormat format = Intrinsics.areEqual(this.d.getLanguage(), "ru")
+            DateFormat format = SetsKt.setOf(new String[]{"ru", "uk", "be"}).contains(this.d.getLanguage())
                     ? new SimpleDateFormat("dd.MM.yyyy, HH:mm", this.d)
                     : DateFormat.getDateTimeInstance(2, 3, this.d);
             ImageView icon = a("clock");
@@ -250,7 +238,7 @@ public final class ik {
         Long l = ikVar.c.b;
         if (l == null) {
             i = 2;
-            str = "t0Ji3Nldb2UW1aSu";
+            str = "i1Nx4Rj9G19oyHuQ";
             i2 = -2;
         } else {
             long longValue = l.longValue();
@@ -273,13 +261,13 @@ public final class ik {
             Long l2 = fkVar.a;
             Double d = fkVar.c;
             if (l2 == null || d == null) {
-                str = "t0Ji3Nldb2UW1aSu";
+                str = "i1Nx4Rj9G19oyHuQ";
                 f = 12.0f;
             } else {
                 LinearLayout a9 = ikVar.f.a(4);
                 a9.setGravity(8388613);
                 String decrypt2 = "views_per_hour";
-                str = "t0Ji3Nldb2UW1aSu";
+                str = "i1Nx4Rj9G19oyHuQ";
                 String format2 = ikVar.e.format(d.doubleValue());
                 a9.addView(a(ikVar, ikVar.a(decrypt2, new Object[]{format2}), 16.0f, ikVar.f.h));
                 long longValue2 = l2.longValue();
@@ -541,7 +529,7 @@ public final class ik {
         ikVar.f.c.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
             public final void onLayoutChange(View view, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27) {
-                ik.a(ikVar, view, i20, i21, i22, i23, i24, i25, i26, i27);
+                ik.a(ik.this, view, i20, i21, i22, i23, i24, i25, i26, i27);
             }
         });
         ikVar.f.c.setAccessibilityDelegate(new go(ikVar));
@@ -557,6 +545,7 @@ public final class ik {
     }
 
     public final void b() {
+        ik ikVar;
         LinearLayout a = a(4, 4);
         String str = this.b.aid;
         if (str != null) {
@@ -565,24 +554,27 @@ public final class ik {
             }
             final String str2 = str;
             if (str2 != null) {
-                a.addView(a(this, a("copy"), a("id", new Object[0]), str2, null, false, new Function0() {
+                ikVar = this;
+                a.addView(a(ikVar, a("copy"), a("id", new Object[0]), str2, null, false, new Function0() {
                     public final Object invoke() {
                         return ik.b(ik.this, str2);
                     }
                 }, 24));
+                a.addView(a(ikVar, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
+                    public final Object invoke() {
+                        return ik.a(ik.this);
+                    }
+                }, 12));
+                a("developer", a);
             }
         }
-        a.addView(a(this, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
+        ikVar = this;
+        a.addView(a(ikVar, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
             public final Object invoke() {
                 return ik.a(ik.this);
             }
         }, 12));
         a("developer", a);
-    }
-
-    public static final CharSequence c(ik ikVar, String str) {
-        ikVar.getClass();
-        return c(str);
     }
 
     public final void c() {
@@ -682,6 +674,29 @@ public final class ik {
         ofInt.addListener(new co(this));
         this.q = ofInt;
         ofInt.start();
+    }
+
+    public static String c(String str) {
+        te teVar = null;
+        if (str == null) {
+            te[] teVarArr = ue.a;
+        } else {
+            te[] teVarArr2 = ue.a;
+            int length = teVarArr2.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                te teVar2 = teVarArr2[i];
+                if (teVar2.d.equalsIgnoreCase(str)) {
+                    teVar = teVar2;
+                    break;
+                }
+                i++;
+            }
+        }
+        return teVar != null ? teVar.a(Locale.getDefault()) : str;
     }
 
     public static final void a(ik ikVar, ValueAnimator valueAnimator) {
@@ -983,7 +998,7 @@ public final class ik {
     }
 
     public final ImageView a(String str) {
-        BitmapDrawable a = this.f.a(dm.a("O7XOUXQm+I2I8AqbFcSCXebAFxC9/H4/ulwLiT8T+C4=", "cLPjKYNGl9AmBuM4", "aes", new StringBuilder(), str));
+        BitmapDrawable a = this.f.a(new StringBuilder().append("aweme_info/").append(str).toString());
         ImageView imageView = new ImageView(this.a);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView.setImageDrawable(a);

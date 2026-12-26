@@ -3,6 +3,7 @@ package Z;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -18,6 +19,11 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Space;
 import android.widget.TextView;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -29,20 +35,12 @@ import ni.shikatu.kotlin.ResultKt;
 import ni.shikatu.kotlin.TuplesKt;
 import ni.shikatu.kotlin.Unit;
 import ni.shikatu.kotlin.collections.CollectionsKt;
+import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.jvm.functions.Function1;
 import ni.shikatu.kotlin.jvm.functions.Function2;
 import ni.shikatu.kotlin.jvm.internal.Intrinsics;
 import ni.shikatu.kotlin.text.StringsKt;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import ni.shikatu.kotlin.io.CloseableKt;
-import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class r0 {
     public static final d2 a = new d2(2097152);
     public static final ExecutorService b = Executors.newFixedThreadPool(2, new ThreadFactory() {
@@ -88,7 +86,7 @@ public final class r0 {
     }
 
     public static Pair c(i0 i0Var, Runnable runnable) {
-        fc a2 = new fc(i0Var).b((CharSequence) k7.a("auto_streak_sticker_title")).a((CharSequence) k7.a("auto_streak_sticker_desc"));
+        fc a2 = new fc(i0Var).b(k7.a("auto_streak_sticker_title")).a((CharSequence) k7.a("auto_streak_sticker_desc"));
         LinearLayout linearLayout = new LinearLayout(i0Var);
         linearLayout.setOrientation(1);
         o0 o0Var = new o0(i0Var, linearLayout, new ArrayList(), a2.g, a2.e, a2.i, runnable);

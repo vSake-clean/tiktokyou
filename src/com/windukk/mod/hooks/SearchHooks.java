@@ -1,6 +1,18 @@
 package com.windukk.mod.hooks;
-import Z.*;
 
+import Z.g7;
+import Z.ha;
+import Z.ia;
+import Z.ob;
+import Z.ra;
+import Z.rd;
+import Z.sd;
+import Z.td;
+import Z.ud;
+import Z.v9;
+import Z.vd;
+import Z.w7;
+import Z.wd;
 import android.os.Handler;
 import android.os.Looper;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
@@ -9,8 +21,6 @@ import com.windukk.hook.HookBridge;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class SearchHooks {
     public static Class a;
     public static Method b;
@@ -35,7 +45,7 @@ public abstract class SearchHooks {
     public static void a() {
         try {
             v9 v9Var = ha.a;
-            a = Class.forName("X.07Zg");
+            a = Class.forName("X.084Y");
             v9 v9Var2 = ha.a;
             b = v9Var2.a(a, Float.TYPE, Aweme.class, String.class, String.class);
             c = ha.b.a(a, Aweme.class);

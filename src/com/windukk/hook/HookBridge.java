@@ -1,8 +1,10 @@
 package com.windukk.hook;
 
 import a.j;
+import a.n;
 import android.os.Build;
 import android.util.Log;
+import com.windukk.hook.HookMethod;
 import com.windukk.stable.NativeCrashGuard;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
@@ -14,6 +16,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
+import ni.shikatu.okhttp3.internal.url._UrlKt;
 import org.lsposed.hiddenapibypass.HiddenApiBypass;
 import sun.misc.Unsafe;
 
@@ -56,14 +59,14 @@ public final class HookBridge {
 
         public synchronized boolean add(E e) {
             Object[] objArr = this.elements;
-            int iInsertionIndex = insertionIndex(objArr, e);
-            if (iInsertionIndex < 0) {
+            int insertionIndex = insertionIndex(objArr, e);
+            if (insertionIndex < 0) {
                 return false;
             }
             Object[] objArr2 = new Object[objArr.length + 1];
-            System.arraycopy(objArr, 0, objArr2, 0, iInsertionIndex);
-            objArr2[iInsertionIndex] = e;
-            System.arraycopy(objArr, iInsertionIndex, objArr2, iInsertionIndex + 1, objArr.length - iInsertionIndex);
+            System.arraycopy(objArr, 0, objArr2, 0, insertionIndex);
+            objArr2[insertionIndex] = e;
+            System.arraycopy(objArr, insertionIndex, objArr2, insertionIndex + 1, objArr.length - insertionIndex);
             this.elements = objArr2;
             return true;
         }
@@ -74,13 +77,13 @@ public final class HookBridge {
 
         public synchronized boolean remove(E e) {
             Object[] objArr = this.elements;
-            int iIndexOf = indexOf(objArr, e);
-            if (iIndexOf < 0) {
+            int indexOf = indexOf(objArr, e);
+            if (indexOf < 0) {
                 return false;
             }
             Object[] objArr2 = new Object[objArr.length - 1];
-            System.arraycopy(objArr, 0, objArr2, 0, iIndexOf);
-            System.arraycopy(objArr, iIndexOf + 1, objArr2, iIndexOf, (objArr.length - iIndexOf) - 1);
+            System.arraycopy(objArr, 0, objArr2, 0, indexOf);
+            System.arraycopy(objArr, indexOf + 1, objArr2, indexOf, (objArr.length - indexOf) - 1);
             this.elements = objArr2;
             return true;
         }
@@ -174,17 +177,17 @@ public final class HookBridge {
                 Unsafe unsafe = (Unsafe) Unsafe.class.getDeclaredMethod("getUnsafe", null).invoke(null, null);
                 UNSAFE = unsafe;
                 ACCESSIBLE_OVERRIDE_OFFSET = unsafe.objectFieldOffset(AccessibleObjectMirror.class.getDeclaredField("override"));
-                long jObjectFieldOffset = unsafe.objectFieldOffset(ClassMirror.class.getDeclaredField("methods"));
-                CLASS_METHODS_OFFSET = jObjectFieldOffset;
-                long jObjectFieldOffset2 = unsafe.objectFieldOffset(ExecutableMirror.class.getDeclaredField("artMethod"));
-                EXECUTABLE_ART_METHOD_OFFSET = jObjectFieldOffset2;
+                long objectFieldOffset = unsafe.objectFieldOffset(ClassMirror.class.getDeclaredField("methods"));
+                CLASS_METHODS_OFFSET = objectFieldOffset;
+                long objectFieldOffset2 = unsafe.objectFieldOffset(ExecutableMirror.class.getDeclaredField("artMethod"));
+                EXECUTABLE_ART_METHOD_OFFSET = objectFieldOffset2;
                 Method declaredMethod = NeverCall.class.getDeclaredMethod("first", null);
                 Method declaredMethod2 = NeverCall.class.getDeclaredMethod("second", null);
                 makeAccessible(declaredMethod);
                 makeAccessible(declaredMethod2);
-                long j = unsafe.getLong(declaredMethod, jObjectFieldOffset2);
-                long j2 = unsafe.getLong(declaredMethod2, jObjectFieldOffset2);
-                long j3 = unsafe.getLong(NeverCall.class, jObjectFieldOffset);
+                long j = unsafe.getLong(declaredMethod, objectFieldOffset2);
+                long j2 = unsafe.getLong(declaredMethod2, objectFieldOffset2);
+                long j3 = unsafe.getLong(NeverCall.class, objectFieldOffset);
                 long j4 = j2 - j;
                 ART_METHOD_SIZE = j4;
                 ART_METHOD_BIAS = (j - j3) - j4;
@@ -206,15 +209,15 @@ public final class HookBridge {
             makeAccessible(declaredMethod);
             Unsafe unsafe = UNSAFE;
             long j = unsafe.getLong(cls, CLASS_METHODS_OFFSET);
-            if (j == 0) {
-                throw new NoSuchMethodException(cls.getName() + "." + str);
-            }
-            int i = unsafe.getInt(j);
-            for (int i2 = 0; i2 < i; i2++) {
-                UNSAFE.putLong(declaredMethod, EXECUTABLE_ART_METHOD_OFFSET, ART_METHOD_BIAS + (((long) i2) * ART_METHOD_SIZE) + j);
-                if (str.equals(declaredMethod.getName()) && parametersMatch(declaredMethod.getParameterTypes(), objArr)) {
-                    return declaredMethod.invoke(obj, objArr);
+            if (j != 0) {
+                int i = unsafe.getInt(j);
+                for (int i2 = 0; i2 < i; i2++) {
+                    UNSAFE.putLong(declaredMethod, EXECUTABLE_ART_METHOD_OFFSET, ART_METHOD_BIAS + (i2 * ART_METHOD_SIZE) + j);
+                    if (str.equals(declaredMethod.getName()) && parametersMatch(declaredMethod.getParameterTypes(), objArr)) {
+                        return declaredMethod.invoke(obj, objArr);
+                    }
                 }
+                throw new NoSuchMethodException(cls.getName() + "." + str);
             }
             throw new NoSuchMethodException(cls.getName() + "." + str);
         }
@@ -288,11 +291,11 @@ public final class HookBridge {
         public HookInfo(Member member) {
             this.method = member;
             this.isStatic = Modifier.isStatic(member.getModifiers());
-            if (!(member instanceof Method)) {
-                this.returnType = null;
-            } else {
+            if (member instanceof Method) {
                 Class<?> returnType = ((Method) member).getReturnType();
                 this.returnType = returnType.isPrimitive() ? null : returnType;
+            } else {
+                this.returnType = null;
             }
         }
 
@@ -340,7 +343,7 @@ public final class HookBridge {
 
     public static boolean deoptimizeMethod(Member member) {
         requireHookableMethod(member);
-        if (NativeCrashGuard.a) {
+        if (NativeCrashGuard.f42a) {
             return false;
         }
         requireNativeLoaded();
@@ -357,24 +360,24 @@ public final class HookBridge {
             if (bool2 != null) {
                 return bool2.booleanValue();
             }
-            boolean zTryDisableHiddenApiRestrictions = tryDisableHiddenApiRestrictions();
-            if (!zTryDisableHiddenApiRestrictions) {
-                zTryDisableHiddenApiRestrictions = tryDisableNativeHiddenApiRestrictions();
+            boolean tryDisableHiddenApiRestrictions = tryDisableHiddenApiRestrictions();
+            if (!tryDisableHiddenApiRestrictions) {
+                tryDisableHiddenApiRestrictions = tryDisableNativeHiddenApiRestrictions();
             }
-            if (zTryDisableHiddenApiRestrictions) {
+            if (tryDisableHiddenApiRestrictions) {
                 hiddenApiRestrictionsDisabled = Boolean.TRUE;
             }
-            return zTryDisableHiddenApiRestrictions;
+            return tryDisableHiddenApiRestrictions;
         }
     }
 
     private static native boolean disableHiddenApiRestrictions0();
 
     public static boolean disableProfileSaver() {
-        if (NativeCrashGuard.a) {
+        if (NativeCrashGuard.f42a) {
             return false;
         }
-        if (!ensureNativeLibraryLoaded()) {
+        if (NativeCrashGuard.f42a || !ensureNativeLibraryLoaded()) {
             return false;
         }
         try {
@@ -409,67 +412,68 @@ public final class HookBridge {
     private static native Member hook0(Object obj, Member member, Method method);
 
     public static Set<HookMethod.Unhook> hookAllConstructors(Class<?> cls, HookMethod hookMethod) {
-        if (cls == null) {
-            throw new NullPointerException("hookClass");
-        }
-        HashSet hashSet = new HashSet();
-        try {
-            for (Constructor<?> constructor : cls.getDeclaredConstructors()) {
-                hashSet.add(hookMethod(constructor, hookMethod));
+        if (cls != null) {
+            HashSet hashSet = new HashSet();
+            try {
+                for (Constructor<?> constructor : cls.getDeclaredConstructors()) {
+                    hashSet.add(hookMethod(constructor, hookMethod));
+                }
+                return hashSet;
+            } catch (Error | RuntimeException e) {
+                rollbackHooks(hashSet, e);
+                throw e;
             }
-            return hashSet;
-        } catch (Error | RuntimeException e) {
-            rollbackHooks(hashSet, e);
-            throw e;
         }
+        throw new NullPointerException("hookClass");
     }
 
     public static Set<HookMethod.Unhook> hookAllMethods(Class<?> cls, String str, HookMethod hookMethod) {
         if (cls == null) {
             throw new NullPointerException("hookClass");
         }
-        if (str == null) {
-            throw new NullPointerException("methodName");
-        }
-        HashSet hashSet = new HashSet();
-        try {
-            for (Method method : cls.getDeclaredMethods()) {
-                if (str.equals(method.getName())) {
-                    hashSet.add(hookMethod(method, hookMethod));
+        if (str != null) {
+            HashSet hashSet = new HashSet();
+            try {
+                for (Method method : cls.getDeclaredMethods()) {
+                    if (str.equals(method.getName())) {
+                        hashSet.add(hookMethod(method, hookMethod));
+                    }
                 }
+                return hashSet;
+            } catch (Error | RuntimeException e) {
+                rollbackHooks(hashSet, e);
+                throw e;
             }
-            return hashSet;
-        } catch (Error | RuntimeException e) {
-            rollbackHooks(hashSet, e);
-            throw e;
         }
+        throw new NullPointerException("methodName");
     }
 
     public static HookMethod.Unhook hookMethod(Member member, HookMethod hookMethod) {
         requireHookableMethod(member);
-        if (hookMethod == null) {
-            throw new NullPointerException("callback");
-        }
-        if (NativeCrashGuard.a) {
+        if (hookMethod != null) {
+            if (NativeCrashGuard.f42a) {
+                return hookMethod.new Unhook(member);
+            }
+            requireNativeLoaded();
+            HashMap<Member, HookInfo> hashMap = HOOKS;
+            synchronized (hashMap) {
+                HookInfo hookInfo = hashMap.get(member);
+                if (hookInfo == null) {
+                    hookInfo = new HookInfo(member);
+                    setCrashContext("hook " + member);
+                    Member hook0 = hook0(hookInfo, member, CALLBACK_METHOD);
+                    if (hook0 != null) {
+                        hookInfo.setBackup(hook0);
+                        hashMap.put(member, hookInfo);
+                    } else {
+                        throw new IllegalStateException("Failed to hook method");
+                    }
+                }
+                hookInfo.callbacks.add(hookMethod);
+            }
             return hookMethod.new Unhook(member);
         }
-        requireNativeLoaded();
-        HashMap<Member, HookInfo> map = HOOKS;
-        synchronized (map) {
-            HookInfo hookInfo = map.get(member);
-            if (hookInfo == null) {
-                hookInfo = new HookInfo(member);
-                setCrashContext("hook " + member);
-                Member memberHook0 = hook0(hookInfo, member, CALLBACK_METHOD);
-                if (memberHook0 == null) {
-                    throw new IllegalStateException("Failed to hook method");
-                }
-                hookInfo.setBackup(memberHook0);
-                map.put(member, hookInfo);
-            }
-            hookInfo.callbacks.add(hookMethod);
-        }
-        return hookMethod.new Unhook(member);
+        throw new NullPointerException("callback");
     }
 
     private static native boolean initialize0(String str);
@@ -505,19 +509,19 @@ public final class HookBridge {
 
     public static Object invokeOriginalMethod(Member member, Object obj, Object[] objArr) throws IllegalAccessException, InvocationTargetException {
         HookInfo hookInfo;
-        HashMap<Member, HookInfo> map = HOOKS;
-        synchronized (map) {
-            hookInfo = map.get(member);
+        HashMap<Member, HookInfo> hashMap = HOOKS;
+        synchronized (hashMap) {
+            hookInfo = hashMap.get(member);
         }
         try {
-            if (hookInfo == null) {
-                return invokeMember(member, obj, objArr);
+            if (hookInfo != null) {
+                Method backupMethod = hookInfo.getBackupMethod();
+                if (objArr == null) {
+                    objArr = EMPTY_ARRAY;
+                }
+                return backupMethod.invoke(obj, objArr);
             }
-            Method backupMethod = hookInfo.getBackupMethod();
-            if (objArr == null) {
-                objArr = EMPTY_ARRAY;
-            }
-            return backupMethod.invoke(obj, objArr);
+            return invokeMember(member, obj, objArr);
         } catch (InstantiationException e) {
             throw new IllegalArgumentException("Constructor invocation failed", e);
         }
@@ -525,13 +529,13 @@ public final class HookBridge {
 
     public static boolean isHooked(Member member) {
         boolean z;
-        if (NativeCrashGuard.a) {
+        if (NativeCrashGuard.f42a) {
             return false;
         }
         requireNativeLoaded();
-        HashMap<Member, HookInfo> map = HOOKS;
-        synchronized (map) {
-            z = map.containsKey(member) || isHooked0(member);
+        HashMap<Member, HookInfo> hashMap = HOOKS;
+        synchronized (hashMap) {
+            z = hashMap.containsKey(member) || isHooked0(member);
         }
         return z;
     }
@@ -542,7 +546,7 @@ public final class HookBridge {
         if (nativeRuntimeReady) {
             return true;
         }
-        if (NativeCrashGuard.a) {
+        if (NativeCrashGuard.f42a) {
             return false;
         }
         synchronized (HookBridge.class) {
@@ -556,7 +560,7 @@ public final class HookBridge {
                 return false;
             }
             setCrashContext("lsplant init");
-            nativeRuntimeReady = initialize0(j.a());
+            nativeRuntimeReady = initialize0(n.a());
             if (!nativeRuntimeReady) {
                 Log.e("HookBridge", "Failed to initialize LSPlant runtime");
                 return false;
@@ -573,14 +577,17 @@ public final class HookBridge {
     }
 
     public static boolean makeClassInheritable(Class<?> cls) {
-        if (cls == null) {
-            throw new NullPointerException("clazz");
+        if (cls != null) {
+            if (NativeCrashGuard.f42a) {
+                return false;
+            }
+            requireNativeLoaded();
+            return makeClassInheritable0(cls);
         }
-        if (NativeCrashGuard.a) {
+        if (NativeCrashGuard.f42a) {
             return false;
         }
-        requireNativeLoaded();
-        return makeClassInheritable0(cls);
+        throw new NullPointerException("clazz");
     }
 
     private static native boolean makeClassInheritable0(Class<?> cls);
@@ -600,15 +607,16 @@ public final class HookBridge {
     }
 
     private static void requireHookableMethod(Member member) {
-        if (member == null) {
-            throw new NullPointerException("method");
+        if (member != null) {
+            if (!(member instanceof Method) && !(member instanceof Constructor)) {
+                throw new IllegalArgumentException("method must be a Method or Constructor");
+            }
+            if (Modifier.isAbstract(member.getModifiers())) {
+                throw new IllegalArgumentException("method must not be abstract");
+            }
+            return;
         }
-        if (!(member instanceof Method) && !(member instanceof Constructor)) {
-            throw new IllegalArgumentException("method must be a Method or Constructor");
-        }
-        if (Modifier.isAbstract(member.getModifiers())) {
-            throw new IllegalArgumentException("method must not be abstract");
-        }
+        throw new NullPointerException("method");
     }
 
     private static void requireNativeLoaded() {
@@ -626,6 +634,29 @@ public final class HookBridge {
     }
 
     private static native void resumeNativeLogging0();
+
+    public static void resumeNativeLoggingAfterSnapshot() {
+        if (nativeLoaded) {
+            try {
+                resumeNativeLogging0();
+            } catch (Throwable th) {
+                Log.w("HookBridge", "Failed to resume native logging", th);
+            }
+        }
+    }
+
+    private static void rollbackHooks(Set<HookMethod.Unhook> set, Throwable th) {
+        Iterator<HookMethod.Unhook> it = set.iterator();
+        while (it.hasNext()) {
+            try {
+                it.next().unhook();
+            } catch (Throwable th2) {
+                if (th2 != th) {
+                    th.addSuppressed(th2);
+                }
+            }
+        }
+    }
 
     public static void setCrashContext(String str) {
         if (crashGuardInstalled) {
@@ -651,42 +682,19 @@ public final class HookBridge {
 
     private static native void setCrashStartup0(boolean z);
 
-    public static void resumeNativeLoggingAfterSnapshot() {
-        if (nativeLoaded) {
-            try {
-                resumeNativeLogging0();
-            } catch (Throwable th) {
-                Log.w("HookBridge", "Failed to resume native logging", th);
-            }
-        }
-    }
-
-    private static void rollbackHooks(Set<HookMethod.Unhook> set, Throwable th) {
-        Iterator<HookMethod.Unhook> it = set.iterator();
-        while (it.hasNext()) {
-            try {
-                it.next().unhook();
-            } catch (Throwable th2) {
-                if (th2 != th) {
-                    th.addSuppressed(th2);
-                }
-            }
-        }
-    }
-
     private static boolean tryDisableHiddenApiRestrictions() {
         if (Build.VERSION.SDK_INT < 28) {
             return true;
         }
         try {
-            if (HiddenApiBypass.addHiddenApiExemptions(new String[]{""})) {
+            if (HiddenApiBypass.addHiddenApiExemptions(_UrlKt.FRAGMENT_ENCODE_SET)) {
                 return true;
             }
         } catch (Throwable th) {
             Log.w("HookBridge", "LSPosed HiddenApiBypass failed, trying local fallback", th);
         }
         try {
-            HiddenApiAccess.addExemptions("");
+            HiddenApiAccess.addExemptions(_UrlKt.FRAGMENT_ENCODE_SET);
             return true;
         } catch (Throwable th2) {
             Log.w("HookBridge", "Failed to disable hidden API restrictions", th2);
@@ -710,19 +718,19 @@ public final class HookBridge {
 
     @Deprecated
     public static void unhookMethod(Member member, HookMethod hookMethod) {
-        if (NativeCrashGuard.a) {
+        if (NativeCrashGuard.f42a) {
             return;
         }
         requireNativeLoaded();
-        HashMap<Member, HookInfo> map = HOOKS;
-        synchronized (map) {
-            HookInfo hookInfo = map.get(member);
+        HashMap<Member, HookInfo> hashMap = HOOKS;
+        synchronized (hashMap) {
+            HookInfo hookInfo = hashMap.get(member);
             if (hookInfo == null) {
                 return;
             }
             hookInfo.callbacks.remove(hookMethod);
             if (hookInfo.callbacks.size() == 0) {
-                map.remove(member);
+                hashMap.remove(member);
                 unhook0(member);
             }
         }

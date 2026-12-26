@@ -1,9 +1,11 @@
 package Z;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import com.ss.android.ugc.aweme.feed.model.Aweme;
+import com.windukk.mod.Main;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -18,14 +20,14 @@ import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
 
-import android.app.Activity;
-import com.windukk.mod.Main;
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public final class fg {
     public static final Lazy f = LazyKt.lazy(new Function0() {
         public final Object invoke() {
-            return fg.f();
+            try {
+                return fg.f();
+            } catch (ReflectiveOperationException sneaky) {
+                throw SneakyThrow.sneakyThrow(sneaky);
+            }
         }
     });
     public static final Lazy g = LazyKt.lazy(new Function0() {
@@ -156,13 +158,9 @@ public final class fg {
         }
     }
 
-    public static final Class f() {
+    public static final Class f() throws ReflectiveOperationException {
         v9 v9Var = t8.a;
-        try {
-            return Class.forName("X.18KZ", false, fg.class.getClassLoader());
-        } catch (ClassNotFoundException e) {
-            throw SneakyThrow.sneakyThrow(e);
-        }
+        return Class.forName("X.1Lfe", false, fg.class.getClassLoader());
     }
 
     public static final Constructor g() {
@@ -190,7 +188,7 @@ public final class fg {
             Result.Companion companion = Result.Companion;
             e9 e9Var = q8.c;
             e9 e9Var2 = q8.a;
-            obj = ResultCompat.constructor(e9Var.a(Class.forName("X.18vW", false, fg.class.getClassLoader())));
+            obj = ResultCompat.constructor(e9Var.a(Class.forName("X.1Uko", false, fg.class.getClassLoader())));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));
@@ -352,7 +350,7 @@ public final class fg {
             Result.Companion companion = Result.Companion;
             e9 e9Var = q8.b;
             e9 e9Var2 = q8.a;
-            obj = ResultCompat.constructor(e9Var.a(Class.forName("X.18vW", false, fg.class.getClassLoader())));
+            obj = ResultCompat.constructor(e9Var.a(Class.forName("X.1Uko", false, fg.class.getClassLoader())));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
             obj = ResultCompat.constructor(ResultKt.createFailure(th));

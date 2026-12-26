@@ -1,5 +1,5 @@
 ## SakeTok :3
-a fork of the reversed TikTok You 5.2 (TikTok 47.9.3): own name, own runtime, no ties to the old servers.
+a fork of the reversed TikTok You 5.3 (TikTok 48.2.4): own name, own runtime, no ties to the old servers.
 i decompiled and made the code (almost) readable and compilable :)
 
 made in 2 days with deepseek v4.1 flash & gemini 3.8 flash
@@ -23,10 +23,14 @@ the tools that did the heavy lifting:
 - renamed the mod to SakeTok (settings, dialogs, crash reports, `Download/SakeTok` folder)
 - cut every connection to the TikTok You servers: OTA updates, sync, supporter badges and the statistics ping are off (`Z.zm.UPSTREAM_ENABLED`, `Z.dd.OTA_ENABLED`); the startup consent dialog and the Telegram/FAQ/terms/donate links are gone
 - bypassed anti-tamper & signature verification
+- sticker packs of your own, in comments and DMs, next to TikTok's (Appearance > Sticker packs)
+- backup: packs and settings in one .zip, saved and restored from the last card of the mod settings
+- google login goes through the browser, because a re-signed apk can't use google's in-app one
+- polish translation, emoji styles, new logo, icons and settings header
 - fixed app icon rendering bugs
 - fixed runtime crashes and hook constructor issues
 
-### decompilation progress
+### decompilation progress (5.2)
 
 ![89 unfinished methods went to 0, 52 rebuilt by hand, 9,853 Dalvik instructions turned into Java, 3 wrong class names found](docs/images/summary.svg)
 
@@ -86,7 +90,7 @@ Things found along the way:
 
 ### guide
 0. if you want update tiktokyou sources, run `./gradlew extract TikTok_You*.apk`
-1. download vanilla tiktok apk from apkmirror/apkpure.. _(if the TikTok You apk you downloaded is based on 47.9.3, download 47.9.3 (arm7+arm8 ver!!!))_
+1. download vanilla tiktok apk from apkmirror/apkpure.. _(if the TikTok You apk you downloaded is based on 48.2.4, download 48.2.4 (arm7+arm8 ver!!!))_
 2. run `./gradlew libGen com.zhiliaoapp.musically*.apk`, it'll generate `tiktok.jar` in `libs/`
 3. run `./gradlew supportJar` to compile the support layer (stable hooks, HookBridge, etc.); dependencies are fetched from Maven automatically
 4. run `./gradlew buildDex`, it'll build the mod, output will be in `build/mod`

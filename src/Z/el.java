@@ -9,8 +9,10 @@ import android.os.Looper;
 import android.view.View;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 import com.ss.android.ugc.aweme.comment.model.Comment;
 import com.windukk.hook.HookBridge;
+import com.windukk.mod.hooks.CommentSelectionHooks;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -18,10 +20,11 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class el {
     public static final String[] a;
     public static final String[] b;
@@ -32,142 +35,336 @@ public abstract class el {
     public static Constructor g;
     public static Class h;
     public static Object i;
+    public static final String[] j;
+    public static Class k;
+    public static Constructor l;
 
     static {
-        a = new String[]{"icon_image", "icon_arrow_down_to_line"};
+        a = new String[]{"icon_multiple_select", "icon_checkbox_on_rectangle", "icon_image"};
+        j = new String[]{"icon_arrow_turn_up_right", "icon_paperplane"};
         b = new String[]{"com.zhiliaoapp.musically", "com.ss.android.ugc.trill"};
         c = new Handler(Looper.getMainLooper());
     }
 
-    public static ArrayList a(final Fragment fragment, Object obj, final Comment comment, final WeakReference weakReference) throws ReflectiveOperationException {
-        int i2;
-        Constructor<?> constructor;
-        Object obj2;
-        Context context;
-        if (!(obj instanceof List)) {
+    /**
+     * Rebuilds the long-press menu of a comment: share and repost first, then copy, translate, favourite and the
+     * rest, then "Select". Returns the new list only when TikTok's own list cannot be changed in place.
+     */
+    public static ArrayList a(final Fragment fragment, Object list, final Comment comment, Object obj, Object target, final WeakReference weakReference, boolean z) throws ReflectiveOperationException {
+        if (!(list instanceof List)) {
             return null;
         }
         synchronized (el.class) {
             if (g == null) {
-                e9 e9Var = com.windukk.mod.j.a;
-                Class<?> cls = Class.forName("X.17d6");
-                ClassLoader classLoader = cls.getClassLoader();
-                Class<?> cls2 = Class.forName("kotlin.jvm.functions.Function0", false, classLoader);
-                Constructor<?>[] declaredConstructors = cls.getDeclaredConstructors();
-                int length = declaredConstructors.length;
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= length) {
-                        constructor = null;
+                Class action = Class.forName("X.1Mxa");
+                ClassLoader loader = action.getClassLoader();
+                Class function0 = Class.forName("kotlin.jvm.functions.Function0", false, loader);
+                Constructor constructor = null;
+                for (Constructor candidate : action.getDeclaredConstructors()) {
+                    Class[] types = candidate.getParameterTypes();
+                    if (types.length == 6 && types[0] == String.class && types[1] == Integer.class && types[2] == String.class && types[3] == function0 && types[5] == Integer.TYPE) {
+                        constructor = candidate;
                         break;
                     }
-                    constructor = declaredConstructors[i3];
-                    Class<?>[] parameterTypes = constructor.getParameterTypes();
-                    if (parameterTypes.length == 6 && parameterTypes[0] == String.class && parameterTypes[1] == Integer.class && parameterTypes[2] == String.class && parameterTypes[3] == cls2 && parameterTypes[5] == Integer.TYPE) {
-                        break;
-                    }
-                    i3++;
                 }
-                if (constructor != null) {
-                    constructor.setAccessible(true);
-                    d = com.windukk.mod.j.a.a(cls);
-                    e = com.windukk.mod.j.b.a(cls);
-                    f = com.windukk.mod.k.a.a(e.getType());
-                    h = cls2;
+                if (constructor == null) {
+                    throw new NoSuchMethodException(action.getName() + " default-mask constructor");
+                }
+                constructor.setAccessible(true);
+                d = com.windukk.mod.j.a.a(action);
+                e = com.windukk.mod.j.b.a(action);
+                f = com.windukk.mod.k.a.a(e.getType());
+                Class parent = action.getSuperclass();
+                k = parent;
+                if (parent != null && parent != Object.class) {
                     try {
-                        e9 e9Var2 = p9.a;
-                        Class<?> cls3 = Class.forName("kotlin.Unit", false, classLoader);
-                        try {
-                            obj2 = cls3.getField("INSTANCE").get(null);
-                        } catch (Throwable th) {
-                            obj2 = p9.a.a(cls3).get(null);
-                        }
-                    } catch (Throwable th2) {
-                        obj2 = null;
+                        Constructor parentConstructor = parent.getDeclaredConstructor(new Class[]{Integer.TYPE});
+                        parentConstructor.setAccessible(true);
+                        l = parentConstructor;
+                    } catch (Throwable th) {
                     }
-                    i = obj2;
-                    g = constructor;
-                } else {
-                    throw new NoSuchMethodException(cls.getName() + " default-mask constructor");
                 }
+                h = function0;
+                Object unit;
+                try {
+                    Class unitClass = Class.forName("kotlin.Unit", false, loader);
+                    try {
+                        unit = unitClass.getField("INSTANCE").get(null);
+                    } catch (Throwable th) {
+                        unit = p9.a.a(unitClass).get(null);
+                    }
+                } catch (Throwable th) {
+                    unit = null;
+                }
+                i = unit;
+                g = constructor;
             }
         }
-        List list = (List) obj;
-        int i4 = -1;
-        for (i2 = 0; i2 < list.size(); i2++) {
-            Object obj3 = list.get(i2);
-            if (g.getDeclaringClass().isInstance(obj3)) {
-                Object obj4 = d.get(obj3);
-                if ("ttu_save_comment_image".equals(obj4)) {
-                    return null;
+        Class actionClass = g.getDeclaringClass();
+        List items = (List) list;
+        boolean dividerFirst = !items.isEmpty() && a(items.get(0));
+        boolean dividerLast = !items.isEmpty() && a(items.get(items.size() - 1));
+        ArrayList header = new ArrayList();
+        ArrayList rest = new ArrayList();
+        boolean hasActions = false;
+        Object share = null;
+        Object repost = null;
+        Object select = null;
+        Object copy = null;
+        Object translate = null;
+        Object favorite = null;
+        for (Object item : items) {
+            if (!actionClass.isInstance(item)) {
+                if (!hasActions && !a(item)) {
+                    header.add(item);
                 }
-                if ("copy".equals(obj4) && i4 < 0) {
-                    i4 = i2;
+                continue;
+            }
+            hasActions = true;
+            Object key = d.get(item);
+            if ("dislike".equals(key) || "report".equals(key)) {
+                continue;
+            }
+            if ("ttu_share_comment".equals(key) || "share".equals(key) || "share_comment".equals(key)) {
+                if (share == null) {
+                    share = item;
                 }
+            } else if ("repost".equals(key)) {
+                if (repost == null) {
+                    repost = item;
+                }
+            } else if ("ttu_save_comment_image".equals(key)) {
+                if (select == null) {
+                    select = item;
+                }
+            } else if ("copy".equals(key) && copy == null) {
+                copy = item;
+            } else if ("translate".equals(key) && translate == null) {
+                translate = item;
+            } else if ("favorite".equals(key) && favorite == null) {
+                favorite = item;
+            } else {
+                rest.add(item);
             }
         }
-        if (i4 < 0 || (context = fragment.getContext()) == null) {
+        if (!hasActions) {
             return null;
         }
-        final Context applicationContext = context.getApplicationContext();
-        String decrypt = "ttu_save_comment_image";
-        return a(list, i4 + 1, g.newInstance(decrypt, a(context.getResources(), context.getPackageName(), a), k7.a("comment_save_image", "Сохранить как изображение"), a(decrypt, new Runnable() {
-            @Override
-            public final void run() {
-                el.a(fragment, weakReference, applicationContext, comment);
-            }
-        }), null, 48), list.get(i4), 16);
-    }
-
-    public static ArrayList a(Fragment fragment, Object obj, Comment comment, Object obj2) throws ReflectiveOperationException {
-        Object a2;
-        if (obj instanceof List) {
-            Boolean bool = Boolean.TRUE;
-            v9 v9Var = com.windukk.mod.s0.a;
-            if (bool.equals(v9Var.a(Class.forName(v9Var.a.b), new Class[0]).invoke(null, null))) {
-                List list = (List) obj;
-                int i2 = -1;
-                int i3 = -1;
-                for (int i4 = 0; i4 < list.size(); i4++) {
-                    Object obj3 = list.get(i4);
-                    if (g.getDeclaringClass().isInstance(obj3)) {
-                        Object obj4 = d.get(obj3);
-                        if ("repost".equals(obj4)) {
-                            return null;
-                        }
-                        if (i3 < 0) {
-                            i3 = i4;
-                        }
-                        if ("ttu_save_comment_image".equals(obj4)) {
-                            i2 = i4;
-                        }
+        Context context = fragment.getContext();
+        if (context != null) {
+            if (share == null && target != null) {
+                boolean blocked = false;
+                if (obj != null) {
+                    try {
+                        Class cls = obj.getClass();
+                        blocked = com.windukk.mod.l.d.a(cls).getBoolean(obj) || com.windukk.mod.l.b.a(cls).getBoolean(obj);
+                    } catch (Throwable th) {
                     }
                 }
-                Context context = fragment.getContext();
-                if (context == null || (a2 = a(fragment, context, comment, obj2)) == null) {
-                    return null;
+                if (!blocked) {
+                    try {
+                        share = a(fragment, context, target);
+                    } catch (Throwable th) {
+                        Object obj2 = g7.a;
+                        g7.a(6, String.valueOf("Comment share menu inject error"), th);
+                    }
                 }
-                if (i2 >= 0) {
-                    return a(list, i2 + 1, a2, list.get(i2), 16);
+            }
+            if (repost == null && z && obj != null) {
+                try {
+                    v9 enabledMethod = com.windukk.mod.s0.a;
+                    if (Boolean.TRUE.equals(enabledMethod.a(Class.forName(enabledMethod.a.b), new Class[0]).invoke(null, (Object[]) null))) {
+                        repost = a(fragment, context, comment, obj, target);
+                    }
+                } catch (Throwable th) {
+                    Object obj2 = g7.a;
+                    g7.a(6, String.valueOf("Comment repost menu inject error"), th);
                 }
-                if (i3 >= 0) {
-                    return a(list, i3, a2, list.get(i3), 1);
-                }
-                return a(list, 0, a2, (Object) null, 17);
+            }
+            if (select == null) {
+                final Context appContext = context.getApplicationContext();
+                Integer icon = a(context.getResources(), context.getPackageName(), a);
+                String label = k7.a("comment_select", "Выбрать");
+                select = g.newInstance("ttu_save_comment_image", icon, label, a("ttu_save_comment_image", new Runnable() {
+                    @Override
+                    public final void run() {
+                        el.a(fragment, weakReference, appContext, comment);
+                    }
+                }), null, Integer.valueOf(48));
             }
         }
-        return null;
+        ArrayList sharing = new ArrayList(2);
+        if (share != null) {
+            sharing.add(share);
+        }
+        if (repost != null) {
+            sharing.add(repost);
+        }
+        ArrayList common = new ArrayList(rest.size() + 3);
+        if (copy != null) {
+            common.add(copy);
+        }
+        if (translate != null) {
+            common.add(translate);
+        }
+        if (favorite != null) {
+            common.add(favorite);
+        }
+        common.addAll(rest);
+        ArrayList selecting = new ArrayList(1);
+        if (select != null) {
+            selecting.add(select);
+        }
+        ArrayList groups = new ArrayList(3);
+        if (!sharing.isEmpty()) {
+            groups.add(sharing);
+        }
+        if (!common.isEmpty()) {
+            groups.add(common);
+        }
+        if (!selecting.isEmpty()) {
+            groups.add(selecting);
+        }
+        ArrayList result = new ArrayList(items.size() + 6);
+        result.addAll(header);
+        if (dividerFirst || !header.isEmpty()) {
+            a(result);
+        }
+        for (int index = 0; index < groups.size(); index++) {
+            if (index > 0) {
+                a(result);
+            }
+            result.addAll((Collection) groups.get(index));
+        }
+        if (dividerLast) {
+            a(result);
+        }
+        for (int index = result.size() - 1; index > 0; index--) {
+            if (a(result.get(index)) && a(result.get(index - 1))) {
+                result.remove(index);
+            }
+        }
+        // Rounded corners: flag 1 marks the first action of a block, flag 16 the last one.
+        int size = result.size();
+        int start = 0;
+        while (start < size) {
+            if (!actionClass.isInstance(result.get(start))) {
+                start++;
+                continue;
+            }
+            int end = start;
+            while (end + 1 < size && actionClass.isInstance(result.get(end + 1))) {
+                end++;
+            }
+            for (int index = start; index <= end; index++) {
+                Object style = e.get(result.get(index));
+                if (style == null) {
+                    continue;
+                }
+                int flags = f.getInt(style) & -18;
+                if (index == start) {
+                    flags |= 1;
+                }
+                if (index == end) {
+                    flags |= 16;
+                }
+                f.setInt(style, flags);
+            }
+            start = end + 1;
+        }
+        try {
+            items.clear();
+            items.addAll(result);
+            return null;
+        } catch (UnsupportedOperationException e2) {
+            return result;
+        }
     }
 
-    public static Object a(final Fragment fragment, Context context, Comment comment, Object obj) throws ReflectiveOperationException {
+    public static void a(Context context, List list, Comment comment) {
+        com.windukk.mod.hooks.commentimage.a aVar;
+        CommentSelectionHooks.a();
+        try {
+            ExecutorService executorService = fl.a;
+            Iterator it = list.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    aVar = null;
+                    break;
+                } else {
+                    aVar = fl.a((View) it.next(), comment);
+                    if (aVar != null) {
+                        break;
+                    }
+                }
+            }
+            if (aVar == null) {
+                fl.b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+                return;
+            }
+            lp lpVar = CommentSelectionHooks.a;
+            if (lpVar != null && !lpVar.t) {
+                if (lpVar.b == aVar.a) {
+                    RecyclerView.ViewHolder viewHolder = aVar.b;
+                    if (!lpVar.c.containsKey(fl.a(comment))) {
+                        lpVar.b(viewHolder, comment);
+                    }
+                    lpVar.f();
+                    lpVar.e();
+                    kp kpVar = lpVar.n;
+                    if (kpVar != null) {
+                        kpVar.invalidateSelf();
+                    }
+                    lpVar.b.invalidate();
+                    return;
+                }
+                lpVar.a(true);
+            }
+            lp lpVar2 = new lp(context, aVar.a);
+            if (!lpVar2.a(aVar.b, comment)) {
+                lpVar2.a(true);
+                fl.b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+            } else {
+                CommentSelectionHooks.a = lpVar2;
+            }
+        } catch (Throwable th) {
+            String decrypt = "Comment selection overlay start failed";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
+            fl.b(context, k7.a("comment_image_failed", "Не удалось сохранить комментарий"));
+        }
+    }
+
+    public static Object a(final Fragment fragment, Context context, final Object obj) throws ReflectiveOperationException {
+        v9 v9Var = com.windukk.mod.r0.d;
+        final Method a2 = v9Var.a(Class.forName(v9Var.a.b), new Class[0]);
+        String decrypt = "ttu_share_comment";
+        return g.newInstance(decrypt, a(context.getResources(), context.getPackageName(), j), k7.a("comment_share", "Поделиться"), a(decrypt, new Runnable() {
+            @Override
+            public final void run() {
+                el.a(fragment, a2, obj);
+            }
+        }), null, 48);
+    }
+
+    public static void a(Fragment fragment, Method method, Object obj) {
+        try {
+            a(fragment);
+            method.invoke(obj, null);
+        } catch (ReflectiveOperationException e2) {
+            String decrypt = "Comment share click error";
+            Object obj2 = g7.a;
+            g7.a(6, String.valueOf(decrypt), e2);
+        }
+    }
+
+    public static Object a(final Fragment fragment, Context context, Comment comment, Object obj, final Object target) throws ReflectiveOperationException {
         Class<?> cls = obj.getClass();
         if (com.windukk.mod.l.d.a(cls).getBoolean(obj) || com.windukk.mod.l.b.a(cls).getBoolean(obj) || com.windukk.mod.l.e.a(cls).getInt(obj) != 0) {
             return null;
         }
         e9 awemeField = com.windukk.mod.i.d;
         Object aweme = awemeField.a(Class.forName(awemeField.a.b)).get(null);
-        e9 targetField = com.windukk.mod.i.e;
-        final Object target = targetField.a(Class.forName(targetField.a.b)).get(null);
         if (aweme == null || target == null) {
             return null;
         }
@@ -212,28 +409,22 @@ public abstract class el {
         }
     }
 
-    public static ArrayList a(List list, int i2, Object obj, Object obj2, int i3) throws IllegalAccessException {
-        Object obj3 = e.get(obj);
-        Object obj4 = obj2 == null ? null : e.get(obj2);
-        if (obj3 != null) {
-            if (obj2 == null) {
-                Field field = f;
-                field.setInt(obj3, i3 | field.getInt(obj3));
-            } else if (obj4 != null) {
-                int i4 = f.getInt(obj4);
-                f.setInt(obj4, (~i3) & i4);
-                Field field2 = f;
-                field2.setInt(obj3, (i4 & i3) | field2.getInt(obj3));
-            }
+    public static void a(ArrayList arrayList) {
+        Constructor constructor = l;
+        if (constructor == null) {
+            return;
         }
         try {
-            list.add(i2, obj);
-            return null;
-        } catch (UnsupportedOperationException e2) {
-            ArrayList arrayList = new ArrayList(list);
-            arrayList.add(i2, obj);
-            return arrayList;
+            arrayList.add(constructor.newInstance(3));
+        } catch (Throwable th) {
+            String decrypt = "Comment menu spacer create error";
+            Object obj = g7.a;
+            g7.a(6, String.valueOf(decrypt), th);
         }
+    }
+
+    public static boolean a(Object obj) {
+        return (obj == null || k == null || obj.getClass() != k) ? false : true;
     }
 
     public static Object a(final String str, final Runnable runnable) {
@@ -272,7 +463,7 @@ public abstract class el {
         try {
             runnable.run();
         } catch (Throwable th) {
-            String a2 = dm.a("FBPWonJ1FtmHTJo5+WsoT8XbKyJIn49KEHIbaN8KCWYD8CFm+B2nDyPKVJya/xDM", "UxTnl02HCxX81C8k", "aes", new StringBuilder(), str);
+            String a2 = new StringBuilder().append("Comment menu click error for ").append(str).toString();
             Object obj2 = g7.a;
             g7.a(6, String.valueOf(a2), th);
         }
@@ -312,7 +503,7 @@ public abstract class el {
         } else {
             try {
                 e9 e9Var = x7.a;
-                Class<?> cls = Class.forName("X.17lx");
+                Class<?> cls = Class.forName("X.1Mwd");
                 Field a2 = x7.a.a(cls);
                 for (Class<?> cls2 = fragment.getClass(); cls2 != null && cls2 != Fragment.class; cls2 = cls2.getSuperclass()) {
                     for (Field field : cls2.getDeclaredFields()) {
@@ -354,7 +545,7 @@ public abstract class el {
         c.postDelayed(new Runnable() {
             @Override
             public final void run() {
-                fl.a(context, arrayList, comment);
+                el.a(context, arrayList, comment);
             }
         }, 350L);
     }
@@ -384,17 +575,12 @@ public abstract class el {
         }
     }
 
-    public static void a(v9 v9Var, e9 e9Var, e9 e9Var2, e9 e9Var3) {
+    public static void a(v9 v9Var, e9 e9Var, e9 e9Var2, e9 e9Var3, e9 e9Var4, boolean z) {
         try {
             Class<?> a2 = v9Var.a.a();
             Method a3 = v9Var.a(a2, List.class);
-            Field field = null;
             Field a4 = e9Var2 == null ? null : e9Var2.a(a2);
-            Field a5 = e9Var.a(a4 == null ? a2 : a4.getType());
-            if (e9Var3 != null) {
-                field = e9Var3.a(a2);
-            }
-            HookBridge.hookMethod(a3, new dl(a4, a5, field));
+            HookBridge.hookMethod(a3, new dl(a4, z, e9Var.a(z ? a4.getType() : a2), e9Var3 == null ? null : e9Var3.a(a2), e9Var4 == null ? null : e9Var4.a(a2)));
             a2.getClass();
             a3.getName();
         } catch (Throwable th) {

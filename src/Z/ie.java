@@ -14,6 +14,7 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -37,10 +38,7 @@ import ni.shikatu.kotlin.io.CloseableKt;
 import ni.shikatu.kotlin.jvm.functions.Function0;
 import ni.shikatu.kotlin.ranges.RangesKt;
 import ni.shikatu.kotlin.text.StringsKt;
-import java.io.IOException;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
 public abstract class ie {
     public static final ExecutorService a = Executors.newSingleThreadExecutor(new ThreadFactory() {
         @Override
@@ -264,86 +262,54 @@ public abstract class ie {
         }
     }
 
-    public static void a(o3 o3Var, File file) {
-        String str;
-        int i;
-        int i2;
-        MediaExtractor mediaExtractor = new MediaExtractor();
+    public static void a(o3 o3Var, File file) throws IOException {
+        MediaExtractor extractor = new MediaExtractor();
         try {
-            try {
-                mediaExtractor.setDataSource(file.getAbsolutePath());
-            } catch (IOException e) {
-                throw SneakyThrow.sneakyThrow(e);
-            }
-            String decrypt = "video/";
-            int trackCount = mediaExtractor.getTrackCount();
-            int i3 = 0;
-            while (true) {
-                str = "";
-                if (i3 >= trackCount) {
-                    i3 = -1;
+            extractor.setDataSource(file.getAbsolutePath());
+            int videoTrack = -1;
+            for (int i = 0; i < extractor.getTrackCount(); i++) {
+                String mime = extractor.getTrackFormat(i).getString("mime");
+                if (StringsKt.startsWith$default(mime != null ? mime : "", "video/", false, 2, (Object) null)) {
+                    videoTrack = i;
                     break;
-                }
-                String string = mediaExtractor.getTrackFormat(i3).getString("mime");
-                if (string == null) {
-                    string = "";
-                }
-                if (StringsKt.startsWith$default(string, decrypt, false, 2, (Object) null)) {
-                    break;
-                } else {
-                    i3++;
                 }
             }
-            String decrypt2 = "audio/";
-            int trackCount2 = mediaExtractor.getTrackCount();
-            int i4 = 0;
-            while (true) {
-                if (i4 >= trackCount2) {
-                    i = -1;
+            int audioTrack = -1;
+            for (int i = 0; i < extractor.getTrackCount(); i++) {
+                String mime = extractor.getTrackFormat(i).getString("mime");
+                if (StringsKt.startsWith$default(mime != null ? mime : "", "audio/", false, 2, (Object) null)) {
+                    audioTrack = i;
                     break;
                 }
-                String string2 = mediaExtractor.getTrackFormat(i4).getString("mime");
-                if (string2 == null) {
-                    string2 = "";
-                }
-                if (StringsKt.startsWith$default(string2, decrypt2, false, 2, (Object) null)) {
-                    i = i4;
-                    break;
-                }
-                i4++;
             }
-            if (i3 >= 0) {
-                ci ciVar = o3Var.f;
-                if ((ciVar != ci.a && ciVar != ci.c) || i >= 0) {
-                    MediaFormat trackFormat = mediaExtractor.getTrackFormat(i3);
-                    String string3 = trackFormat.getString("mime");
-                    if (string3 != null) {
-                        str = string3;
-                    }
-                    if (SetsKt.setOf(new String[]{"video/avc", "video/hevc", "video/mp4v-es", "video/av01"}).contains(str)) {
-                        String decrypt3 = "width";
-                        int integer = trackFormat.containsKey(decrypt3) ? trackFormat.getInteger(decrypt3) : 0;
-                        String decrypt4 = "height";
-                        int integer2 = trackFormat.containsKey(decrypt4) ? trackFormat.getInteger(decrypt4) : 0;
-                        int i5 = o3Var.j;
-                        if (i5 > 0 && (i2 = o3Var.k) > 0 && integer > 0 && integer2 > 0) {
-                            boolean z = integer == i5 && integer2 == i2;
-                            boolean z2 = integer == i2 && integer2 == i5;
-                            if (!z && !z2) {
-                                throw new IllegalStateException(("Unexpected dimensions: " + integer + "x" + integer2 + " instead of " + i5 + "x" + i2).toString());
-                            }
-                        }
-                        AtomicLong atomicLong = r4.a;
-                        r4.a(str, Integer.valueOf(integer), Integer.valueOf(integer2), Boolean.valueOf(i >= 0));
-                        return;
-                    }
-                    throw new IllegalStateException(("Unsupported video codec: " + str).toString());
-                }
+            if (videoTrack < 0) {
+                throw new IllegalStateException("Downloaded MP4 has no video track".toString());
+            }
+            if ((o3Var.f == ci.a || o3Var.f == ci.c) && audioTrack < 0) {
                 throw new IllegalStateException("Downloaded MP4 has no audio track".toString());
             }
-            throw new IllegalStateException("Downloaded MP4 has no video track".toString());
+            MediaFormat format = extractor.getTrackFormat(videoTrack);
+            String codec = format.getString("mime");
+            if (codec == null) {
+                codec = "";
+            }
+            if (!SetsKt.setOf(new String[]{"video/avc", "video/hevc", "video/mp4v-es", "video/av01"}).contains(codec)) {
+                throw new IllegalStateException(("Unsupported video codec: " + codec).toString());
+            }
+            int width = format.containsKey("width") ? format.getInteger("width") : 0;
+            int height = format.containsKey("height") ? format.getInteger("height") : 0;
+            int expectedWidth = o3Var.j;
+            int expectedHeight = o3Var.k;
+            if (expectedWidth > 0 && expectedHeight > 0 && width > 0 && height > 0) {
+                boolean same = width == expectedWidth && height == expectedHeight;
+                boolean rotated = width == expectedHeight && height == expectedWidth;
+                if (!same && !rotated) {
+                    throw new IllegalStateException(("Unexpected dimensions: " + width + "x" + height + " instead of " + expectedWidth + "x" + expectedHeight).toString());
+                }
+            }
+            r4.a(new Object[]{codec, Integer.valueOf(width), Integer.valueOf(height), Boolean.valueOf(audioTrack >= 0)});
         } finally {
-            mediaExtractor.release();
+            extractor.release();
         }
     }
 
@@ -354,7 +320,7 @@ public abstract class ie {
         if (obj == null) {
             obj = Long.valueOf(p4Var.a);
         }
-        String a2 = d3.a("WlBArRuNka5jhVfM6MQF0YxOrzDT/jVMSZXrG/30Z9o=", "QDjQTXPDMrlw3zZV", "aes", new StringBuilder().append("TikTok_").append(obj));
+        String a2 = new StringBuilder().append("TikTok_").append(obj).append(".mp4").toString();
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", a2);
         contentValues.put("mime_type", "video/mp4");

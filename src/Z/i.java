@@ -1,32 +1,54 @@
 package Z;
 
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
+import com.windukk.hook.HookMethod;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-9a3bd5816f49de565e4b1b1e12a9f081c139b58e946e6e3e4ea0fe81ad4e3139 */
-/* loaded from: D:\Miha\Projects\reverse\tiktokyou\build\extract\TikTok_You-5.2_47.9.3\apk\assets\tty\bundled\classes.dex */
-public final class i implements View.OnAttachStateChangeListener {
-    public final  ViewGroup a;
-    public final  m b;
-
-    public i(ViewGroup viewGroup, m mVar) {
-        this.a = viewGroup;
-        this.b = mVar;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        h hVar;
-        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
-        if (viewTreeObserver.isAlive() && (hVar = this.b.d) != null) {
-            viewTreeObserver.removeOnPreDrawListener(hVar);
+public class i extends HookMethod {
+    public void afterHookedMethod(HookMethod.HookMethodParam hookMethodParam) throws Throwable {
+        m mVar;
+        View view = (View) hookMethodParam.thisObject;
+        n.a(view.getContext());
+        int id = view.getId();
+        int i = n.j;
+        boolean z = (i == -1 || i == 0 || id != i) ? false : true;
+        if (!z) {
+            boolean known = false;
+            if (id != -1 && id != 0) {
+                for (int i2 = 0; i2 < n.g; i2++) {
+                    if (n.f[i2] == id) {
+                        known = true;
+                        break;
+                    }
+                }
+            }
+            if (known) {
+                m a = n.a(view, false);
+                if (a != null && n.d()) {
+                    a.c();
+                }
+                return;
+            }
+            WeakHashMap weakHashMap = n.d;
+            if (weakHashMap.isEmpty()) {
+                return;
+            }
+            Object parent = view.getParent();
+            if (!(parent instanceof View) || (mVar = (m) weakHashMap.get((View) parent)) == null) {
+                return;
+            }
+            mVar.c();
+            return;
         }
-        n.b.remove(this.a);
-        n.c();
+        m a = n.a(view, false);
+        if (a == null) {
+            return;
+        }
+        if (z) {
+            n.b(view);
+        }
+        if (n.d()) {
+            a.c();
+        }
     }
 }

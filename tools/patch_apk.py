@@ -339,12 +339,22 @@ def main() -> int:
 
         # Overlay compiled resources verbatim, by their path inside the APK (binary XML drawables
         # written by tools/make_icons.py: the SakeTok launcher icons). They replace files whose
-        # resource entries already exist, so resources.arsc stays untouched.
+        # resource entries already exist.
         local_compiled = PROJECT / "src" / "res_compiled"
         if local_compiled.is_dir():
             for p in sorted(local_compiled.rglob("*")):
                 if p.is_file():
                     plan[p.relative_to(local_compiled).as_posix()] = ("file", p)
+
+        # The settings row icon is a 36 px PNG upstream. The vector replaces it: the path string in
+        # resources.arsc keeps its length (.png -> .xml), so nothing else in the table moves.
+        row_png, row_xml = b"res/drawable/ttmod_settings_icon.png", b"res/drawable/ttmod_settings_icon.xml"
+        if row_xml.decode() in plan and "resources.arsc" in plan:
+            kind, arsc_name = plan["resources.arsc"][:2]
+            arsc = (zr if kind == "ref" else zt).read(arsc_name)
+            if arsc.count(row_png) == 1:
+                plan["resources.arsc"] = ("bytes", arsc.replace(row_png, row_xml), zipfile.ZIP_STORED)
+                plan.pop(row_png.decode(), None)
 
         local_ttmod = PROJECT / "src" / "proprietary" / "libttmod.so"
         native_ttmod = args.native_lib.resolve()
