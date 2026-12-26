@@ -14,6 +14,11 @@ public abstract class is {
     public static Map a(String str) {
         // SakeTok: Polish texts, and the texts of its own screens in every language
         Map texts = "pl".equals(str) ? PolishStrings.build() : builtin(str);
+        if (texts == null) {
+            return null;
+        }
+        // the built-in tables are read-only
+        texts = new HashMap(texts);
         SakeStrings.apply(str, texts);
         return texts;
     }

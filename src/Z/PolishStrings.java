@@ -6,7 +6,7 @@ import java.util.Map;
 /** SakeTok: Polish texts of the mod settings, used when the phone language is Polish. */
 public abstract class PolishStrings {
     public static Map build() {
-        HashMap hashMap = new HashMap(896);
+        HashMap hashMap = new HashMap(936);
         hashMap.put("region_spoof", "Zmiana regionu");
         hashMap.put("remote_disabled", "Chwilowo niedostępne");
         hashMap.put("remote_audio_disabled", "Rozpoznawanie po dźwięku jest chwilowo niedostępne");
@@ -567,6 +567,36 @@ public abstract class PolishStrings {
         hashMap.put("aweme_info_country_blocks", "Ograniczenia w krajach");
         hashMap.put("aweme_info_moderation", "Moderacja");
         hashMap.put("aweme_info_reviewing", "w trakcie sprawdzania");
+        hashMap.put("aweme_info_not_reviewing", "nie jest sprawdzany");
+        hashMap.put("aweme_info_prohibited", "zabroniony");
+        hashMap.put("aweme_info_removed", "usunięty");
+        hashMap.put("aweme_info_yes", "tak");
+        hashMap.put("aweme_info_no", "nie");
+        hashMap.put("aweme_info_permissions", "Autor pozwala na");
+        hashMap.put("aweme_info_duet", "Duet");
+        hashMap.put("aweme_info_react", "Reakcja");
+        hashMap.put("aweme_info_use_sound", "Użycie dźwięku");
+        hashMap.put("aweme_info_wallpaper", "Tapeta");
+        hashMap.put("aweme_info_download", "Pobieranie");
+        hashMap.put("aweme_info_no_permissions", "Brak zgód");
+        hashMap.put("aweme_info_audio", "Dźwięk");
+        hashMap.put("aweme_info_sound_clip", "użyto %1$s z %2$s s");
+        hashMap.put("aweme_info_loudness", "Głośność");
+        hashMap.put("aweme_info_lufs", "%s LUFS");
+        hashMap.put("aweme_info_composition", "Skład");
+        hashMap.put("aweme_info_music", "muzyka");
+        hashMap.put("aweme_info_singing", "śpiew");
+        hashMap.put("aweme_info_speech", "mowa");
+        hashMap.put("aweme_info_commercial", "Do użytku komercyjnego");
+        hashMap.put("aweme_info_allowed", "dozwolone");
+        hashMap.put("aweme_info_not_allowed", "niedozwolone");
+        hashMap.put("aweme_info_developer", "Dla programistów");
+        hashMap.put("aweme_info_id", "ID filmu");
+        hashMap.put("aweme_info_copy_json", "Skopiuj JSON");
+        hashMap.put("aweme_info_json", "JSON filmu");
+        hashMap.put("aweme_info_copied", "Skopiowano");
+        hashMap.put("aweme_info_copy_error", "Nie udało się skopiować");
+        hashMap.put("aweme_info_music_open_error", "Nie udało się otworzyć dźwięku");
         return hashMap;
     }
 }

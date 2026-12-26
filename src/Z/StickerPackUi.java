@@ -55,7 +55,9 @@ public final class StickerPackUi {
     }
 
     static String count(StickerPacks.Pack p) {
-        return String.format(k7.a("sticker_pack_count"), p.stickers.size());
+        int gone = StickerPacks.gone(p);
+        return String.format(k7.a("sticker_pack_count"), p.stickers.size())
+                + (gone > 0 ? " · " + String.format(k7.a("sticker_gone_count"), gone) : "");
     }
 
     static JSONObject first(StickerPacks.Pack p) {
@@ -96,6 +98,23 @@ public final class StickerPackUi {
                 }
             });
         });
+    }
+
+    /** The HTTP status of an image address, 0 when there is no answer (no network, bad address). */
+    static int status(String url) {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(url).openConnection();
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(15000);
+            return c.getResponseCode();
+        } catch (Throwable th) {
+            return 0;
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
     }
 
     static Bitmap fetch(String url, int px) {
@@ -256,19 +275,28 @@ public final class StickerPackUi {
     }
 
     static void askName(Activity a, String title, String initial, final NameListener listener) {
+        ask(a, title, null, k7.a("sticker_pack_name"), initial, k7.a("filter_save"), false, listener);
+    }
+
+    /** A sheet with one text field; the listener gets the trimmed text once the sheet is closed. */
+    static void ask(Activity a, String title, String description, String hint, String initial, String button,
+                    final boolean emptyAllowed, final NameListener listener) {
         final fc s = new fc(a).b((CharSequence) title);
+        if (description != null) {
+            s.a((CharSequence) description);
+        }
         s.w = true;
         final ec field = new ec(s);
-        field.b.setHint(k7.a("sticker_pack_name"));
+        field.b.setHint(hint);
         field.b.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
         if (initial != null) {
             field.b.setText(initial);
         }
         field.b.setSelection(field.b.getText().length());
         s.a().addView(field.b());
-        final TextView save = s.a(k7.a("filter_save"), (Runnable) null);
+        final TextView save = s.a(button, (Runnable) null);
         s.d(k7.a("filter_cancel"), null);
-        final Runnable check = () -> fc.a(save, field.b.getText().toString().trim().length() > 0);
+        final Runnable check = () -> fc.a(save, emptyAllowed || field.b.getText().toString().trim().length() > 0);
         field.b.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence text, int start, int count, int after) {
@@ -286,7 +314,7 @@ public final class StickerPackUi {
         check.run();
         save.setOnClickListener(v -> {
             final String name = field.b.getText().toString().trim();
-            if (name.length() == 0) {
+            if (name.length() == 0 && !emptyAllowed) {
                 return;
             }
             s.c(() -> listener.done(name));
@@ -338,6 +366,7 @@ public final class StickerPackUi {
     }
 
     static void showPacks(final Activity a, final Runnable changed) {
+        StickerRefresh.run();
         final fc s = new fc(a).b((CharSequence) k7.a("sticker_packs_mine"));
         List<StickerPacks.Pack> packs = StickerPacks.packs();
         if (packs.isEmpty()) {
@@ -355,6 +384,10 @@ public final class StickerPackUi {
                     changed.run();
                     showPacks(a, changed);
                 }))).view);
+        if (StickerSearch.hasStickers()) {
+            rows.addView(row(s, icon(s, "cp_inbox_search"), k7.a("sticker_search"), null, null,
+                    () -> s.c(() -> StickerSearch.ask(a, "", q -> showFound(a, q, changed)))).view);
+        }
         addList(s, rows, packs.size(), 5, 0.5f);
         s.d(k7.a("sticker_pack_done"), null);
         s.g();
@@ -375,12 +408,12 @@ public final class StickerPackUi {
         final fc s = new fc(a).b((CharSequence) p.name);
         s.a((CharSequence) (count(p) + (p.stickers.isEmpty() ? "" : "\n" + k7.a("sticker_pack_edit_hint"))));
         LinearLayout box = s.a(8);
-        List<JSONObject> stickers;
+        final List<JSONObject> stickers;
         synchronized (StickerPacks.class) {
             stickers = new java.util.ArrayList<>(p.stickers);
         }
         if (!stickers.isEmpty()) {
-            box.addView(grid(s, a, p, stickers, changed));
+            box.addView(grid(s, a, stickers, true, i -> s.c(() -> stickerActions(a, p, i, stickers.get(i), changed))));
         }
         List<StickerPacks.Pack> packs = StickerPacks.packs();
         int index = packs.indexOf(p);
@@ -405,14 +438,49 @@ public final class StickerPackUi {
         }
         box.addView(row(s, icon(s, "ic_trash"), k7.a("sticker_pack_delete"), null, null,
                 () -> s.c(() -> confirmDelete(a, p, changed))).view);
+        int gone = StickerPacks.gone(p);
+        if (gone > 0) {
+            box.addView(row(s, icon(s, "ic_close"), String.format(k7.a("sticker_gone_remove"), gone), null, null,
+                    () -> s.c(() -> {
+                        toast(a, String.format(k7.a("sticker_gone_removed"), StickerPacks.removeGone(p)));
+                        after(a, p, changed, true).run();
+                    })).view);
+        }
         s.a().addView(s.a(box, 0.6f));
         s.d(k7.a("sticker_pack_back"), () -> showPacks(a, changed));
         s.g();
     }
 
-    /** The pack's stickers, four to a line; the first one is the pack's icon in the tab row. */
-    static View grid(final fc s, final Activity a, final StickerPacks.Pack p, List<JSONObject> stickers,
-                     final Runnable changed) {
+    /** What the search found in all packs; a tap opens the sticker in its pack. */
+    static void showFound(final Activity a, String query, final Runnable changed) {
+        final java.util.ArrayList<StickerSearch.Hit> hits = StickerSearch.find(query);
+        if (hits.isEmpty()) {
+            toast(a, k7.a("sticker_search_none"));
+            showPacks(a, changed);
+            return;
+        }
+        final fc s = new fc(a).b((CharSequence) (query.isEmpty() ? k7.a("sticker_search") : query));
+        s.a((CharSequence) String.format(k7.a("sticker_pack_count"), hits.size()));
+        java.util.ArrayList<JSONObject> stickers = new java.util.ArrayList<>();
+        for (StickerSearch.Hit h : hits) {
+            stickers.add(h.sticker);
+        }
+        LinearLayout box = s.a(8);
+        box.addView(grid(s, a, stickers, false, i -> s.c(() -> {
+            StickerPacks.Pack p = hits.get(i).pack;
+            int at = StickerPacks.indexOf(p, StickerPacks.stickerId(hits.get(i).sticker));
+            if (at >= 0) {
+                stickerActions(a, p, at, hits.get(i).sticker, changed);
+            }
+        })));
+        s.a().addView(hits.size() > 12 ? s.a(box, 0.6f) : box);
+        s.d(k7.a("sticker_pack_back"), () -> showPacks(a, changed));
+        s.g();
+    }
+
+    /** Stickers four to a line; in a pack the first one, framed, is the pack's icon in the tab row. */
+    static View grid(final fc s, final Activity a, List<JSONObject> stickers, boolean markFirst,
+                     final java.util.function.IntConsumer click) {
         LinearLayout grid = new LinearLayout(a);
         grid.setOrientation(LinearLayout.VERTICAL);
         fc.a(grid, 8);
@@ -427,18 +495,18 @@ public final class StickerPackUi {
             final int index = i;
             final JSONObject sticker = stickers.get(i);
             FrameLayout cell = new FrameLayout(a);
-            GradientDrawable bg = new GradientDrawable();
-            bg.setColor(s.g);
-            bg.setCornerRadius(Main.dp(14.0f));
-            if (i == 0) {
-                bg.setStroke(Main.dp(2.0f), s.e);
-            }
-            cell.setBackground(bg);
+            cell.setBackground(cellBackground(s, markFirst && i == 0));
             int pad = Main.dp(8.0f);
             cell.setPadding(pad, pad, pad, pad);
             ImageView img = image(a, StickerPacks.thumbUrl(sticker), 56.0f);
             cell.addView(img, new FrameLayout.LayoutParams(-1, Main.dp(56.0f)));
-            cell.setOnClickListener(v -> s.c(() -> stickerActions(a, p, index, sticker, changed)));
+            if (sticker.has("gone")) {
+                img.setAlpha(0.35f);
+                TextView mark = s.a(16.0f, true, 0xFFFF9500);
+                mark.setText("!");
+                cell.addView(mark, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END));
+            }
+            cell.setOnClickListener(v -> click.accept(index));
             line.addView(cell, new LinearLayout.LayoutParams(0, -2, 1.0f));
         }
         if (line != null) {
@@ -528,7 +596,10 @@ public final class StickerPackUi {
     static void stickerActions(final Activity a, final StickerPacks.Pack p, final int index, JSONObject sticker,
                                final Runnable changed) {
         final fc s = new fc(a).b((CharSequence) p.name);
-        String name = sticker.optString("name", "");
+        String name = StickerPacks.title(sticker);
+        if (sticker.has("gone")) {
+            name += (name.isEmpty() ? "" : "\n") + k7.a("sticker_gone");
+        }
         if (name.length() > 0) {
             s.a((CharSequence) name);
         }
@@ -562,6 +633,12 @@ public final class StickerPackUi {
             StickerPacks.removeAt(p, index);
             s.c(after(a, p, changed, true));
         }).view);
+        rows.addView(row(s, icon(s, "ic_pencil"), k7.a("sticker_label"), null, null,
+                () -> s.c(() -> ask(a, k7.a("sticker_label"), k7.a("sticker_label_desc"), k7.a("sticker_label_hint"),
+                        StickerPacks.title(sticker), k7.a("filter_save"), true, n -> {
+                            StickerPacks.label(StickerPacks.stickerId(sticker), n);
+                            showPack(a, p, changed);
+                        }))).view);
         s.a().addView(rows);
         s.d(k7.a("sticker_pack_back"), () -> showPack(a, p, changed));
         s.g();

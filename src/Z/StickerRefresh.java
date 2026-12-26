@@ -16,7 +16,8 @@ import org.json.JSONObject;
 /**
  * Keeps the stickers in the user's packs working. TikTok's image addresses are signed and stop loading after a while,
  * and packs made by older versions lack data some sticker kinds need to be sent. This asks TikTok for the stickers by
- * id (the request its own app uses to open a sticker) and stores the fresh copy.
+ * id (the request its own app uses to open a sticker) and stores the fresh copy. A sticker TikTok does not return and
+ * whose image no longer loads is marked "gone": it cannot be shown or sent any more.
  */
 final class StickerRefresh {
     static final long HOUR = 3600_000L;
@@ -126,9 +127,11 @@ final class StickerRefresh {
                     StickerPacks.save();
                 }
             }
+            ArrayList<IMStickerRef> lost = new ArrayList<>();
             StringBuilder missing = new StringBuilder();
             for (IMStickerRef r : refs) {
                 if (!got.contains(r.stickerId)) {
+                    lost.add(r);
                     missing.append(' ').append(r.stickerId).append("/type ").append(r.stickerType);
                 }
             }
@@ -137,8 +140,47 @@ final class StickerRefresh {
             if (updated > 0) {
                 StickerPackHooks.main.post(() -> StickerPacks.publish(StickerPacks.packs()));
             }
+            // an error, or an answer without any of many stickers, says nothing about a single one
+            boolean answered = result instanceof GetStickerResp && ((GetStickerResp) result).status_code == 0
+                    && (!got.isEmpty() || refs.size() <= 3);
+            if (answered && !lost.isEmpty()) {
+                StickerPackUi.loader.execute(() -> checkLost(lost));
+            }
         } catch (Throwable th) {
             StickerPacks.error("cannot store refreshed stickers", th);
+        }
+    }
+
+    /** Marks the stickers TikTok did not return whose image is refused too; an image that loads clears the mark. */
+    static void checkLost(List<IMStickerRef> lost) {
+        for (IMStickerRef r : lost) {
+            long id = r.stickerId.longValue();
+            JSONObject o = StickerPacks.packedSticker(id);
+            String url = o != null ? StickerPacks.firstUrl(o.optJSONObject(o.has("anim") ? "anim" : "static")) : null;
+            int status = url != null ? StickerPackUi.status(url) : 0;
+            boolean dead = status == 403 || status == 404 || status == 410;
+            StickerPacks.debug("sticker " + id + " not returned, its image answers " + status);
+            if (!dead && status != 200) {
+                continue;
+            }
+            boolean changed = false;
+            synchronized (StickerPacks.class) {
+                for (StickerPacks.Pack p : StickerPacks.packs()) {
+                    int at = StickerPacks.indexOf(p, id);
+                    if (at < 0 || p.stickers.get(at).has("gone") == dead) {
+                        continue;
+                    }
+                    try {
+                        p.stickers.get(at).put("gone", dead ? Boolean.TRUE : null);
+                        changed = true;
+                    } catch (org.json.JSONException e) {
+                        StickerPacks.error("cannot mark sticker " + id, e);
+                    }
+                }
+                if (changed) {
+                    StickerPacks.save();
+                }
+            }
         }
     }
 
@@ -147,6 +189,7 @@ final class StickerRefresh {
         boolean hadStill = o.has("static");
         o.remove("static");
         o.remove("anim");
+        o.remove("gone");
         for (String key : new String[]{"static", "anim", "type", "item", "t"}) {
             if (fresh.has(key)) {
                 o.put(key, fresh.get(key));

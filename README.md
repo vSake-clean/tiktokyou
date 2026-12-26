@@ -24,6 +24,8 @@ the tools that did the heavy lifting:
 - cut every connection to the TikTok You servers: OTA updates, sync, supporter badges and the statistics ping are off (`Z.zm.UPSTREAM_ENABLED`, `Z.dd.OTA_ENABLED`); the startup consent dialog and the Telegram/FAQ/terms/donate links are gone
 - bypassed anti-tamper & signature verification
 - sticker packs of your own, in comments and DMs, next to TikTok's (Appearance > Sticker packs)
+- a search tab in the sticker panel (by name, tag or emoji, in all packs), own names for stickers, and a mark on the ones TikTok no longer has
+- the app colour also reaches the colours TikTok 48 reads straight from its theme
 - backup: packs and settings in one .zip, saved and restored from the last card of the mod settings
 - google login goes through the browser, because a re-signed apk can't use google's in-app one
 - polish translation, emoji styles, new logo, icons and settings header

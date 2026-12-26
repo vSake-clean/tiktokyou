@@ -94,7 +94,7 @@ public final class Main {
 
     static {
         INSTANCE = new Main();
-        MOD_VERSION = "v1.2"; // SakeTok version (versionCode stays: it is the dynamic/stable API version)
+        MOD_VERSION = "v1.3"; // SakeTok version (versionCode stays: it is the dynamic/stable API version)
         versionCode = 1797972630;
     }
 

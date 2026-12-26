@@ -320,6 +320,7 @@ public final class StickerPacks {
                 JSONObject sticker = stickers.optJSONObject(j);
                 if (sticker != null && stickerId(sticker) != 0L && !contains(pack, sticker)) {
                     sticker.remove("asked");
+                    sticker.remove("gone");
                     pack.stickers.add(sticker);
                     added++;
                 }
@@ -422,6 +423,46 @@ public final class StickerPacks {
             p.stickers.remove(index);
             save();
         }
+    }
+
+    /** Stickers of the pack that TikTok no longer has (Z.StickerRefresh marks them). */
+    static synchronized int gone(Pack p) {
+        int n = 0;
+        for (JSONObject o : p.stickers) {
+            n += o.has("gone") ? 1 : 0;
+        }
+        return n;
+    }
+
+    static synchronized int removeGone(Pack p) {
+        int before = p.stickers.size();
+        p.stickers.removeIf(o -> o.has("gone"));
+        int removed = before - p.stickers.size();
+        if (removed > 0) {
+            save();
+            debug("removed " + removed + " stickers TikTok no longer has from pack " + p.id);
+        }
+        return removed;
+    }
+
+    /** The user's own name for a sticker, in every pack that has it; an empty one takes it away. */
+    static synchronized void label(long stickerId, String label) {
+        for (Pack p : packs) {
+            int i = indexOf(p, stickerId);
+            if (i >= 0) {
+                try {
+                    p.stickers.get(i).put("label", label.isEmpty() ? null : label);
+                } catch (org.json.JSONException e) {
+                    error("cannot name sticker " + stickerId, e);
+                }
+            }
+        }
+        save();
+    }
+
+    static String title(JSONObject o) {
+        String label = o.optString("label", "");
+        return label.isEmpty() ? o.optString("name", "") : label;
     }
 
     static synchronized void moveSticker(Pack p, int from, int to) {
@@ -765,15 +806,18 @@ public final class StickerPacks {
 
     /** The pack as TikTok's set info: our id and name, the first sticker as the tab icon. */
     static StickerSetInfo toSetInfo(Pack p) throws Exception {
-        StickerSetInfo info = new StickerSetInfo();
-        set(info, "setId", Long.valueOf(p.id));
-        set(info, "name", p.name);
-        set(info, "viewerHasAdded", Boolean.TRUE);
         JSONObject first;
         synchronized (StickerPacks.class) {
             first = p.stickers.isEmpty() ? null : p.stickers.get(0);
         }
-        String icon = first != null ? thumbUrl(first) : placeholder();
+        return toSetInfo(p.id, p.name, first != null ? thumbUrl(first) : placeholder());
+    }
+
+    static StickerSetInfo toSetInfo(long id, String name, String icon) throws Exception {
+        StickerSetInfo info = new StickerSetInfo();
+        set(info, "setId", Long.valueOf(id));
+        set(info, "name", name);
+        set(info, "viewerHasAdded", Boolean.TRUE);
         if (icon != null) {
             UrlModel m = new UrlModel();
             ArrayList<String> urls = new ArrayList<>();
@@ -1240,7 +1284,7 @@ public final class StickerPacks {
             synchronized (flows) {
                 Object flow = flows.get(id);
                 if (flow == null) {
-                    flow = flowFactory(success(find(id)));
+                    flow = flowFactory(success(id == StickerSearch.ID ? StickerSearch.pack() : find(id)));
                     flows.put(id, flow);
                 }
                 return flow;
@@ -1258,7 +1302,15 @@ public final class StickerPacks {
     /** Pushes the current stickers into the flows of open pack pages. */
     static void publish(List<Pack> list) {
         try {
-            for (Pack p : list) {
+            boolean search;
+            synchronized (flows) {
+                search = flows.containsKey(StickerSearch.ID);
+            }
+            ArrayList<Pack> pages = new ArrayList<>(list);
+            if (search) {
+                pages.add(StickerSearch.pack());
+            }
+            for (Pack p : pages) {
                 Object flow;
                 synchronized (flows) {
                     flow = flows.get(p.id);

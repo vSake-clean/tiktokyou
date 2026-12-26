@@ -545,31 +545,16 @@ public final class ik {
     }
 
     public final void b() {
-        ik ikVar;
         LinearLayout a = a(4, 4);
-        String str = this.b.aid;
-        if (str != null) {
-            if (StringsKt.isBlank(str)) {
-                str = null;
-            }
-            final String str2 = str;
-            if (str2 != null) {
-                ikVar = this;
-                a.addView(a(ikVar, a("copy"), a("id", new Object[0]), str2, null, false, new Function0() {
-                    public final Object invoke() {
-                        return ik.b(ik.this, str2);
-                    }
-                }, 24));
-                a.addView(a(ikVar, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
-                    public final Object invoke() {
-                        return ik.a(ik.this);
-                    }
-                }, 12));
-                a("developer", a);
-            }
+        final String aid = this.b.aid;
+        if (aid != null && !StringsKt.isBlank(aid)) {
+            a.addView(a(this, a("copy"), a("id", new Object[0]), aid, null, false, new Function0() {
+                public final Object invoke() {
+                    return ik.b(ik.this, aid);
+                }
+            }, 24));
         }
-        ikVar = this;
-        a.addView(a(ikVar, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
+        a.addView(a(this, a("file_text"), a("copy_json", new Object[0]), null, null, true, new Function0() {
             public final Object invoke() {
                 return ik.a(ik.this);
             }

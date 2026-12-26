@@ -320,7 +320,36 @@ public final class StickerPackHooks {
         hookRepo(load("X.0Jbs"));
         hookRepo(load("X.12ly"));
         pin(load("X.12oN"), "invokeSuspend", null);
+        try {
+            hookSearchTab();
+        } catch (Throwable th) {
+            StickerPacks.error("search tab hook failed", th);
+        }
         StickerPacks.debug("tab hook installed");
+    }
+
+    /** A tap on the search tab also opens the search field (l0 of the tab row's click listener is the tab). */
+    static void hookSearchTab() throws Exception {
+        final Class<?> click = load("Y.ACListenerS43S0201000_28_I1");
+        HookBridge.hookMethod(click.getMethod("onClick", View.class), new HookMethod() {
+            @Override
+            public void afterHookedMethod(HookMethod.HookMethodParam p) {
+                try {
+                    Object tab = StickerPacks.get(p.thisObject, "l0");
+                    if (!tabClass.isInstance(tab)) {
+                        return;
+                    }
+                    StickerSetInfo info = (StickerSetInfo) StickerPacks.get(tab, "LIZIZ");
+                    if (info != null && info.setId != null && info.setId.longValue() == StickerSearch.ID) {
+                        Context context = ((View) p.args[0]).getContext();
+                        main.post(() -> StickerSearch.open(context));
+                    }
+                } catch (Throwable th) {
+                    StickerPacks.error("cannot open the search", th);
+                }
+            }
+        });
+        StickerPacks.debug("search tab hook installed");
     }
 
     static final class TabsHook extends HookMethod {
@@ -330,7 +359,9 @@ public final class StickerPackHooks {
             try {
                 Object vm = p.thisObject;
                 synchronized (panels) {
-                    panels.put(vm, Boolean.TRUE);
+                    if (panels.put(vm, Boolean.TRUE) == null) {
+                        StickerSearch.query = "";
+                    }
                 }
                 @SuppressWarnings("unchecked")
                 Map<Object, List<Object>> map = (Map<Object, List<Object>>) StickerPacks.get(vm, "LL");
@@ -353,6 +384,12 @@ public final class StickerPackHooks {
                 for (StickerPacks.Pack pack : packs) {
                     Object tab = tabClass.newInstance();
                     StickerPacks.set(tab, "LIZIZ", StickerPacks.toSetInfo(pack));
+                    mine.add(tab);
+                }
+                if (StickerSearch.hasStickers()) {
+                    Object tab = tabClass.newInstance();
+                    StickerPacks.set(tab, "LIZIZ", StickerPacks.toSetInfo(StickerSearch.ID, k7.a("sticker_search"),
+                            StickerSearch.icon()));
                     mine.add(tab);
                 }
                 for (Object key : new Object[]{keyCurated, keySets}) {
@@ -385,7 +422,7 @@ public final class StickerPackHooks {
                 StickerPacks.publish(packs);
                 StickerPacks.cleanFavourites();
                 StickerRefresh.run();
-                String line = "tabs: section " + target + ", " + mine.size() + " own, " + seen.size() + " TikTok";
+                String line = "tabs: section " + target + ", " + packs.size() + " own, " + seen.size() + " TikTok";
                 if (!line.equals(lastTabs)) {
                     lastTabs = line;
                     StickerPacks.debug(line);

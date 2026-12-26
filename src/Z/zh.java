@@ -14,16 +14,10 @@ import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.core.content.ContextCompat;
-import androidx.core.content.res.ResourcesCompat;
-import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.core.widget.ImageViewCompat;
 import com.bytedance.tux.icon.TuxIconView;
 import com.windukk.hook.HookBridge;
 import com.windukk.mod.Main;
-import com.windukk.mod.hooks.CleanLinkHooks;
 import com.windukk.mod.hooks.FrameMetricsLeakHooks;
-import com.windukk.mod.hooks.SimpleModeHooks;
 
 public abstract class zh {
     public static volatile int a;
@@ -79,43 +73,13 @@ public abstract class zh {
                 HookBridge.hookMethod(Drawable.class.getMethod("setColorFilter", Integer.TYPE, PorterDuff.Mode.class), new bh());
             } catch (NoSuchMethodException e3) {
             }
-            try {
-                HookBridge.hookAllMethods(ImageViewCompat.class, "setImageTintList", new CleanLinkHooks());
-            } catch (NoClassDefFoundError e4) {
-                String decrypt2 = "ImageViewCompat not found";
-                Object obj2 = g7.a;
-                g7.a(6, String.valueOf(decrypt2), e4);
-            }
-            try {
-                HookBridge.hookAllMethods(DrawableCompat.class, "setTint", new dh());
-                HookBridge.hookAllMethods(DrawableCompat.class, "setTintList", new SimpleModeHooks());
-            } catch (NoClassDefFoundError e5) {
-                String decrypt3 = "DrawableCompat not found";
-                Object obj3 = g7.a;
-                g7.a(6, String.valueOf(decrypt3), e5);
-            }
             HookBridge.hookAllMethods(TypedArray.class, "getColor", new gh());
             HookBridge.hookAllMethods(TypedArray.class, "getColorStateList", new hh());
             HookBridge.hookAllMethods(Resources.class, "getColor", new ih());
             HookBridge.hookAllMethods(Resources.class, "getColorStateList", new jh());
             HookBridge.hookAllMethods(Context.class, "getColor", new kh());
             HookBridge.hookAllMethods(Context.class, "getColorStateList", new lh());
-            try {
-                HookBridge.hookAllMethods(ContextCompat.class, "getColor", new mh());
-                HookBridge.hookAllMethods(ContextCompat.class, "getColorStateList", new nh());
-            } catch (NoClassDefFoundError e6) {
-                String decrypt4 = "ContextCompat not found";
-                Object obj4 = g7.a;
-                g7.a(6, String.valueOf(decrypt4), e6);
-            }
-            try {
-                HookBridge.hookAllMethods(ResourcesCompat.class, "getColor", new oh());
-                HookBridge.hookAllMethods(ResourcesCompat.class, "getColorStateList", new qh());
-            } catch (NoClassDefFoundError e7) {
-                String decrypt5 = "ResourcesCompat not found";
-                Object obj5 = g7.a;
-                g7.a(6, String.valueOf(decrypt5), e7);
-            }
+            ThemeColorHooks.install();
             try {
                 v9 v9Var = r9.a;
                 Class<?> cls = Class.forName("X.01de");

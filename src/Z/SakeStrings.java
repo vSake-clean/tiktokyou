@@ -95,6 +95,18 @@ public abstract class SakeStrings {
         map.put("header_logo_neon", "Neon");
         map.put("header_logo_note", "Old note");
         map.put("launcher_icon_metal", "Neon");
+        map.put("sticker_search", "Search your packs");
+        map.put("sticker_search_desc", "An empty field shows all your stickers.");
+        map.put("sticker_search_hint", "Name, tag or emoji");
+        map.put("sticker_search_go", "Search");
+        map.put("sticker_search_none", "Nothing found");
+        map.put("sticker_label", "Name the sticker");
+        map.put("sticker_label_desc", "Only you see this name. The search finds it.");
+        map.put("sticker_gone", "TikTok no longer has this sticker");
+        map.put("sticker_gone_count", "not working: %d");
+        map.put("sticker_gone_remove", "Remove stickers that do not work (%d)");
+        map.put("sticker_gone_removed", "Removed: %d");
+        map.put("sticker_label_hint", "Sticker name");
     }
 
     private static void russian(Map map) {
@@ -172,6 +184,18 @@ public abstract class SakeStrings {
         map.put("header_logo_neon", "Неон");
         map.put("header_logo_note", "Старая нота");
         map.put("launcher_icon_metal", "Неон");
+        map.put("sticker_search", "Поиск по наборам");
+        map.put("sticker_search_desc", "Пустое поле покажет все ваши стикеры.");
+        map.put("sticker_search_hint", "Название, тег или эмодзи");
+        map.put("sticker_search_go", "Найти");
+        map.put("sticker_search_none", "Ничего не найдено");
+        map.put("sticker_label", "Назвать стикер");
+        map.put("sticker_label_desc", "Это название видите только вы. По нему работает поиск.");
+        map.put("sticker_gone", "В TikTok этого стикера больше нет");
+        map.put("sticker_gone_count", "не работают: %d");
+        map.put("sticker_gone_remove", "Убрать нерабочие стикеры (%d)");
+        map.put("sticker_gone_removed", "Убрано: %d");
+        map.put("sticker_label_hint", "Название стикера");
     }
 
     private static void polish(Map map) {
@@ -247,5 +271,17 @@ public abstract class SakeStrings {
         map.put("launcher_icon_cheese", "TikTok");
         map.put("launcher_icon_nostalgic", "Czarno-biała");
         map.put("launcher_icon_parody", "Biała");
+        map.put("sticker_search", "Szukaj w paczkach");
+        map.put("sticker_search_desc", "Puste pole pokaże wszystkie Twoje naklejki.");
+        map.put("sticker_search_hint", "Nazwa, tag albo emoji");
+        map.put("sticker_search_go", "Szukaj");
+        map.put("sticker_search_none", "Nic nie znaleziono");
+        map.put("sticker_label", "Nazwij naklejkę");
+        map.put("sticker_label_desc", "Tę nazwę widzisz tylko Ty. Szukajka ją znajdzie.");
+        map.put("sticker_gone", "TikTok nie ma już tej naklejki");
+        map.put("sticker_gone_count", "nie działa: %d");
+        map.put("sticker_gone_remove", "Usuń niedziałające naklejki (%d)");
+        map.put("sticker_gone_removed", "Usunięto: %d");
+        map.put("sticker_label_hint", "Nazwa naklejki");
     }
 }

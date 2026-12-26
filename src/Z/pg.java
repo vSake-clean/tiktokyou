@@ -280,10 +280,10 @@ public final class pg {
             return Integer.valueOf(System.identityHashCode(proxy));
         }
         if (Intrinsics.areEqual(name, "toString") && types.length == 0) {
-            return "TTModAudioBannerAction";
+            return audioBanner ? "TTModAudioBannerAction" : "TTModAwemeInfoAction";
         }
         if (Intrinsics.areEqual(name, "key") && types.length == 0) {
-            return "ttmod_audio_banner";
+            return audioBanner ? "ttmod_audio_banner" : "ttmod_aweme_info";
         }
         if (Intrinsics.areEqual(name, "enable") && types.length == 0) {
             return Boolean.TRUE;
@@ -313,7 +313,7 @@ public final class pg {
                 ImageView icon = (ImageView) view;
                 try {
                     String theme = hi.a(icon.getContext()) ? "dark" : lightPanel ? "light_long_click_panel" : "light";
-                    try (InputStream input = ResourceOverlay.open(icon.getContext(), "mod_icons/" + "ic_aweme_info" + "_" + theme + ".png")) {
+                    try (InputStream input = ResourceOverlay.open(icon.getContext(), "mod_icons/" + (audioBanner ? "ic_musordrop" : "ic_aweme_info") + "_" + theme + ".png")) {
                         Bitmap bitmap = BitmapFactory.decodeStream(input);
                         if (bitmap != null) {
                             icon.clearColorFilter();

@@ -283,8 +283,6 @@ public final class u0 {
                         if (StringsKt.endsWith$default(name3, ".SetSticker", false, 2, (Object) null)) {
                             break;
                         }
-                    } else {
-                        continue;
                     }
                 }
                 i++;
