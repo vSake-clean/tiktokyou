@@ -136,6 +136,8 @@ public final class wf {
         linearLayout3.addView(r());
         // SakeTok: save and restore packs and settings
         linearLayout3.addView(Backup.card(this.a, this.b));
+        // SakeTok: password for changing the account
+        linearLayout3.addView(AccountLock.card(this.a, this.b));
         a(frameLayout);
         ImageView a4 = this.b.a("ic_back");
         this.n = a4;

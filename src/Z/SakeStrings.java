@@ -107,6 +107,29 @@ public abstract class SakeStrings {
         map.put("sticker_gone_remove", "Remove stickers that do not work (%d)");
         map.put("sticker_gone_removed", "Removed: %d");
         map.put("sticker_label_hint", "Sticker name");
+        map.put("account_lock", "Password for changing accounts");
+        map.put("account_lock_on", "On");
+        map.put("account_lock_off", "Off");
+        map.put("account_lock_text", "SakeTok asks for it when you switch accounts, add one or log out. If you forget it, the screen lock of this phone turns it off.");
+        map.put("account_lock_new", "New password");
+        map.put("account_lock_repeat", "Repeat the password");
+        map.put("account_lock_short", "At least %d characters");
+        map.put("account_lock_differs", "The passwords are different");
+        map.put("account_lock_failed", "That did not work, try again");
+        map.put("account_lock_saved", "Password is on");
+        map.put("account_lock_removed", "Password is off");
+        map.put("account_lock_change", "Change the password");
+        map.put("account_lock_disable", "Turn off");
+        map.put("account_lock_ask", "Enter the password");
+        map.put("account_lock_ask_text", "Changing the account is locked with a password");
+        map.put("account_lock_current", "The one you use now");
+        map.put("account_lock_password", "Password");
+        map.put("account_lock_unlock", "Unlock");
+        map.put("account_lock_wrong", "Wrong password");
+        map.put("account_lock_wait", "Too many tries, wait %d s");
+        map.put("account_lock_forgot", "I forgot the password");
+        map.put("account_lock_forgot_text", "Unlock the phone to turn the password off");
+        map.put("account_lock_canceled", "The account was not changed");
     }
 
     private static void russian(Map map) {
@@ -196,6 +219,29 @@ public abstract class SakeStrings {
         map.put("sticker_gone_remove", "Убрать нерабочие стикеры (%d)");
         map.put("sticker_gone_removed", "Убрано: %d");
         map.put("sticker_label_hint", "Название стикера");
+        map.put("account_lock", "Пароль для смены аккаунта");
+        map.put("account_lock_on", "Вкл.");
+        map.put("account_lock_off", "Выкл.");
+        map.put("account_lock_text", "SakeTok спросит его при смене аккаунта, добавлении аккаунта и выходе. Если забудешь пароль, его отключит блокировка экрана телефона.");
+        map.put("account_lock_new", "Новый пароль");
+        map.put("account_lock_repeat", "Повтори пароль");
+        map.put("account_lock_short", "Минимум символов: %d");
+        map.put("account_lock_differs", "Пароли не совпадают");
+        map.put("account_lock_failed", "Не получилось, попробуй ещё раз");
+        map.put("account_lock_saved", "Пароль включён");
+        map.put("account_lock_removed", "Пароль отключён");
+        map.put("account_lock_change", "Сменить пароль");
+        map.put("account_lock_disable", "Отключить");
+        map.put("account_lock_ask", "Введи пароль");
+        map.put("account_lock_ask_text", "Смена аккаунта защищена паролем");
+        map.put("account_lock_current", "Тот, что стоит сейчас");
+        map.put("account_lock_password", "Пароль");
+        map.put("account_lock_unlock", "Разблокировать");
+        map.put("account_lock_wrong", "Неверный пароль");
+        map.put("account_lock_wait", "Слишком много попыток, подожди %d с");
+        map.put("account_lock_forgot", "Не помню пароль");
+        map.put("account_lock_forgot_text", "Разблокируй телефон, чтобы отключить пароль");
+        map.put("account_lock_canceled", "Аккаунт не изменён");
     }
 
     private static void polish(Map map) {
@@ -283,5 +329,28 @@ public abstract class SakeStrings {
         map.put("sticker_gone_remove", "Usuń niedziałające naklejki (%d)");
         map.put("sticker_gone_removed", "Usunięto: %d");
         map.put("sticker_label_hint", "Nazwa naklejki");
+        map.put("account_lock", "Hasło do zmiany konta");
+        map.put("account_lock_on", "Wł.");
+        map.put("account_lock_off", "Wył.");
+        map.put("account_lock_text", "SakeTok zapyta o nie przy zmianie konta, dodawaniu konta i wylogowaniu. Jak je zapomnisz, wyłączysz je blokadą ekranu telefonu.");
+        map.put("account_lock_new", "Nowe hasło");
+        map.put("account_lock_repeat", "Powtórz hasło");
+        map.put("account_lock_short", "Minimum znaków: %d");
+        map.put("account_lock_differs", "Hasła się różnią");
+        map.put("account_lock_failed", "Nie udało się, spróbuj jeszcze raz");
+        map.put("account_lock_saved", "Hasło włączone");
+        map.put("account_lock_removed", "Hasło wyłączone");
+        map.put("account_lock_change", "Zmień hasło");
+        map.put("account_lock_disable", "Wyłącz");
+        map.put("account_lock_ask", "Podaj hasło");
+        map.put("account_lock_ask_text", "Zmiana konta jest zablokowana hasłem");
+        map.put("account_lock_current", "To, którego używasz teraz");
+        map.put("account_lock_password", "Hasło");
+        map.put("account_lock_unlock", "Odblokuj");
+        map.put("account_lock_wrong", "Złe hasło");
+        map.put("account_lock_wait", "Za dużo prób, poczekaj %d s");
+        map.put("account_lock_forgot", "Nie pamiętam hasła");
+        map.put("account_lock_forgot_text", "Odblokuj telefon, żeby wyłączyć hasło");
+        map.put("account_lock_canceled", "Konto bez zmian");
     }
 }

@@ -36,7 +36,7 @@ import org.json.JSONObject;
 
 /**
  * SakeTok: the sticker packs and the mod settings in one .zip the user saves and opens with the system file picker
- * (the last card of the settings home).
+ * (a card of the settings home).
  *
  * Inside: saketok.json (format, date, settings, packs) and the user's own files (fonts, audio samples of skipped
  * ads). Left out: ids of the phone and the account, friends picked for streaks, and state the mod keeps for itself.

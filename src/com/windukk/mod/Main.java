@@ -94,7 +94,7 @@ public final class Main {
 
     static {
         INSTANCE = new Main();
-        MOD_VERSION = "v1.3"; // SakeTok version (versionCode stays: it is the dynamic/stable API version)
+        MOD_VERSION = "v1.4"; // SakeTok version (versionCode stays: it is the dynamic/stable API version)
         versionCode = 1797972630;
     }
 
@@ -296,6 +296,8 @@ public final class Main {
                     EmojiFont.init(appContext);
                     // SakeTok: own sticker packs in the sticker panel, "Add to pack" on long-press
                     Z.StickerPackHooks.install();
+                    // SakeTok: optional password for changing the account
+                    Z.AccountLock.install();
                     if (RemoteConfig.isFeatureEnabled("unsent_messages")) {
                         sn.c();
                     }

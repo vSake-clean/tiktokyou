@@ -26,7 +26,8 @@ the tools that did the heavy lifting:
 - sticker packs of your own, in comments and DMs, next to TikTok's (Appearance > Sticker packs)
 - a search tab in the sticker panel (by name, tag or emoji, in all packs), own names for stickers, and a mark on the ones TikTok no longer has
 - the app colour also reaches the colours TikTok 48 reads straight from its theme
-- backup: packs and settings in one .zip, saved and restored from the last card of the mod settings
+- an optional password for changing the TikTok account (switch, add, log out), off by default, in the last card of the mod settings
+- backup: packs and settings in one .zip, saved and restored from the backup card of the mod settings
 - google login goes through the browser, because a re-signed apk can't use google's in-app one
 - polish translation, emoji styles, new logo, icons and settings header
 - fixed app icon rendering bugs
